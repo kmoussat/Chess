@@ -6,13 +6,13 @@
     android:layout_height="match_parent"
     tools:context="puech.moussat.netchess.MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+
+    <puech.moussat.netchess.views.Board.TableGrid
+        android:id="@+id/minesweeperGridView"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_centerHorizontal="true">
+
+    </puech.moussat.netchess.views.Board.TableGrid>
 
 </android.support.constraint.ConstraintLayout>
