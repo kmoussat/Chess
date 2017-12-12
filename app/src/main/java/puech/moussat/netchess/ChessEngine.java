@@ -29,7 +29,7 @@ public class ChessEngine {
 
     private Context context;
 
-    private Square[][] MinesweeperGrid = new Square[WIDTH][HEIGHT];
+    private Square[][] chessGrid = new Square[WIDTH][HEIGHT];
 
     /**
      *
@@ -67,13 +67,15 @@ public class ChessEngine {
      * @param grid
      */
     private void setGrid( final Context context, final int[][] grid ){
+        int posIndicator = 0;
         for( int x = 0 ; x < WIDTH ; x++ ){
             for( int y = 0 ; y < HEIGHT ; y++ ){
-                if( MinesweeperGrid[x][y] == null ){
-                    MinesweeperGrid[x][y] = new Square( context , x,y);
+                if( chessGrid[x][y] == null ){
+                    chessGrid[x][y] = new Square(context, x, y, posIndicator);
                 }
-                MinesweeperGrid[x][y].setValue(grid[x][y]);
-                MinesweeperGrid[x][y].invalidate();
+                chessGrid[x][y].setValue(grid[x][y]);
+//                chessGrid[x][y].invalidate();
+                posIndicator++;
             }
         }
     }
@@ -87,7 +89,7 @@ public class ChessEngine {
         int x = position % WIDTH;
         int y = position / HEIGHT;
 
-        return MinesweeperGrid[x][y];
+        return chessGrid[x][y];
     }
 
     /**
@@ -97,7 +99,7 @@ public class ChessEngine {
      * @return
      */
     public Square getCellAt(int x , int y ){
-        return MinesweeperGrid[x][y];
+        return chessGrid[x][y];
     }
 
     /**

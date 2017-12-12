@@ -37,11 +37,11 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
 
 
 
-    public Square(Context context , int x , int y ){
+    public Square(Context context , int x , int y, int idSquare ){
         super(context);
 
         setPosition(x,y);
-
+        setIdSquare(idSquare);
 
         setOnClickListener(this);
         setOnLongClickListener(this);
@@ -114,11 +114,6 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
 
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(Color.BLACK);
-        canvas.drawRect(r, paint);
-
-        // border
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(Color.WHITE);
         canvas.drawRect(r, paint);
 
     }

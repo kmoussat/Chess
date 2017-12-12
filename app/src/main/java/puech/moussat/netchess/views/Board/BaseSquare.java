@@ -27,6 +27,16 @@ public abstract class BaseSquare extends View {
     private int x , y;
     private int position;
 
+    public int getIdSquare() {
+        return idSquare;
+    }
+
+    public void setIdSquare(int idSquare) {
+        this.idSquare = idSquare;
+    }
+
+    private int idSquare;
+
     /**
      *
      * @param context
