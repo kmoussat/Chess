@@ -15,18 +15,15 @@ package puech.moussat.netchess;
 
 import android.content.Context;
 import android.util.Log;
-import android.widget.Toast;
 
-import puech.moussat.netchess.views.Board.Square;
-
-import puech.moussat.netchess.utilities.GenerateBoard;
 import puech.moussat.netchess.utilities.DisplayBoard;
+import puech.moussat.netchess.utilities.GenerateBoard;
+import puech.moussat.netchess.views.Board.Square;
 
 
 public class ChessEngine {
     private static ChessEngine instance;
 
-    public static final int BOMB_NUMBER = 20;
     public static final int WIDTH = 8;
     public static final int HEIGHT = 8;
 
@@ -59,7 +56,7 @@ public class ChessEngine {
         this.context = context;
 
         // create the grid and store it
-        int[][] GeneratedGrid = GenerateBoard.generate(BOMB_NUMBER,WIDTH, HEIGHT);
+        int[][] GeneratedGrid = GenerateBoard.generate(WIDTH, HEIGHT);
         DisplayBoard.print(GeneratedGrid,WIDTH,HEIGHT);
         setGrid(context,GeneratedGrid);
     }
@@ -109,35 +106,7 @@ public class ChessEngine {
      * @param y
      */
     public void click( int x , int y ){
-        boolean isFlagged;
-        try{
-            isFlagged  = getCellAt(x,y).isFlagged();
-        }catch (Exception e){
-            Log.d("Excception::", String.valueOf(e));
-            isFlagged = false;
-        }
-
-
-        if( x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT && !getCellAt(x,y).isClicked() && !isFlagged){
-            getCellAt(x,y).setClicked();
-
-            if( getCellAt(x,y).getValue() == 0 ){
-                for( int xt = -1 ; xt <= 1 ; xt++ ){
-                    for( int yt = -1 ; yt <= 1 ; yt++){
-                        if( xt != yt ){
-                            click(x + xt , y + yt);
-                        }
-                    }
-                }
-            }
-
-            if( getCellAt(x,y).isBomb() && !getCellAt(x,y).isExploded()){
-                onGameLost();
-            }
-        }
-
-        checkFlagCount();
-        checkEnd();
+       //to reimplement
     }
 
     /**
@@ -145,75 +114,10 @@ public class ChessEngine {
      * @return
      */
     private boolean checkEnd(){
-        int bombNotFound = BOMB_NUMBER;
-        int notRevealed = WIDTH * HEIGHT;
-        for ( int x = 0 ; x < WIDTH ; x++ ){
-            for( int y = 0 ; y < HEIGHT ; y++ ){
-                if( getCellAt(x,y).isRevealed() || getCellAt(x,y).isFlagged() ){
-                    notRevealed--;
-                }
 
-                if( getCellAt(x,y).isFlagged() && getCellAt(x,y).isBomb() ){
-                    bombNotFound--;
-                }
-            }
-        }
-
-        if( bombNotFound == 0 && notRevealed == 0 ){
-            Toast.makeText(context,"Game won", Toast.LENGTH_SHORT).show();
-        }
+        //TO REIMPLEMENT
         return false;
     }
 
-    /**
-     *
-     * @param x
-     * @param y
-     */
-    public void flag( int x , int y ){
-        boolean isFlagged = getCellAt(x,y).isFlagged();
-        getCellAt(x,y).setFlagged(!isFlagged);
-        getCellAt(x,y).invalidate();
-
-        checkFlagCount();
-
-
-    }
-
-    /**
-     *
-     */
-    public void checkFlagCount(){
-        int counter = 0;
-        for ( int x = 0 ; x < WIDTH ; x++ ) {
-            for (int y = 0; y < HEIGHT; y++) {
-                boolean isFlagged = getCellAt(x,y).isFlagged();
-                if(isFlagged) {
-                    counter += 1;
-                }
-
-            }
-        }
-
-        MainActivity.setFlags(counter);
-    }
-
-    /**
-     *
-     */
-    private void onGameLost(){
-        // handle lost game
-        Toast.makeText(context,"Game lost", Toast.LENGTH_SHORT).show();
-
-        for ( int x = 0 ; x < WIDTH ; x++ ) {
-            for (int y = 0; y < HEIGHT; y++) {
-                getCellAt(x,y).setRevealed();
-                getCellAt(x,y).setClicked();
-            }
-        }
-
-        MainActivity.setMarkDisabled();
-
-    }
 }
 

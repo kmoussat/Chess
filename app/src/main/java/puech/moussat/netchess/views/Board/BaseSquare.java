@@ -22,11 +22,7 @@ import puech.moussat.netchess.ChessEngine;
 public abstract class BaseSquare extends View {
 
     private int value;
-    private boolean isBomb;
-    private boolean isRevealed;
     private boolean isClicked;
-    private boolean isFlagged;
-    private boolean isExploded;
 
     private int x , y;
     private int position;
@@ -52,65 +48,7 @@ public abstract class BaseSquare extends View {
      * @param value
      */
     public void setValue(int value) {
-        isBomb = false;
-        isRevealed = false;
-        isClicked = false;
-        isFlagged = false;
-        isExploded = false;
 
-        if( value == -1 ){
-            isBomb = true;
-        }
-
-        this.value = value;
-    }
-
-    /**
-     *
-     * @return
-     */
-    public boolean isBomb() {
-        return isBomb;
-    }
-
-    /**
-     *
-     * @param bomb
-     */
-    public void setBomb(boolean bomb) {
-        isBomb = bomb;
-    }
-
-    /**
-     *
-     * @return
-     */
-    public boolean isExploded(){
-        return isExploded;
-    }
-
-    /**
-     *
-     */
-    public void setExploded(){
-        this.isExploded = true;
-
-    }
-
-    /**
-     *
-     * @return
-     */
-    public boolean isRevealed() {
-        return isRevealed;
-    }
-
-    /**
-     *
-     */
-    public void setRevealed() {
-        isRevealed = true;
-        invalidate();
     }
 
     /**
@@ -126,25 +64,7 @@ public abstract class BaseSquare extends View {
      */
     public void setClicked() {
         this.isClicked = true;
-        this.isRevealed = true;
-
         invalidate();
-    }
-
-    /**
-     *
-     * @return
-     */
-    public boolean isFlagged() {
-        return isFlagged;
-    }
-
-    /**
-     *
-     * @param flagged
-     */
-    public void setFlagged(boolean flagged) {
-        isFlagged = flagged;
     }
 
     /**
