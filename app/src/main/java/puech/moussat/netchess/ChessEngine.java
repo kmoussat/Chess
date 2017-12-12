@@ -77,6 +77,7 @@ public class ChessEngine {
 //                chessGrid[x][y].invalidate();
                 posIndicator++;
             }
+            posIndicator++;
         }
     }
 

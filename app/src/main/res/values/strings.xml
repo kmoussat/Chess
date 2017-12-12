@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">NETChess</string>
+    <string name="gameTitle">ChessGame</string>
 </resources>

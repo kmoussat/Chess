@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="puech.moussat.netchess.MainActivity">
+    tools:context="puech.moussat.netchess.MainActivity"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:textAlignment="center">
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textSize="30sp"
+        android:textAlignment="center"
+        android:text="@string/gameTitle"/>
 
     <puech.moussat.netchess.views.Board.TableGrid
         android:id="@+id/minesweeperGridView"
@@ -16,4 +27,4 @@
 
     </puech.moussat.netchess.views.Board.TableGrid>
 
-</android.support.constraint.ConstraintLayout>
+</LinearLayout>

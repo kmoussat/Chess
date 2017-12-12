@@ -19,11 +19,12 @@ package puech.moussat.netchess.views.Board;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.Log;
 import android.view.View;
+
+import puech.moussat.netchess.R;
 //import ken.moussat.minesweeper.MainActivity;
 //import ken.moussat.minesweeper.ChessEngine;
 
@@ -107,13 +108,18 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         Log.d("Minesweeper" , "Cell::onDraw");
 
 
+
         Paint paint = new Paint();
-        Paint textpaint = new Paint();
-
-        Rect r = new Rect(10, 10, 100, 100);
-
+        Rect r = new Rect(0,0, 120, 120);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(Color.BLACK);
+        //diference between 2 cases
+        if (getIdSquare()%2 == 0){
+            paint.setColor(getResources().getColor(R.color.board1));
+        }else{
+            paint.setColor(getResources().getColor(R.color.board2));
+        }
+
+
         canvas.drawRect(r, paint);
 
     }
