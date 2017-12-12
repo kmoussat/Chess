@@ -79,6 +79,55 @@ public class ChessEngine {
             }
             posIndicator++;
         }
+
+        setPawns();
+    }
+
+    private void setPawns(){
+        /*
+        * Value Table
+        *
+        *   BLACK SIDE
+        *   0 : pawn
+        *   1 : rook
+        *   2 : bishop
+        *   3 : knight
+        *   4 : queen
+        *   5 : king
+        *
+        *   WHITE SIDE
+        *   6 : pawn
+        *   7 : rook
+        *   8 : bishop
+        *   9 : knight
+        *   10 : queen
+        *   11 : king
+        *
+        *   ELSE
+        *
+        *   12 : EMPTY
+        *
+        * */
+
+        //Order of pawns
+        int[] pawnListB = {1,3,2,4,5,2,3,1};
+        int[] pawnListW = {7,9,8,10,11,8,9,7};
+
+        for (int i = 0; i<8;i++){
+            chessGrid[0][i].setValue(pawnListB[i]);
+            chessGrid[7][i].setValue(pawnListW[i]);
+        }
+        for (int i = 0; i<8;i++){
+            chessGrid[1][i].setValue(0);
+            chessGrid[6][i].setValue(6);
+        }
+        for (int i = 0; i<8;i++){
+            chessGrid[2][i].setValue(12);
+            chessGrid[3][i].setValue(12);
+            chessGrid[4][i].setValue(12);
+            chessGrid[5][i].setValue(12);
+        }
+
     }
 
     /**
