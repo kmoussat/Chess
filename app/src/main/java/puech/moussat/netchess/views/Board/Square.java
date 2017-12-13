@@ -141,7 +141,7 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         }else{
             paint.setColor(getResources().getColor(R.color.board2));
         }
-        
+
 
         canvas.drawRect(r, paint);
 
