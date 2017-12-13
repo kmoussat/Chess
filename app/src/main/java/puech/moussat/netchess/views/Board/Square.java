@@ -107,17 +107,6 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         super.onDraw(canvas);
         Log.d("Minesweeper" , "Cell::onDraw");
 
-
-
-        Paint paint = new Paint();
-        Rect r = new Rect(0,0, 120, 120);
-        paint.setStyle(Paint.Style.FILL);
-        //diference between 2 cases
-        if (getIdSquare()%2 == 0){
-            paint.setColor(getResources().getColor(R.color.board1));
-        }else{
-            paint.setColor(getResources().getColor(R.color.board2));
-        }
         /*
         * Value Table (Square.value)
         *
@@ -143,6 +132,16 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         *
         * */
 
+        Paint paint = new Paint();
+        Rect r = new Rect(0,0, 120, 120);
+        paint.setStyle(Paint.Style.FILL);
+        //diference between 2 cases
+        if (getIdSquare()%2 == 0){
+            paint.setColor(getResources().getColor(R.color.board1));
+        }else{
+            paint.setColor(getResources().getColor(R.color.board2));
+        }
+        
 
         canvas.drawRect(r, paint);
 
