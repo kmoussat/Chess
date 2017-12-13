@@ -109,7 +109,30 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         super.onDraw(canvas);
         Log.d("Chess Board" , "Cell::onDraw");
 
-
+        /*
+        * Value Table (Square.value)
+        *
+        *   BLACK SIDE
+        *   0 : pawn
+        *   1 : rook
+        *   2 : bishop
+        *   3 : knight
+        *   4 : queen
+        *   5 : king
+        *
+        *   WHITE SIDE
+        *   6 : pawn
+        *   7 : rook
+        *   8 : bishop
+        *   9 : knight
+        *   10 : queen
+        *   11 : king
+        *
+        *   ELSE
+        *
+        *   12 : EMPTY
+        *
+        * */
 
         Paint paint = new Paint();
         Rect r = new Rect(0,0, getWidth(), getHeight());
