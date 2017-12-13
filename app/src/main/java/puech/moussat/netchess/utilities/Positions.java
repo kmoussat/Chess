@@ -45,7 +45,7 @@ public class Positions {
                     getKnight(pawn);
                     break;
                 case 4:
-                    getQueen(pawn);
+                    getQueen(pawn, listCoorddonates);
                     break;
                 case 5:
                     getKing(pawn);
@@ -63,7 +63,7 @@ public class Positions {
                     getKnight(pawn);
                     break;
                 case 10:
-                    getQueen(pawn);
+                    getQueen(pawn,listCoorddonates);
                     break;
                 case 11:
                     getKing(pawn);
@@ -353,21 +353,22 @@ public class Positions {
         temp.add(pos8);
 
         for (int[] pos : temp){
-            if (isMovable(pos[0],pos[1],pawn.getValue())){
+            //Check if case is usable and if the enemy queen won't be able to kill the king
+            if (isMovable(pos[0],pos[1],pawn.getValue()) && checkQueen(pos,pawn.getValue())){
                 listCoorddonates.add(pos);
             }
         }
     }
 
     //move every direction any case but not behind an obstacle
-    private void getQueen(Square pawn){
+    private void getQueen(Square pawn, List<int[]> coordList){
         //try every direction to max cases and then we check if it is possible
 
         //top
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos(), pawn.getYPos()-i};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -377,7 +378,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos(), pawn.getYPos()+i};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -387,7 +388,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()+i, pawn.getYPos()};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -397,7 +398,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()-i, pawn.getYPos()};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -408,7 +409,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()-i, pawn.getYPos()-i};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -419,7 +420,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()+i, pawn.getYPos()-i};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -430,7 +431,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()+i, pawn.getYPos()+i};
             if ( isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -440,7 +441,7 @@ public class Positions {
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos()-i, pawn.getYPos()+i};
             if (isMovable(pos[0],pos[1],pawn.getValue())){
-                listCoorddonates.add(pos);
+                coordList.add(pos);
             }else {
                 //break condition
                 i = 9;
@@ -448,6 +449,32 @@ public class Positions {
         }
     }
 
+    private boolean checkQueen(int[] kingPos, int team){
+        //Looking for the enemy queen
+        int enemy;
+        if (team == 5){
+            enemy = 10;
+        }else {
+            enemy = 4;
+        }
+
+        //List for the enemy queen possibilities
+        List<int[]> tempList = new ArrayList<>();
+
+        int[] enemyPos = new int[2];
+        for (int i = 0;i<8;i++){
+            for (int j = 0;j<8;j++){
+                if (chessGrid[i][j].getValue() == enemy){
+                    // creating enemy queen possibilities
+                    getQueen(chessGrid[i][j], tempList);
+                }
+            }
+        }
+
+        //if the possibilities of enemy queen are the king position then false;
+        return !(tempList.contains(kingPos));
+
+    }
 
 
 
