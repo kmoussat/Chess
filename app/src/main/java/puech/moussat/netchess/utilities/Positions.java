@@ -11,8 +11,8 @@ import puech.moussat.netchess.views.Board.Square;
 
 public class Positions {
 
-    private Square[][] chessGrid;
-    private List<int[]> listCoorddonates = new ArrayList<>();
+    private static Square[][] chessGrid;
+    private static List<int[]> listCoorddonates = new ArrayList<>();
 
     public Positions(Square[][] chessGrid){
         this.chessGrid = chessGrid;
@@ -20,7 +20,7 @@ public class Positions {
 
     //Return a list of possible move coordonates
     // param value is the type of pawn
-    public List<int[]> getMoveList(Square pawn){
+    public static List<int[]> getMoveList(Square pawn){
 
 
         if (pawn.getValue() == 12) {
@@ -80,7 +80,7 @@ public class Positions {
 
     //say if a pawn can move to specific coordonate
     // x and y are the destination coordonate and value is the nature of the pawn to move
-    private boolean isMovable(int x, int y, int value){
+    private static boolean isMovable(int x, int y, int value){
         if (isAPlace(x,y)) {
 
             if (value < 6) {
@@ -100,7 +100,7 @@ public class Positions {
         }
     }
 
-    private boolean isAPlace(int x, int y){
+    private static boolean isAPlace(int x, int y){
         return ( (0 <= x && x < 8) && (0 <= y && y < 8) );
     }
 
@@ -109,7 +109,7 @@ public class Positions {
 
     //regular pawn can move one straight or one diagonal a head (left or right)
     //2 cases because they only go foward in their sens
-    private void getBpawn(Square pawn){
+    private static void getBpawn(Square pawn){
 
         //Is == 7 then black pawn cannot be moved
         if (pawn.getYPos() != 7) {
@@ -156,7 +156,7 @@ public class Positions {
             }
         }
     }
-    private void getWpawn(Square pawn){
+    private static void getWpawn(Square pawn){
 
         if (pawn.getYPos() != 0) {
 
@@ -209,7 +209,7 @@ public class Positions {
 
     //rook can move what it want till obstacle following straight line - no diagonal and it cannot go behind an obstacle
     //will check every case on a specific direction and stop of there is an obstacle
-    private void getRook(Square pawn){
+    private static void getRook(Square pawn){
         //top
         for (int i = 0; i<8;i++){
             int[] pos = {pawn.getXPos(), pawn.getYPos()-i};
@@ -253,7 +253,7 @@ public class Positions {
     }
 
     //move with diagonal but can't go over an obstacle - any diagonal direction
-    private void getBishop(Square pawn){
+    private static void getBishop(Square pawn){
 
         //top-left
         for (int i = 0; i<8;i++){
@@ -300,7 +300,7 @@ public class Positions {
     }
 
     //Specific custom position
-    private void getKnight(Square pawn){
+    private static void getKnight(Square pawn){
 
         List<int[]> temp = new ArrayList<>();
 
@@ -329,7 +329,7 @@ public class Positions {
     }
 
     //move every direction but one case only
-    private void getKing(Square pawn){
+    private static void getKing(Square pawn){
 
         //ADD QUEEN IMPOSSIBILITY
 
@@ -361,7 +361,7 @@ public class Positions {
     }
 
     //move every direction any case but not behind an obstacle
-    private void getQueen(Square pawn, List<int[]> coordList){
+    private static void getQueen(Square pawn, List<int[]> coordList){
         //try every direction to max cases and then we check if it is possible
 
         //top
@@ -449,7 +449,7 @@ public class Positions {
         }
     }
 
-    private boolean checkQueen(int[] kingPos, int team){
+    private static boolean checkQueen(int[] kingPos, int team){
         //Looking for the enemy queen
         int enemy;
         if (team == 5){

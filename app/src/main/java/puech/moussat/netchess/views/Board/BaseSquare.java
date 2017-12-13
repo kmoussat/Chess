@@ -58,7 +58,7 @@ public abstract class BaseSquare extends View {
      * @param value
      */
     public void setValue(int value) {
-
+        isClicked = false;
     }
 
     /**
