@@ -21,6 +21,8 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.support.v4.content.ContextCompat;
 import android.util.Log;
 import android.view.View;
 
@@ -105,23 +107,158 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        Log.d("Minesweeper" , "Cell::onDraw");
+        Log.d("Chess Board" , "Cell::onDraw");
 
 
 
         Paint paint = new Paint();
-        Rect r = new Rect(0,0, 120, 120);
+        Rect r = new Rect(0,0, getWidth(), getHeight());
         paint.setStyle(Paint.Style.FILL);
         //diference between 2 cases
         if (getIdSquare()%2 == 0){
+
             paint.setColor(getResources().getColor(R.color.board1));
+            //drawBlackKnight(canvas);
+
         }else{
             paint.setColor(getResources().getColor(R.color.board2));
         }
 
-
         canvas.drawRect(r, paint);
 
+        Log.e("id",String.valueOf(getPosition()));
+
+        // Black pieces - Always on top
+        if(getPosition() == 0 || getPosition() == 7){
+            drawBlackRook(canvas);
+        }
+
+        if(getPosition() == 1 || getPosition() == 6){
+            drawBlackKnight(canvas);
+        }
+
+        if(getPosition() == 2 || getPosition() == 5){
+            drawBlackBishop(canvas);
+        }
+
+        if(getPosition() == 3){
+            drawBlackKing(canvas);
+        }
+
+        if(getPosition() == 4){
+            drawBlackQueen(canvas);
+        }
+
+        if(getPosition() > 7 && getPosition() < 16){
+            drawBlackPawn(canvas);
+        }
+
+
+        // White Pieces - Always down
+        if(getPosition() > 47 && getPosition() < 56){
+            drawWhitePawn(canvas);
+        }
+
+        if(getPosition() == 56 || getPosition() == 63){
+            drawWhiteRook(canvas);
+        }
+
+        if(getPosition() == 57 || getPosition() == 62){
+            drawWhiteKnight(canvas);
+        }
+
+        if(getPosition() == 58 || getPosition() == 61){
+            drawWhiteBishop(canvas);
+        }
+
+        if(getPosition() == 59){
+            drawWhiteKing(canvas);
+        }
+
+        if(getPosition() == 60){
+            drawWhiteQueen(canvas);
+        }
+
+
+
+
+
+
+
+
+    }
+
+    private void drawBlackBishop(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_bishop);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawBlackKing(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_king);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawBlackKnight(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_knight);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawBlackPawn(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_pawn);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawBlackQueen(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_queen);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawBlackRook(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_black_rook);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+
+    private void drawWhiteBishop(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_bishop);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawWhiteKing(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_king);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawWhiteKnight(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_knight);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawWhitePawn(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_pawn);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawWhiteQueen(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_queen);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
+    }
+
+    private void drawWhiteRook(Canvas canvas ){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_white_rook);
+        drawable.setBounds(0,0,getWidth(),getHeight());
+        drawable.draw(canvas);
     }
 
 }
