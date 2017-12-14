@@ -34,6 +34,15 @@ public class ChessEngine {
 
     private Square[][] chessGrid = new Square[WIDTH][HEIGHT];
 
+    private int roundCount = 1;
+
+    public int getRoundCount() {
+        return roundCount;
+    }
+    public void setRoundCount(int roundCount) {
+        this.roundCount = roundCount;
+    }
+
     /**
      *
      * @return
@@ -162,7 +171,7 @@ public class ChessEngine {
      *  @param x
      * @param y
      */
-    public List<int[]> click(int x , int y, boolean val) {
+    public void click(int x , int y, boolean val) {
         //to reimplement
         getCellAt(x, y).setClicked();
 
@@ -201,7 +210,6 @@ public class ChessEngine {
 
 
         //check game status
-        return moveList;
     }
 
 
@@ -210,9 +218,16 @@ public class ChessEngine {
      * @return
      */
     private boolean checkEnd(){
-
         //TO REIMPLEMENT
         return false;
+    }
+
+    public String whosTurn(){
+        if (roundCount%2 == 0){
+            return "black";
+        }else{
+            return "white";
+        }
     }
 
 }

@@ -75,24 +75,7 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
      */
     @Override
     public void onClick(View v) {
-        moveList = new ArrayList<>();
-        moveList = ChessEngine.getInstance().click(getXPos(), getYPos(), true);
-        Log.e("BPos",String.valueOf(getPosition()));
-        posY = getYPos();
-        posX = getXPos();
-        selectedPiece = getIdSquare();
-        Log.e("XPos",String.valueOf(posX));
-        Log.e("YPos",String.valueOf(posY));
-        Log.e("idSquare", String.valueOf(getIdSquare()));
-        Log.e("mv_list", String.valueOf(moveList.size()));
-        /*for(int i = 0; i < moveList.size(); i++ ){
-            int[] x = moveList.get(i);
-            Log.e("InnerLength:", String.valueOf(x.length));
-            for (int aX : x) {
-                Log.e("MV:" + i, String.valueOf(aX));
-            }
-        }*/
-        //launchClickEngineShort();
+        ChessEngine.getInstance().click(getXPos(), getYPos(), true);
     }
 
     /**

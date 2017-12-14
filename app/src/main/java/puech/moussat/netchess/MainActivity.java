@@ -17,6 +17,14 @@ public class MainActivity extends Activity {
     private TextView currentPlayer;
     private Button reseter;
 
+    //GETTERS && SETTERS
+    public TextView getCurrentPlayer() {
+        return currentPlayer;
+    }
+    public void setCurrentPlayer(TextView currentPlayer) {
+        this.currentPlayer = currentPlayer;
+    }
+
     public static boolean getGameInit(){
         return  game_initialized;
     }
@@ -45,8 +53,6 @@ public class MainActivity extends Activity {
 
         Log.e("MainActivity","onCreate");
         ChessEngine.getInstance().createGrid(this);
-
-
 
 
     }
