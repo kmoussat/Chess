@@ -159,20 +159,51 @@ public class ChessEngine {
     }
 
     /**
-     *
-     * @param x
+     *  @param x
      * @param y
      */
-    public void click( int x , int y ) {
+    public List<int[]> click(int x , int y, boolean val) {
         //to reimplement
+        getCellAt(x, y).setClicked();
+
         Positions positions = new Positions(chessGrid);
         List<int[]> moveList = Positions.getMoveList(chessGrid[x][y]);
+
+            if(val) {
+
+                Log.e("InnerLength:", String.valueOf(moveList.size()));
+                for (int i = 0; i < moveList.size(); i++) {
+                    int[] possible = moveList.get(i);
+
+                    Log.e("posssss",String.valueOf(possible[0]));
+                    Log.e("posssss",String.valueOf(possible[1]));
+
+                    getCellAt(possible[0], possible[1]).setPossible(true);
+
+
+                }
+
+
+                for (int i = 0; i <= 7; i++) {
+                    for (int j = 0; j <= 7; j++) {
+                        if (getCellAt(i, j).getPossible()) {
+                            click(i, j, false);
+                        }
+                    }
+
+                }
+            }
+
+
+
 
         //from here we do have a new list of possibilities
 
 
         //check game status
+        return moveList;
     }
+
 
     /**
      *

@@ -26,6 +26,9 @@ import android.support.v4.content.ContextCompat;
 import android.util.Log;
 import android.view.View;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import puech.moussat.netchess.ChessEngine;
 import puech.moussat.netchess.MainActivity;
 import puech.moussat.netchess.R;
@@ -41,6 +44,8 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
     private static float TEXT_HEIGHT_RATIO = 0.42f;
     private static int posY;
     private static int posX;
+    private static int selectedPiece;
+    private static List<int[]> moveList = new ArrayList<>();
 
     public Square(Context context , int x , int y, int idSquare ){
         super(context);
@@ -70,13 +75,23 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
      */
     @Override
     public void onClick(View v) {
-        ChessEngine.getInstance().click(getXPos(), getYPos());
-//        Log.e("BPos",String.valueOf(getPosition()));
-//        posY = getYPos();
-//        posX = getXPos();
-//        Log.e("XPos",String.valueOf(posX));
-//        Log.e("YPos",String.valueOf(posY));
-//        Log.e("idSquare", String.valueOf(getIdSquare()));
+        moveList = new ArrayList<>();
+        moveList = ChessEngine.getInstance().click(getXPos(), getYPos(), true);
+        Log.e("BPos",String.valueOf(getPosition()));
+        posY = getYPos();
+        posX = getXPos();
+        selectedPiece = getIdSquare();
+        Log.e("XPos",String.valueOf(posX));
+        Log.e("YPos",String.valueOf(posY));
+        Log.e("idSquare", String.valueOf(getIdSquare()));
+        Log.e("mv_list", String.valueOf(moveList.size()));
+        /*for(int i = 0; i < moveList.size(); i++ ){
+            int[] x = moveList.get(i);
+            Log.e("InnerLength:", String.valueOf(x.length));
+            for (int aX : x) {
+                Log.e("MV:" + i, String.valueOf(aX));
+            }
+        }*/
         //launchClickEngineShort();
     }
 
@@ -116,6 +131,7 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         Log.d("Chess Board" , "Cell::onDraw");
+
 
         /*
         * Value Table (Square.value)
@@ -171,7 +187,7 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
             canvas.drawRect(r, paint);
 
             //Log.e("id",String.valueOf(getPosition()));
-
+            setPossible(false);
             // Black pieces - Always on top
             if (getPosition() == 0 || getPosition() == 7) {
                 drawBlackRook(canvas);
@@ -257,6 +273,13 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
 
             canvas.drawRect(r, paint);
 
+            Log.e("Chess Board" , "Cell::onDraw");
+
+
+
+
+
+
             if(getIdSquare() == 0){
                 drawBlackPawn(canvas);
             }else if(getIdSquare() == 1){
@@ -281,9 +304,15 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
                 drawWhiteQueen(canvas);
             }else if(getIdSquare() == 11){
                 drawBlackKing(canvas);
-            }else if(getIdSquare() == 100){
+            }else if(getPossible()){
                 drawCircle(canvas);
             }
+            Log.e("posssss",String.valueOf(getPossible()));
+
+
+
+
+
 //            else{
 //                drawNothing(canvas);
 //            }

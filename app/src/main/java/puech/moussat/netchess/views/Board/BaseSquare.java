@@ -23,6 +23,7 @@ public abstract class BaseSquare extends View {
 
     private int value;
     private boolean isClicked;
+    private boolean isPossible;
 
     private int x , y;
     private int position;
@@ -34,6 +35,15 @@ public abstract class BaseSquare extends View {
     public void setIdSquare(int idSquare) {
         this.idSquare = idSquare;
     }
+
+    public void setPossible(boolean val){
+        isPossible = val;
+    }
+
+    public boolean getPossible(){
+        return isPossible;
+    }
+
 
     private int idSquare;
 
@@ -58,9 +68,11 @@ public abstract class BaseSquare extends View {
      * @param value
      */
     public void setValue(int value) {
-//        isClicked = false;
+        isClicked = false;
+        isPossible = false;
         this.value = value;
     }
+
 
     /**
      *
