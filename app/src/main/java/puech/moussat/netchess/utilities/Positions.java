@@ -14,6 +14,9 @@ public class Positions {
     private static Square[][] chessGrid;
     private static List<int[]> listCoorddonates = new ArrayList<>();
 
+    //need to be correctly initialize
+    private static boolean isFirstRound = false;
+
     public Positions(Square[][] chessGrid){
         this.chessGrid = chessGrid;
     }
@@ -100,6 +103,30 @@ public class Positions {
         }
     }
 
+    //Variant isMovable for diagonal pawn
+    private static boolean isEnemy(int x, int y, int value){
+
+        if (isAPlace(x,y)) {
+
+            if (value < 6) {
+                //case where original pawn is
+                //then true only if destination is white
+                return (chessGrid[x][y].getValue() > 5 && chessGrid[x][y].getValue() < 12);
+            }
+            else if (value < 12 && value > 5) {
+                //case where original pawn is white
+                //then true only if destination is black
+                return (chessGrid[x][y].getValue() < 6);
+            }
+            else {
+                return false;
+            }
+
+        }else{
+            return false;
+        }
+    }
+
     private static boolean isAPlace(int x, int y){
         return ( (0 <= x && x < 8) && (0 <= y && y < 8) );
     }
@@ -111,98 +138,116 @@ public class Positions {
     //2 cases because they only go foward in their sens
     private static void getBpawn(Square pawn){
 
-        //Is == 7 then black pawn cannot be moved
-        if (pawn.getYPos() != 7) {
-            if (pawn.getXPos() == 0) {
-                //Then only 2 possibility, because pawn is all left
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down+right
+        if (isFirstRound){
+            //Then only 2 possibility
+            int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
+            int[] pos2 = {pawn.getXPos(), pawn.getYPos() + 2}; //down+1
 
+            if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
+                listCoorddonates.add(pos1);
+            }
+            if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
+                listCoorddonates.add(pos2);
+            }
+
+        }else{
+            //Is == 7 then black pawn cannot be moved
+            if (pawn.getYPos() != 7) {
+
+                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
                 if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
                     listCoorddonates.add(pos1);
                 }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
-
-            } else if (pawn.getXPos() == 7) {
-                //Then only 2 possibility, because pawn is all right
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down + left
-
-                if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
-                    listCoorddonates.add(pos1);
-                }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
-            } else {
-                //Regular 3 possibility
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down+left
-                int[] pos3 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down+right
-
-                if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
-                    listCoorddonates.add(pos1);
-                }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
-                if (isMovable(pos3[0], pos3[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
 
 
+                if (pawn.getXPos() == 0) {
+                    //check for border pawn left
+
+                    //down-right
+                    int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down right
+                    if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
+                        listCoorddonates.add(pos2);
+                    }
+
+                } else if (pawn.getXPos() == 7) {
+                    //check for border pawn right
+                    int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down left
+                    if (isEnemy(pos3[0], pos3[1], pawn.getValue())) {
+                        listCoorddonates.add(pos3);
+                    }
+                } else {
+
+                    //regular scenario -> 2 other potential possibilities
+
+                    //check if pawn can take an enemy
+                    int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down right
+                    int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down left
+                    if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
+                        listCoorddonates.add(pos2);
+                    }
+                    if (isEnemy(pos3[0], pos3[1], pawn.getValue())) {
+                        listCoorddonates.add(pos3);
+                    }
+
+                }
             }
         }
+
     }
     private static void getWpawn(Square pawn){
 
-        if (pawn.getYPos() != 0) {
+        if (isFirstRound){
+            //Then only 2 possibility
+            int[] pos1 = {pawn.getXPos(), pawn.getYPos() - 1}; //up
+            int[] pos2 = {pawn.getXPos(), pawn.getYPos() - 2}; //up+1
 
+            if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
+                listCoorddonates.add(pos1);
+            }
+            if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
+                listCoorddonates.add(pos2);
+            }
 
-            if (pawn.getXPos() == 0) {
-                //Then only 2 possibility, because pawn is all left
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down+right
+        }else{
+            //Is == 7 then black pawn cannot be moved
+            if (pawn.getYPos() != 0) {
 
+                int[] pos1 = {pawn.getXPos(), pawn.getYPos() - 1}; //up
                 if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
                     listCoorddonates.add(pos1);
                 }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
+
+
+                if (pawn.getXPos() == 0) {
+                    //check for border pawn left
+
+                    //down-right
+                    int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() - 1}; //up right
+                    if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
+                        listCoorddonates.add(pos2);
+                    }
+
+                } else if (pawn.getXPos() == 7) {
+                    //check for border pawn right
+                    int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() - 1}; //up left
+                    if (isEnemy(pos3[0], pos3[1], pawn.getValue())) {
+                        listCoorddonates.add(pos3);
+                    }
+                } else {
+
+                    //regular scenario -> 2 other potential possibilities
+
+                    //check if pawn can take an enemy
+                    int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() - 1}; //up right
+                    int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() - 1}; //up left
+                    if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
+                        listCoorddonates.add(pos2);
+                    }
+                    if (isEnemy(pos3[0], pos3[1], pawn.getValue())) {
+                        listCoorddonates.add(pos3);
+                    }
+
                 }
-
-            } else if (pawn.getXPos() == 7) {
-                //Then only 2 possibility, because pawn is all right
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down + left
-
-                if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
-                    listCoorddonates.add(pos1);
-                }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
-
-
-            } else {
-                //Regular 3 possibility
-                int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
-                int[] pos2 = {pawn.getXPos() - 1, pawn.getYPos() + 1}; //down+left
-                int[] pos3 = {pawn.getXPos() + 1, pawn.getYPos() + 1}; //down+right
-
-                if (isMovable(pos1[0], pos1[1], pawn.getValue())) {
-                    listCoorddonates.add(pos1);
-                }
-                if (isMovable(pos2[0], pos2[1], pawn.getValue())) {
-                    listCoorddonates.add(pos2);
-                }
-                if (isMovable(pos3[0], pos3[1], pawn.getValue())) {
-                    listCoorddonates.add(pos3);
-                }
-
-
             }
         }
     }
