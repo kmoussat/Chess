@@ -4,11 +4,17 @@ import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
+import android.widget.TextView;
 
 
 public class MainActivity extends Activity {
 
     private static boolean game_initialized = false;
+
+    private TextView timer1;
+    private TextView timer2;
+    private Button reseter;
 
     public static boolean getGameInit(){
         return  game_initialized;
@@ -25,6 +31,10 @@ public class MainActivity extends Activity {
 
         // Disable landscape mode on the activity
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+
+        timer1 = (TextView) findViewById(R.id.timer1);
+        timer2 = (TextView) findViewById(R.id.timer2);
+        reseter = (Button) findViewById(R.id.reseter);
 
 
 

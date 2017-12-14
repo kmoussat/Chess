@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">NETChess</string>
     <string name="gameTitle">ChessGame</string>
+    <string name="time_white">Time white :</string>
+    <string name="time_black">Time black :</string>
+    <string name="reset">Reset</string>
 </resources>
