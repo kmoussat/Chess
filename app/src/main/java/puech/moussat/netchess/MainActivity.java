@@ -14,6 +14,7 @@ public class MainActivity extends Activity {
 
     private TextView timer1;
     private TextView timer2;
+    private TextView currentPlayer;
     private Button reseter;
 
     public static boolean getGameInit(){
@@ -35,6 +36,9 @@ public class MainActivity extends Activity {
         timer1 = (TextView) findViewById(R.id.timer1);
         timer2 = (TextView) findViewById(R.id.timer2);
         reseter = (Button) findViewById(R.id.reseter);
+        currentPlayer = (TextView) findViewById(R.id.currentPlayer);
+
+        currentPlayer.setText(R.string.white);
 
 
 

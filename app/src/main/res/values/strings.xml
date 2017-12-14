@@ -4,4 +4,8 @@
     <string name="time_white">Time white :</string>
     <string name="time_black">Time black :</string>
     <string name="reset">Reset</string>
+    <string name="must_play">must play !</string>
+    <string name="white">white</string>
+    <string name="black">black</string>
+    <string name="turn_number">Turn number :</string>
 </resources>
