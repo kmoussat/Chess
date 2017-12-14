@@ -16,8 +16,11 @@ package puech.moussat.netchess;
 import android.content.Context;
 import android.util.Log;
 
+import java.util.List;
+
 import puech.moussat.netchess.utilities.DisplayBoard;
 import puech.moussat.netchess.utilities.GenerateBoard;
+import puech.moussat.netchess.utilities.Positions;
 import puech.moussat.netchess.views.Board.Square;
 
 
@@ -73,8 +76,11 @@ public class ChessEngine {
                 if( chessGrid[x][y] == null ){
                     chessGrid[x][y] = new Square(context, x, y, posIndicator);
                 }
-                chessGrid[x][y].setValue(grid[x][y]);
+                /// A ETE COMMENT PAR PAUL JEUDI MIDI
+//                chessGrid[x][y].setValue(grid[x][y]);
+
 //                chessGrid[x][y].invalidate();
+
                 posIndicator++;
             }
             posIndicator++;
@@ -114,18 +120,18 @@ public class ChessEngine {
         int[] pawnListW = {7,9,8,10,11,8,9,7};
 
         for (int i = 0; i<8;i++){
-            chessGrid[0][i].setValue(pawnListB[i]);
-            chessGrid[7][i].setValue(pawnListW[i]);
+            chessGrid[i][0].setValue(pawnListB[i]);
+            chessGrid[i][7].setValue(pawnListW[i]);
         }
         for (int i = 0; i<8;i++){
-            chessGrid[1][i].setValue(0);
-            chessGrid[6][i].setValue(6);
+            chessGrid[i][1].setValue(0);
+            chessGrid[i][6].setValue(6);
         }
         for (int i = 0; i<8;i++){
-            chessGrid[2][i].setValue(12);
-            chessGrid[3][i].setValue(12);
-            chessGrid[4][i].setValue(12);
-            chessGrid[5][i].setValue(12);
+            chessGrid[i][2].setValue(12);
+            chessGrid[i][3].setValue(12);
+            chessGrid[i][4].setValue(12);
+            chessGrid[i][5].setValue(12);
         }
 
     }
@@ -159,20 +165,11 @@ public class ChessEngine {
      */
     public void click( int x , int y ) {
         //to reimplement
-        if (x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT && !getCellAt(x, y).isClicked()) {
-            getCellAt(x, y).setClicked();
+        Positions positions = new Positions(chessGrid);
+        List<int[]> moveList = Positions.getMoveList(chessGrid[x][y]);
 
-            if (getCellAt(x, y).getValue() == 0) {
-                for (int xt = -1; xt <= 1; xt++) {
-                    for (int yt = -1; yt <= 1; yt++) {
-                        if (xt != yt) {
-                            click(x + xt, y + yt);
-                        }
-                    }
-                }
-            }
+        //from here we do have a new list of possibilities
 
-        }
 
         //check game status
     }

@@ -71,12 +71,12 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
     @Override
     public void onClick(View v) {
         ChessEngine.getInstance().click(getXPos(), getYPos());
-        Log.e("BPos",String.valueOf(getPosition()));
-        posY = getYPos();
-        posX = getXPos();
-        Log.e("XPos",String.valueOf(posX));
-        Log.e("YPos",String.valueOf(posY));
-        Log.e("idSquare", String.valueOf(getIdSquare()));
+//        Log.e("BPos",String.valueOf(getPosition()));
+//        posY = getYPos();
+//        posX = getXPos();
+//        Log.e("XPos",String.valueOf(posX));
+//        Log.e("YPos",String.valueOf(posY));
+//        Log.e("idSquare", String.valueOf(getIdSquare()));
         //launchClickEngineShort();
     }
 
@@ -283,9 +283,10 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
                 drawBlackKing(canvas);
             }else if(getIdSquare() == 100){
                 drawCircle(canvas);
-            }else{
-                drawNothing(canvas);
             }
+//            else{
+//                drawNothing(canvas);
+//            }
 
 
            // List<int[]> temp = puech.moussat.netchess.utilities.Positions.getMoveList(this);
@@ -303,11 +304,11 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
 
     }
 
-    private void drawNothing(Canvas canvas){
-        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_empty);
-        drawable.setBounds(0,0,getWidth(),getHeight());
-        drawable.draw(canvas);
-    }
+//    private void drawNothing(Canvas canvas){
+//        Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_empty);
+//        drawable.setBounds(0,0,getWidth(),getHeight());
+//        drawable.draw(canvas);
+//    }
 
     private void drawCircle(Canvas canvas ){
         Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_circle);

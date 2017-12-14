@@ -25,9 +25,10 @@ public class Positions {
     // param value is the type of pawn
     public static List<int[]> getMoveList(Square pawn){
 
+        listCoorddonates = new ArrayList<>();
 
         if (pawn.getValue() == 12) {
-            listCoorddonates = new ArrayList<>();
+
             return listCoorddonates;
         }
         else{
@@ -84,23 +85,27 @@ public class Positions {
     //say if a pawn can move to specific coordonate
     // x and y are the destination coordonate and value is the nature of the pawn to move
     private static boolean isMovable(int x, int y, int value){
-        if (isAPlace(x,y)) {
-
-            if (value < 6) {
-                //case where original pawn is black
-                return !(chessGrid[x][y].getValue() < 6);
-            }
-            else if (value < 12 && value > 5) {
-                //case where original pawn is white
-                return !(chessGrid[x][y].getValue() > 5 && chessGrid[x][y].getValue() < 12);
-            }
-            else {
-                return false;
-            }
-
-        }else{
+        if (!isAPlace(x,y)) {
             return false;
         }
+
+        if (value < 6) {
+            //case where original pawn is black
+            if (chessGrid[x][y].getValue() < 6){
+                return false;
+            }else{
+                return true;
+            }
+        }
+
+        if (value < 12 && value > 5) {
+            //case where original pawn is white
+            return !(chessGrid[x][y].getValue() > 5 && chessGrid[x][y].getValue() < 12);
+        }else {
+            return false;
+        }
+
+
     }
 
     //Variant isMovable for diagonal pawn
