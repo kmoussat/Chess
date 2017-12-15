@@ -86,8 +86,7 @@ public class ChessEngine {
                 if( chessGrid[x][y] == null ){
                     chessGrid[x][y] = new Square(context, x, y, posIndicator);
                 }
-                /// A ETE COMMENT PAR PAUL JEUDI MIDI
-//                chessGrid[x][y].setValue(grid[x][y]);
+                chessGrid[x][y].setValue(grid[x][y]);
 
 //                chessGrid[x][y].invalidate();
 
@@ -97,6 +96,14 @@ public class ChessEngine {
         }
 
         setPawns();
+        for (int i = 0; i <= 7; i++) {
+            for (int j = 0; j <= 7; j++) {
+
+                click(i, j, false);
+
+            }
+
+        }
     }
 
     private void setPawns(){

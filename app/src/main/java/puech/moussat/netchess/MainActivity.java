@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -46,13 +47,21 @@ public class MainActivity extends Activity {
         reseter = (Button) findViewById(R.id.reseter);
         currentPlayer = (TextView) findViewById(R.id.currentPlayer);
 
+
         currentPlayer.setText(R.string.white);
-
-
 
 
         Log.e("MainActivity","onCreate");
         ChessEngine.getInstance().createGrid(this);
+
+        reseter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ChessEngine.getInstance().createGrid(MainActivity.this);
+            }
+        });
+
+
 
 
     }
