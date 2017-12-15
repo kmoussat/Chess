@@ -16,6 +16,7 @@ package puech.moussat.netchess;
 import android.content.Context;
 import android.util.Log;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import puech.moussat.netchess.utilities.DisplayBoard;
@@ -32,15 +33,15 @@ public class ChessEngine {
 
     private Context context;
 
-    private Square[][] chessGrid = new Square[WIDTH][HEIGHT];
+    private static Square[][] chessGrid = new Square[WIDTH][HEIGHT];
 
-    private int roundCount = 1;
+    private static int roundCount = 1;
 
     public int getRoundCount() {
         return roundCount;
     }
     public void setRoundCount(int roundCount) {
-        this.roundCount = roundCount;
+        roundCount = roundCount;
     }
 
     /**
@@ -213,13 +214,103 @@ public class ChessEngine {
     }
 
 
+    public static boolean hasLost(){
+        //tell if the king of the current player is still up
+
+        int kingValue = getCurrentKing();
+
+        for (int i = 0;i<8;i++){
+            for (int j = 0; j<8;j++){
+                //if king still alive then current player has not lost yet
+                if (chessGrid[i][j].getValue() == kingValue){
+                    return false;
+                }
+            }
+        }
+
+        return false;
+
+    }
+
     /**
      *
      * @return
      */
-    private boolean checkEnd(){
-        //TO REIMPLEMENT
-        return false;
+    private static int checkEnd(){
+
+        /**
+         * Method to call in beginning of each turn
+         *
+         * return 0 if no end
+         * return 1 if chec
+         * return 2 if checkmate
+         *
+         */
+
+
+
+        //Position of the King
+        int[] kingPosition = new int[2];
+        List<Square> remainingOpposants = new ArrayList<>();
+        int kingValue = getCurrentKing();
+
+
+        for (int i = 0;i<8;i++){
+            for (int j = 0; j<8;j++){
+                //getting king's position
+                if (chessGrid[i][j].getValue() == kingValue){
+                    kingPosition[0] = chessGrid[i][j].getXPos();
+                    kingPosition[1] = chessGrid[i][j].getYPos();
+                }
+
+                //getting remaining enemy
+                if (isEnemy(kingValue,chessGrid[i][j].getValue())){
+                    remainingOpposants.add(chessGrid[i][j]);
+                }
+
+            }
+        }
+
+        //for each atacket check if his possibility = king position
+        for (Square attacker : remainingOpposants){
+            List<int[]> possibilities = Positions.getMoveList(attacker);
+            for (int[] pos : possibilities){
+                if (pos == kingPosition){
+                    //check !!!!!
+
+                    //check if checkmate by looking at the king moves
+                    List<int[]> kingmove = Positions.getMoveList(chessGrid[kingPosition[0]][kingPosition[1]]);
+                    if (kingmove.size() == 0){
+                        //CHEKMATE !
+                        return 2;
+                    }else{
+                        //CHECK !!!
+                        return 1;
+                    }
+                }
+            }
+        }
+
+        return 0;
+    }
+
+    private static boolean isEnemy(int teamValue, int piece){
+        //if black
+        if (teamValue < 6){
+            //return true if piece is white
+            return (piece < 12 && piece > 5);
+        }else{
+            //if white -> return true if piece is black
+            return (piece < 5);
+        }
+    }
+
+    private static int getCurrentKing(){
+        if (roundCount%2 == 0) {
+            return  5;
+        }else {
+            return  11;
+        }
     }
 
     public String whosTurn(){
@@ -229,6 +320,7 @@ public class ChessEngine {
             return "white";
         }
     }
+
 
 }
 
