@@ -21,8 +21,13 @@ import java.util.List;
 
 import puech.moussat.netchess.utilities.DisplayBoard;
 import puech.moussat.netchess.utilities.GenerateBoard;
+import puech.moussat.netchess.utilities.Pieces;
+import puech.moussat.netchess.utilities.Pos;
 import puech.moussat.netchess.utilities.Positions;
 import puech.moussat.netchess.views.Board.Square;
+
+import static puech.moussat.netchess.MainActivity.setCurrentPlayer;
+import static puech.moussat.netchess.utilities.Positions.setIsFirstRound;
 
 
 public class ChessEngine {
@@ -31,17 +36,22 @@ public class ChessEngine {
     public static final int WIDTH = 8;
     public static final int HEIGHT = 8;
 
+    // Player 1 is White / Player 2 is Black
+    private int player = 1;
+
     private Context context;
 
     private static Square[][] chessGrid = new Square[WIDTH][HEIGHT];
 
-    private static int roundCount = 1;
+    private static  int roundCount = 1;
 
-    public int getRoundCount() {
+    private static boolean canChangeRound = false;
+
+    private int getRoundCount() {
         return roundCount;
     }
-    public void setRoundCount(int roundCount) {
-        roundCount = roundCount;
+    public static void setRoundCount(int rC) {
+        roundCount = rC;
     }
 
     /**
@@ -51,6 +61,9 @@ public class ChessEngine {
     public static ChessEngine getInstance() {
         if( instance == null ){
             instance = new ChessEngine();
+            setRoundCount(1);
+            setIsFirstRound(true);
+            puech.moussat.netchess.utilities.Pos.setIsFirstRound(true);
         }
         return instance;
     }
@@ -96,8 +109,8 @@ public class ChessEngine {
         }
 
         setPawns();
-        for (int i = 0; i <= 7; i++) {
-            for (int j = 0; j <= 7; j++) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
 
                 click(i, j, false);
 
@@ -158,7 +171,7 @@ public class ChessEngine {
      * @param position
      * @return
      */
-    public Square getCellAt(int position) {
+    public static Square getCellAt(int position) {
         int x = position % WIDTH;
         int y = position / HEIGHT;
 
@@ -171,7 +184,7 @@ public class ChessEngine {
      * @param y
      * @return
      */
-    public Square getCellAt(int x , int y ){
+    public static Square getCellAt(int x , int y ){
         return chessGrid[x][y];
     }
 
@@ -181,44 +194,147 @@ public class ChessEngine {
      */
     public void click(int x , int y, boolean val) {
         //to reimplement
+
+        // Black and White
+        int[] pawnList;
+        boolean proceed = false;
+
+        //Log.e("turn", String.valueOf(roundCount));
+        if (roundCount%2 == 0){
+            puech.moussat.netchess.MainActivity.setCurrentPlayer("black ");
+            //Log.e("Black","Black");
+            player = 2;
+            pawnList = new int[]{0, 1, 2, 3, 4, 5};
+        }else{
+            try{
+                puech.moussat.netchess.MainActivity.setCurrentPlayer("white ");
+            }catch (Exception e){
+                Log.e("Error",String.valueOf(e));
+            }
+            player = 1;
+            pawnList = new int[]{6, 7, 8, 9, 10, 11};
+
+           // Log.e("White","White");
+        }
+
+
+
+        //Log.e("RoundCount",String.valueOf(roundCount));
+
         getCellAt(x, y).setClicked();
 
-        Positions positions = new Positions(chessGrid);
-        List<int[]> moveList = Positions.getMoveList(chessGrid[x][y]);
-
-            if(val) {
-
-                Log.e("InnerLength:", String.valueOf(moveList.size()));
-                for (int i = 0; i < moveList.size(); i++) {
-                    int[] possible = moveList.get(i);
-
-                    Log.e("posssss",String.valueOf(possible[0]));
-                    Log.e("posssss",String.valueOf(possible[1]));
-
-                    getCellAt(possible[0], possible[1]).setPossible(true);
 
 
-                }
+
+        boolean source_detected = false;
+        boolean possible_detected = false;
+        boolean destination_detected = false;
+        Pieces src = new Pieces(-1,-1);
 
 
+            if (val) {
+
+                // check First Click
                 for (int i = 0; i <= 7; i++) {
                     for (int j = 0; j <= 7; j++) {
+                        if (getCellAt(i, j).getSource()) {
+                            source_detected = true;
+                            src = new Pieces(i, j);
+                        }
                         if (getCellAt(i, j).getPossible()) {
-                            click(i, j, false);
+                            possible_detected = true;
                         }
                     }
 
                 }
+                Log.e("================", "============");
+
+                Log.e("sx", String.valueOf(x));
+                Log.e("sy", String.valueOf(y));
+                Log.e("SquareID", String.valueOf(getCellAt(x, y).getIdSquare()));
+                Log.e("source", String.valueOf(source_detected));
+                Log.e("possible", String.valueOf(possible_detected));
+
+
+                if (source_detected && possible_detected) {
+                    Log.e("First","OPTION");
+                    if (!getCellAt(x, y).getSource() && getCellAt(x, y).getPossible()) {
+                        destination_detected = true;
+                        getCellAt(x, y).setDestination(true);
+                        int id = getCellAt(src.getPieceX(), src.getPieceY()).getIdSquare();
+                        getCellAt(x, y).setIdSquare(id);
+                        getCellAt(src.getPieceX(), src.getPieceY()).setIdSquare(12);
+
+                        for (int i = 0; i <= 7; i++) {
+                            for (int j = 0; j <= 7; j++) {
+                                getCellAt(i, j).setSource(false);
+                                getCellAt(i, j).setPossible(false);
+                                getCellAt(i, j).setDestination(false);
+                            }
+
+                        }
+
+                        roundCount = roundCount + 1;
+
+                        if(roundCount > 2){
+                            setIsFirstRound(false);
+                            puech.moussat.netchess.utilities.Pos.setIsFirstRound(false);
+                        }
+
+                    }
+                } else{
+
+                    Log.e("Second","OPTION");
+
+                    for(int pl = 0; pl < pawnList.length; pl++){
+                        if(getCellAt(x,y).getIdSquare() == pawnList[pl]){
+                            proceed = true;
+                        }
+                    }
+
+                    Log.e("Proceed",String.valueOf(proceed));
+                    if(proceed) {
+
+                        Pos positions = new Pos(chessGrid);
+                        List<int[]> moveList = Pos.getMoveList(chessGrid[x][y]);
+
+                        Log.e("InnerLength:", String.valueOf(moveList.size()));
+
+                        if (moveList.size() > 0) {
+                            getCellAt(x, y).setSource(true);
+
+                            Log.e("InnerLength:", String.valueOf(moveList.size()));
+                            for (int i = 0; i < moveList.size(); i++) {
+                                int[] possible = moveList.get(i);
+
+                                Log.e("posssss", String.valueOf(possible[0]));
+                                Log.e("posssss", String.valueOf(possible[1]));
+
+                                getCellAt(possible[0], possible[1]).setPossible(true);
+
+
+                            }
+                        }
+                    }
+
+
+                }
+
+                Log.e("destination", String.valueOf(destination_detected));
+
+
+                for (int i = 0; i <= 7; i++) {
+                    for (int j = 0; j <= 7; j++) {
+                        click(i, j, false);
+                    }
+
+                }
+
+
             }
 
-
-
-
-        //from here we do have a new list of possibilities
-
-
-        //check game status
     }
+
 
 
     public static boolean hasLost(){
@@ -253,7 +369,6 @@ public class ChessEngine {
          * return 2 if checkmate
          *
          */
-
 
 
         //Position of the King
@@ -320,10 +435,12 @@ public class ChessEngine {
         }
     }
 
-    public String whosTurn(){
+    private static String whosTurn(){
         if (roundCount%2 == 0){
+            setCurrentPlayer("black ");
             return "black";
         }else{
+            setCurrentPlayer("white ");
             return "white";
         }
     }

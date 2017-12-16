@@ -22,11 +22,29 @@ import puech.moussat.netchess.ChessEngine;
 public abstract class BaseSquare extends View {
 
     private int value;
+    private boolean isSource;
+    private boolean isDestination;
     private boolean isClicked;
     private boolean isPossible;
 
     private int x , y;
     private int position;
+
+    public void setSource(boolean val){
+        isSource = val;
+    }
+
+    public boolean getSource(){
+        return isSource;
+    }
+
+    public void setDestination(boolean val){
+        isDestination = val;
+    }
+
+    public boolean getDestination(){
+        return isDestination;
+    }
 
     public int getIdSquare() {
         return idSquare;
@@ -70,6 +88,8 @@ public abstract class BaseSquare extends View {
     public void setValue(int value) {
         isClicked = false;
         isPossible = false;
+        isSource = false;
+        isDestination = false;
         this.value = value;
     }
 

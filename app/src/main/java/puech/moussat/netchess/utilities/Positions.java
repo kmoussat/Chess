@@ -1,5 +1,7 @@
 package puech.moussat.netchess.utilities;
 
+import android.util.Log;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,8 +16,18 @@ public class Positions {
     private static Square[][] chessGrid;
     private static List<int[]> listCoorddonates = new ArrayList<>();
 
+    public static boolean isIsFirstRound() {
+        return isFirstRound;
+    }
+
+    public static void setIsFirstRound(boolean isFirstRound) {
+        Positions.isFirstRound = isFirstRound;
+    }
+
     //need to be correctly initialize
     private static boolean isFirstRound = false;
+
+
 
     public Positions(Square[][] chessGrid){
         this.chessGrid = chessGrid;
@@ -27,15 +39,18 @@ public class Positions {
 
         listCoorddonates = new ArrayList<>();
 
-        if (pawn.getValue() == 12) {
+        Log.e("pawn",String.valueOf(pawn.getIdSquare()));
 
+        if (pawn.getIdSquare() == 12) {
+            listCoorddonates.clear();
             return listCoorddonates;
         }
         else{
             /*
             * each function in the switch case will fill or not the possibilities of move
             * */
-            switch (pawn.getValue()){
+            listCoorddonates.clear();
+            switch (pawn.getIdSquare()){
                 case 0:
                     getBpawn(pawn);
                     break;
@@ -75,6 +90,7 @@ public class Positions {
             }
 
             return listCoorddonates;
+
 
         }
 
@@ -142,6 +158,7 @@ public class Positions {
     //regular pawn can move one straight or one diagonal a head (left or right)
     //2 cases because they only go foward in their sens
     private static void getBpawn(Square pawn){
+
 
         if (isFirstRound){
             //Then only 2 possibility
@@ -214,6 +231,8 @@ public class Positions {
             }
 
         }else{
+
+            Log.e("SecWhite","WWWW");
             //Is == 7 then black pawn cannot be moved
             if (pawn.getYPos() != 0) {
 
@@ -226,6 +245,8 @@ public class Positions {
                 if (pawn.getXPos() == 0) {
                     //check for border pawn left
 
+                    int[] posUp = {pawn.getXPos(), pawn.getYPos() - 1}; //up
+                    listCoorddonates.add(posUp);
                     //down-right
                     int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() - 1}; //up right
                     if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
@@ -233,16 +254,23 @@ public class Positions {
                     }
 
                 } else if (pawn.getXPos() == 7) {
+                    int[] posUp = {pawn.getXPos(), pawn.getYPos() - 1}; //up
+                    listCoorddonates.add(posUp);
                     //check for border pawn right
+                    Log.e("SecWhite","Border Pawn Right");
                     int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() - 1}; //up left
                     if (isEnemy(pos3[0], pos3[1], pawn.getValue())) {
                         listCoorddonates.add(pos3);
                     }
+
+
                 } else {
 
                     //regular scenario -> 2 other potential possibilities
 
                     //check if pawn can take an enemy
+                    int[] posUp = {pawn.getXPos(), pawn.getYPos() - 1}; //up
+                    listCoorddonates.add(posUp);
                     int[] pos2 = {pawn.getXPos() + 1, pawn.getYPos() - 1}; //up right
                     int[] pos3 = {pawn.getXPos() - 1, pawn.getYPos() - 1}; //up left
                     if (isEnemy(pos2[0], pos2[1], pawn.getValue())) {
@@ -253,6 +281,8 @@ public class Positions {
                     }
 
                 }
+
+
             }
         }
     }

@@ -143,7 +143,12 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
         Paint paint = new Paint();
         Rect r = new Rect(0, 0, getWidth(), getHeight());
 
-        if(MainActivity.getGameInit() == false) {
+        if(!MainActivity.getGameInit()) {
+
+            //Log.e("id",String.valueOf(getPosition()));
+            setPossible(false);
+            setSource(false);
+            setDestination(false);
 
             paint.setStyle(Paint.Style.FILL);
             //diference between 2 cases
@@ -169,8 +174,8 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
 
             canvas.drawRect(r, paint);
 
-            //Log.e("id",String.valueOf(getPosition()));
-            setPossible(false);
+
+
             // Black pieces - Always on top
             if (getPosition() == 0 || getPosition() == 7) {
                 drawBlackRook(canvas);
@@ -253,14 +258,20 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
                 }
             }
 
+            if(getSource()){
+                paint.setColor(getResources().getColor(R.color.source));
+            }
+
 
             canvas.drawRect(r, paint);
 
-            Log.e("Chess Board" , "Cell::onDraw");
+            //Log.e("Chess Board" , "Cell::onDraw");
 
 
 
-
+            if(getPossible()){
+                drawCircle(canvas);
+            }
 
 
             if(getIdSquare() == 0){
@@ -286,11 +297,15 @@ public class Square extends puech.moussat.netchess.views.Board.BaseSquare implem
             }else if(getIdSquare() == 10){
                 drawWhiteQueen(canvas);
             }else if(getIdSquare() == 11){
-                drawBlackKing(canvas);
+                drawWhiteKing(canvas);
             }else if(getPossible()){
                 drawCircle(canvas);
             }
-            Log.e("posssss",String.valueOf(getPossible()));
+
+            if(getPossible()){
+                drawCircle(canvas);
+            }
+            //Log.e("posssss",String.valueOf(getDestination()));
 
 
 
