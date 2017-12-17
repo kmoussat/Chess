@@ -5,9 +5,9 @@ package puech.moussat.netchess.utilities;
  */
 
 /**
- * Minesweeper
+ * Chess
  *
- * This class displays the Minefield generated in console view
+ * This class displays the Chess board generated in console view
  *
  * @author  Ken Moussat
  * @version 1.0

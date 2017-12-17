@@ -7,7 +7,7 @@ package puech.moussat.netchess.utilities;
 /**
  * Minesweeper
  *
- * This class generates the Minefield
+ * This class generates the Chess Board
  *
  * Squares are drawn using the Canvas package.
  *

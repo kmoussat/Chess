@@ -17,6 +17,7 @@ import android.content.Context;
 import android.util.Log;
 import android.widget.Toast;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import puech.moussat.netchess.utilities.Chrono;
@@ -35,8 +36,8 @@ public class ChessEngine {
     public static final int WIDTH = 8;
     public static final int HEIGHT = 8;
 
-    private static Chrono chrono_P1 = new Chrono();
-    private static Chrono chrono_P2 = new Chrono();
+    private static Chrono chrono_P1;
+    private static Chrono chrono_P2;
 
     // Player 1 is White / Player 2 is Black
     private int player = 1;
@@ -64,7 +65,6 @@ public class ChessEngine {
         if( instance == null ){
             instance = new ChessEngine();
             setRoundCount(1);
-            chrono_P1.start();
 
             puech.moussat.netchess.utilities.Pos.setIsFirstRound(true);
         }
@@ -209,37 +209,50 @@ public class ChessEngine {
 
         //Log.e("turn", String.valueOf(roundCount));
         if (roundCount%2 == 0){
-            try{
-            puech.moussat.netchess.MainActivity.setT1("Time white: " + chrono_P1.getElapsedTimeTxt());
-            }catch (Exception e){
-                Log.e("Error",String.valueOf(e));
-            }
+
 
             puech.moussat.netchess.MainActivity.setCurrentPlayer("black ");
             //Log.e("Black","Black");
-            try{
-            chrono_P1.stop();
-            if(getRoundCount() < 3){
-                chrono_P2.start();
-            }else{
-                chrono_P2.resume();
+            if(val){
+                try{
+                    if(getRoundCount() == 2){
+                        chrono_P2 = new Chrono();
+                        chrono_P2.start();
+                        chrono_P1.pause();
+                        puech.moussat.netchess.MainActivity.setT1("Time white: " + chrono_P1.getElapsedTimeTxt());
+                        Log.e("Time White: ",chrono_P1.getElapsedTimeTxt());
+                    }else{
+                        chrono_P2.resume();
+                        chrono_P1.pause();
+                        puech.moussat.netchess.MainActivity.setT1("Time white: " + chrono_P1.getElapsedTimeTxt());
+                        Log.e("Time White: ",chrono_P1.getElapsedTimeTxt());
+                    }
+                }catch (Exception e){
+                    Log.e("Error",String.valueOf(e));
+                }
             }
-            }catch (Exception e){
-                Log.e("Error",String.valueOf(e));
-            }
+
+
 
             player = 2;
             pawnList = new int[]{0, 1, 2, 3, 4, 5};
         }else{
 
-            try{
-            if(getRoundCount() > 1){
-                chrono_P1.resume();
-                chrono_P2.stop();
-                puech.moussat.netchess.MainActivity.setT2("Time black: " + chrono_P2.getElapsedTimeTxt());
-            }
-            }catch (Exception e){
-                Log.e("Error",String.valueOf(e));
+            if(val) {
+                try {
+                    if (getRoundCount() == 1) {
+                        chrono_P1 = new Chrono();
+                        chrono_P1.start();
+                    } else {
+                        chrono_P1.resume();
+                        chrono_P2.pause();
+                        puech.moussat.netchess.MainActivity.setT2("Time black: " + chrono_P2.getElapsedTimeTxt());
+                        Log.e("Time Black: ", chrono_P2.getElapsedTimeTxt());
+
+                    }
+                } catch (Exception e) {
+                    Log.e("Error", String.valueOf(e));
+                }
             }
 
             try{
@@ -370,6 +383,24 @@ public class ChessEngine {
 
 
             if(getRoundCount() > 2 && val == true) {
+
+
+                boolean stalemate = isPat(chessGrid);
+
+                if(stalemate){
+                    Toast.makeText(context, "Stalemate! No winners!",
+                            Toast.LENGTH_LONG).show();
+
+                    for (int i = 0; i <= 7; i++) {
+                        for (int j = 0; j <= 7; j++) {
+                            getCellAt(i, j).invalidate();
+                        }
+
+                    }
+                }else{
+                    Log.e("StalemateCheck","Nothing to declare");
+                }
+                // Check and CheckMate Checks
                 try {
                     int checkendblack = checkEndBlack();
                     int checkendwhite = checkEndWhite();
@@ -536,6 +567,81 @@ public class ChessEngine {
         }
     }
 
+    //50 moves rule -> null ask ?
+
+//checkmate impossible
+// 1 - king vs king
+// 2 - king & Bishop vs king
+// 3 - king & knight vs king
+// 4 - king & bishop vs king & bishop
+
+    public static boolean isPat(Square[][] chessGrid){
+
+
+        int countB = 0, countW = 0;
+        List<Square> remainingBlack = new ArrayList<>();
+        List<Square> remainingWhite = new ArrayList<>();
+
+
+        for (int i = 0; i<8;i++){
+            for (int j = 0; j<8;j++){
+
+                //Counting remainning piece to conditions
+                if (chessGrid[i][j].getValue() < 6) {
+                    countB++;
+                    if (chessGrid[i][j].getValue() == 2 || chessGrid[i][j].getValue() == 3) {
+                        remainingBlack.add(chessGrid[i][j]);
+                    }
+                }
+                if (chessGrid[i][j].getValue() > 5 && chessGrid[i][j].getValue() < 12) {
+                    countW++;
+                    if (chessGrid[i][j].getValue() == 8 || chessGrid[i][j].getValue() == 9) {
+                        remainingBlack.add(chessGrid[i][j]);
+                    }
+                }
+
+                //getting remaining values
+
+
+            }
+        }
+
+        if (countW < 3 && countB <3) {
+            //The king isn't count in the list
+
+            if ( remainingBlack.size() == 0 && remainingWhite.size() == 0 ) {
+                //Only two king remaining
+                return true;
+            }
+
+            if (remainingBlack.size() == 0 && remainingWhite.size() == 1) {
+                //king vs king and bishop
+                if (remainingWhite.get(0).getIdSquare() == 8 || remainingWhite.get(0).getIdSquare() == 9) {
+                    return true;
+                }
+            }
+
+            if (remainingWhite.size() == 0 && remainingBlack.size() == 1) {
+                //king vs king and bishop REVERSE TEAM
+                if (remainingBlack.get(0).getIdSquare() == 3 || remainingBlack.get(0).getIdSquare() == 2) {
+                    return true;
+                }
+            }
+
+            if( remainingWhite.size() == 1 && remainingWhite.size() == 1){
+                //king + bishop vs king + bishop
+                if (remainingWhite.get(0).getIdSquare() == 8 && remainingBlack.get(0).getIdSquare() == 2) {
+                    return true;
+                }
+            }
+
+
+        }else{
+            return false;
+        }
+
+        return false;
+    }
 
 }
 

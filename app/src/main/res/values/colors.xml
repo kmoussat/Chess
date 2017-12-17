@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#3F51B5</color>
-    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorPrimary">#805202</color>
+    <color name="colorPrimaryDark">#805202</color>
     <color name="colorAccent">#FF4081</color>
 
-    <color name="background">#FFDFDFDF</color>
+    <color name="background">#b99a83</color>
 
     <color name="board1">#b7600f</color>
     <color name="board2">#ffcfa1</color>

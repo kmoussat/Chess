@@ -121,9 +121,13 @@ public class Pos {
 
 
         }else{
-            if(pawn.getYPos() <= 7 && getCellAt(pawn.getXPos(),pawn.getYPos()+1).getIdSquare() == 12){
+            try{
+            if(pawn.getYPos() <= 7 && getCellAt(pawn.getXPos(),pawn.getYPos()+1).getIdSquare() == 12) {
                 int[] pos1 = {pawn.getXPos(), pawn.getYPos() + 1}; //down
                 listCoorddonates.add(pos1);
+            }
+            }catch (Exception e){
+                //do nothing
             }
 
             try {
@@ -161,9 +165,13 @@ public class Pos {
 
 
         }else{
+            try{
             if(pawn.getYPos() >= 0 && getCellAt(pawn.getXPos(),pawn.getYPos()-1).getIdSquare() == 12) {
                 int[] pos1 = {pawn.getXPos(), pawn.getYPos() - 1}; //up
                 listCoorddonates.add(pos1);
+            }
+            }catch (Exception e){
+                //do nothing
             }
 
             try {
