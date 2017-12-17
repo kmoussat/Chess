@@ -20,9 +20,10 @@ public class MainActivity extends Activity {
 
     private static boolean game_initialized = false;
 
-    private TextView timer1;
-    private TextView timer2;
+    private static TextView timer1;
+    private static TextView timer2;
     private static TextView currentPlayer;
+    private static TextView tnumber;
     private static String cPlayer;
     private Button reseter;
 
@@ -47,6 +48,18 @@ public class MainActivity extends Activity {
         game_initialized = val;
     }
 
+    public static void setT1(String t1){
+        timer1.setText(t1);
+    }
+
+    public static void setT2(String t2){
+        timer2.setText(t2);
+    }
+
+    public static void setTNumber(String t){
+        tnumber.setText(t);
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,6 +72,7 @@ public class MainActivity extends Activity {
         timer2 = (TextView) findViewById(R.id.timer2);
         reseter = (Button) findViewById(R.id.reseter);
         currentPlayer = (TextView) findViewById(R.id.currentPlayer);
+        tnumber = (TextView) findViewById(R.id.turn_number);
 
 
         currentPlayer.setText(R.string.white);

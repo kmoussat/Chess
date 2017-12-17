@@ -15,19 +15,18 @@ package puech.moussat.netchess;
 
 import android.content.Context;
 import android.util.Log;
+import android.widget.Toast;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import puech.moussat.netchess.utilities.Chrono;
 import puech.moussat.netchess.utilities.DisplayBoard;
 import puech.moussat.netchess.utilities.GenerateBoard;
 import puech.moussat.netchess.utilities.Pieces;
 import puech.moussat.netchess.utilities.Pos;
-import puech.moussat.netchess.utilities.Positions;
 import puech.moussat.netchess.views.Board.Square;
 
 import static puech.moussat.netchess.MainActivity.setCurrentPlayer;
-import static puech.moussat.netchess.utilities.Positions.setIsFirstRound;
 
 
 public class ChessEngine {
@@ -35,6 +34,9 @@ public class ChessEngine {
 
     public static final int WIDTH = 8;
     public static final int HEIGHT = 8;
+
+    private static Chrono chrono_P1 = new Chrono();
+    private static Chrono chrono_P2 = new Chrono();
 
     // Player 1 is White / Player 2 is Black
     private int player = 1;
@@ -62,7 +64,8 @@ public class ChessEngine {
         if( instance == null ){
             instance = new ChessEngine();
             setRoundCount(1);
-            setIsFirstRound(true);
+            chrono_P1.start();
+
             puech.moussat.netchess.utilities.Pos.setIsFirstRound(true);
         }
         return instance;
@@ -195,17 +198,50 @@ public class ChessEngine {
     public void click(int x , int y, boolean val) {
         //to reimplement
 
+        try {
+            puech.moussat.netchess.MainActivity.setTNumber("Turn number: " + getRoundCount());
+        }catch (Exception e){
+            Log.e("Error",String.valueOf(e));
+        }
         // Black and White
         int[] pawnList;
         boolean proceed = false;
 
         //Log.e("turn", String.valueOf(roundCount));
         if (roundCount%2 == 0){
+            try{
+            puech.moussat.netchess.MainActivity.setT1("Time white: " + chrono_P1.getElapsedTimeTxt());
+            }catch (Exception e){
+                Log.e("Error",String.valueOf(e));
+            }
+
             puech.moussat.netchess.MainActivity.setCurrentPlayer("black ");
             //Log.e("Black","Black");
+            try{
+            chrono_P1.stop();
+            if(getRoundCount() < 3){
+                chrono_P2.start();
+            }else{
+                chrono_P2.resume();
+            }
+            }catch (Exception e){
+                Log.e("Error",String.valueOf(e));
+            }
+
             player = 2;
             pawnList = new int[]{0, 1, 2, 3, 4, 5};
         }else{
+
+            try{
+            if(getRoundCount() > 1){
+                chrono_P1.resume();
+                chrono_P2.stop();
+                puech.moussat.netchess.MainActivity.setT2("Time black: " + chrono_P2.getElapsedTimeTxt());
+            }
+            }catch (Exception e){
+                Log.e("Error",String.valueOf(e));
+            }
+
             try{
                 puech.moussat.netchess.MainActivity.setCurrentPlayer("white ");
             }catch (Exception e){
@@ -277,7 +313,6 @@ public class ChessEngine {
                         roundCount = roundCount + 1;
 
                         if(roundCount > 2){
-                            setIsFirstRound(false);
                             puech.moussat.netchess.utilities.Pos.setIsFirstRound(false);
                         }
 
@@ -333,33 +368,59 @@ public class ChessEngine {
 
             }
 
-    }
 
+            if(getRoundCount() > 2 && val == true) {
+                try {
+                    int checkendblack = checkEndBlack();
+                    int checkendwhite = checkEndWhite();
 
+                    if (checkendblack == 1) {
+                        Toast.makeText(context, "Black checked!",
+                                Toast.LENGTH_LONG).show();
+                    } else if (checkendblack == 2) {
+                        Toast.makeText(context, "Black checkmated! White wins!",
+                                Toast.LENGTH_LONG).show();
+                        for (int i = 0; i <= 7; i++) {
+                            for (int j = 0; j <= 7; j++) {
+                                getCellAt(i, j).invalidate();
+                            }
 
-    public static boolean hasLost(){
-        //tell if the king of the current player is still up
+                        }
+                    } else{
+                        Log.e("BlackCheck","Nothing to declare");
+                    }
 
-        int kingValue = getCurrentKing();
+                    if (checkendwhite == 1) {
+                        Toast.makeText(context, "White checked!",
+                                Toast.LENGTH_LONG).show();
+                    } else if (checkendwhite == 2) {
+                        Toast.makeText(context, "White checkmated! Black wins!",
+                                Toast.LENGTH_LONG).show();
+                        for (int i = 0; i <= 7; i++) {
+                            for (int j = 0; j <= 7; j++) {
+                                getCellAt(i, j).invalidate();
+                            }
 
-        for (int i = 0;i<8;i++){
-            for (int j = 0; j<8;j++){
-                //if king still alive then current player has not lost yet
-                if (chessGrid[i][j].getValue() == kingValue){
-                    return false;
+                        }
+                    }
+                    else{
+                        Log.e("WhiteCheck","Nothing to declare");
+                    }
+                }catch(Exception e){
+                    Log.e("Error",String.valueOf(e));
                 }
             }
-        }
 
-        return false;
 
     }
+
+
 
     /**
      *
      * @return
      */
-    private static int checkEnd(){
+    private static int checkEndBlack() {
 
         /**
          * Method to call in beginning of each turn
@@ -369,70 +430,100 @@ public class ChessEngine {
          * return 2 if checkmate
          *
          */
+        int x_black_king = -1;
+        int y_black_king = -1;
 
 
-        //Position of the King
-        int[] kingPosition = new int[2];
-        List<Square> remainingOpposants = new ArrayList<>();
-        int kingValue = getCurrentKing();
-
-
-        for (int i = 0;i<8;i++){
-            for (int j = 0; j<8;j++){
-                //getting king's position
-                if (chessGrid[i][j].getValue() == kingValue){
-                    kingPosition[0] = chessGrid[i][j].getXPos();
-                    kingPosition[1] = chessGrid[i][j].getYPos();
+        for (int i = 0; i <= 7; i++) {
+            for (int j = 0; j <= 7; j++) {
+                if(getCellAt(i,j).getIdSquare() == 5){
+                    x_black_king = i;
+                    y_black_king = j;
                 }
-
-                //getting remaining enemy
-                if (isEnemy(kingValue,chessGrid[i][j].getValue())){
-                    remainingOpposants.add(chessGrid[i][j]);
-                }
-
             }
         }
 
-        //for each atacket check if his possibility = king position
-        for (Square attacker : remainingOpposants){
-            List<int[]> possibilities = Positions.getMoveList(attacker);
-            for (int[] pos : possibilities){
-                if (pos == kingPosition){
-                    //check !!!!!
+        for (int i = 0; i <= 7; i++) {
+            for (int j = 0; j <= 7; j++) {
+                if(getCellAt(i,j).getIdSquare() > 5 && getCellAt(i,j).getIdSquare() != 12){
+                    List<int[]> moveList = Pos.getMoveList(chessGrid[i][j]);
+                    if(moveList.size() > 0) {
+                        for (int k = 0; k < moveList.size(); k++) {
+                            int[] pos = moveList.get(k);
+                            if (pos[0] == x_black_king && pos[1] == y_black_king) {
+                                if (whosTurn().equals("black")) {
+                                    //check
 
-                    //check if checkmate by looking at the king moves
-                    List<int[]> kingmove = Positions.getMoveList(chessGrid[kingPosition[0]][kingPosition[1]]);
-                    if (kingmove.size() == 0){
-                        //CHEKMATE !
-                        return 2;
-                    }else{
-                        //CHECK !!!
-                        return 1;
+                                    return 1;
+                                } else {
+                                    //check mate
+                                    return 2;
+                                }
+                            }
+                        }
                     }
                 }
+
             }
+
         }
 
         return 0;
     }
 
-    private static boolean isEnemy(int teamValue, int piece){
-        //if black
-        if (teamValue < 6){
-            //return true if piece is white
-            return (piece < 12 && piece > 5);
-        }else{
-            //if white -> return true if piece is black
-            return (piece < 5);
-        }
-    }
 
-    private static int getCurrentKing(){
-        if (roundCount%2 == 0) {
-            return  5;
-        }else {
-            return  11;
+    /**
+     *
+     * @return
+     */
+    private static int checkEndWhite() {
+
+        /**
+         * Method to call in beginning of each turn
+         *
+         * return 0 if no end
+         * return 1 if chec
+         * return 2 if checkmate
+         *
+         */
+        int x_white_king = -1;
+        int y_white_king = -1;
+
+
+        for (int i = 0; i <= 7; i++) {
+            for (int j = 0; j <= 7; j++) {
+                if(getCellAt(i,j).getIdSquare() == 11){
+                    x_white_king = i;
+                    y_white_king = j;
+                }
+            }
         }
+
+        for (int i = 0; i <= 7; i++) {
+            for (int j = 0; j <= 7; j++) {
+                if(getCellAt(i,j).getIdSquare() < 6 && getCellAt(i,j).getIdSquare() != 12){
+                    List<int[]> moveList = Pos.getMoveList(chessGrid[i][j]);
+                    if(moveList.size() > 0) {
+                        for (int k = 0; k < moveList.size(); k++) {
+                            int[] pos = moveList.get(k);
+                            if (pos[0] == x_white_king && pos[1] == y_white_king) {
+                                if (whosTurn().equals("white")) {
+                                    //check
+                                    return 1;
+                                } else {
+                                    //check mate
+                                    return 2;
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+        return 0;
     }
 
     private static String whosTurn(){
