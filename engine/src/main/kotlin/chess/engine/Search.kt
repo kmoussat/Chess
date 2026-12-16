@@ -24,7 +24,12 @@ class Searcher(
     var nodes = 0L
         private set
 
-    fun bestMove(pos: Position): Move? {
+    private val onPath = HashSet<Long>()
+
+    /** [history] are hashes of earlier positions of the game; repeating one scores as a draw. */
+    fun bestMove(pos: Position, history: List<Long> = emptyList()): Move? {
+        onPath.clear()
+        onPath.addAll(history)
         val root = pos.legalMoves()
         if (root.isEmpty()) return null
         if (root.size == 1) return root[0]
@@ -85,6 +90,19 @@ class Searcher(
     }
 
     private fun negamax(pos: Position, depth: Int, alphaIn: Int, betaIn: Int, ply: Int): Int {
+        if (ply > 0) {
+            val h = pos.hash
+            if (!onPath.add(h)) return 0 // repetition of a position from the game or the current line
+            try {
+                return search(pos, depth, alphaIn, betaIn, ply)
+            } finally {
+                onPath.remove(h)
+            }
+        }
+        return search(pos, depth, alphaIn, betaIn, ply)
+    }
+
+    private fun search(pos: Position, depth: Int, alphaIn: Int, betaIn: Int, ply: Int): Int {
         nodes++
         if ((nodes and 1023L) == 0L && System.nanoTime() > deadline) aborted = true
         if (aborted) return 0

@@ -42,5 +42,5 @@ fun ChessTheme(boardTheme: BoardTheme, content: @Composable () -> Unit) {
         dark -> darkColorScheme()
         else -> lightColorScheme()
     }
-    MaterialTheme(colorScheme = scheme, content = content)
+    MaterialTheme(colorScheme = scheme, typography = ChessTypography, content = content)
 }

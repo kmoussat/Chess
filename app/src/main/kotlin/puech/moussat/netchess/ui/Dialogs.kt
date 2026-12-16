@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -50,6 +51,11 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Size
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -83,20 +89,71 @@ fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () ->
     )
 }
 
+enum class Tone { WIN, LOSS, DRAW }
+
 @Composable
-fun ResultDialog(r: GameResult, puzzle: Boolean, onNew: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(r.title) },
-        text = {
-            Column {
-                Text(if (puzzle) "Well done." else "by ${r.reason}")
-                if (!puzzle) TextButton(onReview) { Text("Review the game") }
+fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, onNew: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
+    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().clickable(onClick = onClose), contentAlignment = Alignment.Center) {
+            if (tone == Tone.WIN) Confetti(Modifier.fillMaxSize())
+            val pop = remember { androidx.compose.animation.core.Animatable(0f) }
+            LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(0.55f, androidx.compose.animation.core.Spring.StiffnessLow)) }
+            val icon = when { puzzle -> IconKind.PUZZLE; tone == Tone.WIN -> IconKind.TROPHY; tone == Tone.LOSS -> IconKind.FACE_SAD; else -> IconKind.EQUALS }
+            val accent = when (tone) { Tone.WIN -> GColor(0xFFFFB300); Tone.LOSS -> GColor(0xFF78909C); Tone.DRAW -> GColor(0xFF42A5F5) }
+            Surface(
+                Modifier.padding(28.dp).widthIn(max = 380.dp).graphicsLayer { scaleX = 0.7f + 0.3f * pop.value; scaleY = 0.7f + 0.3f * pop.value; alpha = pop.value.coerceIn(0f, 1f) }
+                    .clickable(enabled = false) {},
+                shape = RoundedCornerShape(28.dp), shadowElevation = 16.dp, color = MaterialTheme.colorScheme.surface,
+            ) {
+                Column(
+                    Modifier.background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.22f), GColor.Transparent))).padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        Modifier.size(96.dp).clip(CircleShape).background(accent.copy(alpha = 0.2f)).graphicsLayer { rotationZ = (1f - pop.value) * -25f },
+                        contentAlignment = Alignment.Center,
+                    ) { ChessIcon(icon, accent, 56.dp) }
+                    Text(headline, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(
+                        if (puzzle) "Nicely found." else when (tone) {
+                            Tone.WIN -> "${r.title} by ${r.reason}"
+                            Tone.LOSS -> "${r.title} by ${r.reason}. Every loss teaches something."
+                            Tone.DRAW -> "Drawn by ${r.reason}"
+                        },
+                        fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    androidx.compose.material3.Button(onNew, Modifier.fillMaxWidth()) { Text(if (puzzle) "Next puzzle" else "New game", fontWeight = FontWeight.Bold) }
+                    if (!puzzle) androidx.compose.material3.FilledTonalButton(onReview, Modifier.fillMaxWidth()) { Text("Review the game") }
+                    TextButton(onClose) { Text("View board") }
+                }
             }
-        },
-        confirmButton = { TextButton(onNew) { Text(if (puzzle) "Next puzzle" else "New game") } },
-        dismissButton = { TextButton(onClose) { Text("View board") } },
-    )
+        }
+    }
+}
+
+/** Falling confetti for a win. Runs once for about four seconds. */
+@Composable
+private fun Confetti(modifier: Modifier) {
+    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { progress.animateTo(1f, androidx.compose.animation.core.tween(4800, easing = androidx.compose.animation.core.LinearEasing)) }
+    val pieces = remember {
+        val r = java.util.Random(7)
+        List(110) { floatArrayOf(r.nextFloat(), r.nextFloat() * 0.35f, 0.5f + r.nextFloat(), r.nextFloat() * 6f, r.nextInt(6).toFloat(), 4f + r.nextFloat() * 6f) }
+    }
+    val colors = listOf(0xFFFFB300, 0xFFE53935, 0xFF1E88E5, 0xFF43A047, 0xFFEC407A, 0xFF8E24AA).map { GColor(it) }
+    Canvas(modifier) {
+        val p = progress.value
+        for (c in pieces) {
+            val t = ((p - c[1]) / (1f - c[1])).coerceIn(0f, 1f)
+            if (t <= 0f || t >= 1f) continue
+            val x = c[0] * size.width + kotlin.math.sin(t * 6f + c[3]) * 30f * density
+            val y = -20f + t * (size.height + 60f) * c[2].coerceAtMost(1.2f) / 1.2f
+            rotate(t * 360f * (1 + c[3] % 2), Offset(x, y)) {
+                drawRect(colors[c[4].toInt()].copy(alpha = 1f - t * t), Offset(x, y), Size(c[5] * density, c[5] * 0.55f * density))
+            }
+        }
+    }
 }
 
 @Composable
@@ -199,7 +256,10 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 Text("Theme", fontWeight = FontWeight.SemiBold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Themes.presets.forEach { t ->
-                        FilterChip(selected = look.themeId == t.id, onClick = { update { it.copy(themeId = t.id) } }, label = { Text("${t.emoji} ${t.name}") })
+                        FilterChip(
+                            selected = look.themeId == t.id, onClick = { update { it.copy(themeId = t.id) } }, label = { Text(t.name) },
+                            leadingIcon = { ThemeSwatch(t, 18.dp, Modifier.clip(RoundedCornerShape(4.dp))) },
+                        )
                     }
                     FilterChip(
                         selected = look.themeId == "custom",
@@ -212,7 +272,8 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                                 )
                             }
                         },
-                        label = { Text("🎨 Custom") },
+                        label = { Text("Custom") },
+                        leadingIcon = { ChessIcon(IconKind.PALETTE, MaterialTheme.colorScheme.onSurfaceVariant, 18.dp) },
                     )
                 }
 
@@ -242,6 +303,10 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 SwitchRow("Board coordinates", look.showCoordinates) { v -> update { it.copy(showCoordinates = v) } }
                 SwitchRow("Evaluation bar (computer analysis)", look.evalBar) { v -> update { it.copy(evalBar = v) } }
                 SwitchRow("High-contrast highlights", look.highContrast) { v -> update { it.copy(highContrast = v) } }
+                SwitchRow("Theme animations (snow, bats, bubbles ...)", look.decorations) { v -> update { it.copy(decorations = v) } }
+                SwitchRow("3D board tilt", look.tilt3d) { v -> update { it.copy(tilt3d = v) } }
+                SwitchRow("Match app icon to theme", look.themedIcon) { v -> update { it.copy(themedIcon = v) } }
+                Text("The launcher may take a moment to show the new icon.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

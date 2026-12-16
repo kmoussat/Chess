@@ -65,10 +65,71 @@ data class GameResult(val winner: Color?, val reason: String) {
     val pgn: String get() = when (winner) { Color.WHITE -> "1-0"; Color.BLACK -> "0-1"; null -> "1/2-1/2" }
 }
 
+enum class Screen { MENU, GAME }
+
+enum class MenuSort(val label: String) { DIFFICULTY("Difficulty"), RECENT("Recent"), PROGRESS("Most moves") }
+
+/** How paused games are grouped in the main menu, hardest first. */
+enum class Category(val label: String) {
+    MASTER("Master"), STRONG("Strong"), CLUB("Club"), CASUAL("Casual"), BEGINNER("Beginner"),
+    TWO_PLAYERS("Two players"), PUZZLES("Puzzles"),
+}
+
+/** A game that was set aside and can be resumed from the main menu. */
+data class SavedGame(
+    val id: Long,
+    val mode: Mode,
+    val level: Level?,
+    val humanColor: Color,
+    val timeControl: TimeControl,
+    val puzzleKind: PuzzleKind,
+    val puzzleId: Int,
+    val startFen: String,
+    val moves: String,
+    val whiteMs: Long,
+    val blackMs: Long,
+    val savedAt: Long,
+) {
+    val category: Category
+        get() = when (mode) {
+            Mode.TWO_PLAYER -> Category.TWO_PLAYERS
+            Mode.PUZZLE -> Category.PUZZLES
+            Mode.VS_COMPUTER -> when (level) {
+                Level.MASTER -> Category.MASTER
+                Level.STRONG -> Category.STRONG
+                Level.CLUB -> Category.CLUB
+                Level.BEGINNER -> Category.BEGINNER
+                else -> Category.CASUAL
+            }
+        }
+    val plies: Int get() = if (moves.isBlank()) 0 else moves.trim().split(' ').size
+
+    fun toLine(): String = listOf(
+        id, mode.name, level?.name ?: "", humanColor.name, timeControl.name, puzzleKind.name, puzzleId, startFen, moves, whiteMs, blackMs, savedAt,
+    ).joinToString("\t")
+
+    companion object {
+        fun fromLine(line: String): SavedGame? = runCatching {
+            val f = line.split('\t')
+            SavedGame(
+                f[0].toLong(), Mode.valueOf(f[1]), f[2].takeIf { it.isNotEmpty() }?.let { Level.valueOf(it) }, Color.valueOf(f[3]),
+                TimeControl.valueOf(f[4]), PuzzleKind.valueOf(f[5]), f[6].toInt(), f[7], f.getOrElse(8) { "" }, f[9].toLong(), f[10].toLong(), f[11].toLong(),
+            )
+        }.getOrNull()
+    }
+}
+
 enum class EventKind { MOVE, CAPTURE, CASTLE, CHECK, END, WRONG }
 
 /** Fired for every live move so the screen can animate it and play a sound. */
-data class MoveEvent(val serial: Int, val kind: EventKind, val move: Move?, val animate: Boolean)
+data class MoveEvent(
+    val serial: Int,
+    val kind: EventKind,
+    val move: Move?,
+    val animate: Boolean,
+    val captured: chess.engine.Piece? = null,
+    val capturedSq: Int = -1,
+)
 
 data class ReviewEntry(val ply: Int, val san: String, val mover: Color, val lossCp: Int, val label: String, val evalAfter: Int)
 
@@ -120,6 +181,8 @@ data class UiState(
     val puzzleMateIn: Int?,
     val drawOfferPending: Boolean,
     val puzzleSolvedCount: Int,
+    /** A draw the side to move can claim now (threefold repetition or fifty-move rule), or null. */
+    val claim: String?,
 ) {
     val viewing: Boolean get() = viewPly != null
 }
@@ -127,6 +190,7 @@ data class UiState(
 class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("chess", Context.MODE_PRIVATE)
     private val historyFile = File(app.filesDir, "history.tsv")
+    private val libraryFile = File(app.filesDir, "library.tsv")
     private val puzzles: List<Puzzle> by lazy {
         runCatching { Puzzle.parseAll(app.assets.open("puzzles.txt").bufferedReader().readText()) }.getOrDefault(emptyList())
     }
@@ -143,6 +207,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private var hintJob: Job? = null
     private var evalJob: Job? = null
     private var reviewJob: Job? = null
+    private var drawJob: Job? = null
+    private var puzzleJob: Job? = null
     private var noticeJob: Job? = null
     private var puzzle: Puzzle? = null
     private var viewPly: Int? = null
@@ -155,6 +221,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private var clockRunning = false
     private var lastTick = 0L
     private var serial = 0
+    private var currentId = System.currentTimeMillis()
 
     var whiteMs by mutableLongStateOf(0L); private set
     var blackMs by mutableLongStateOf(0L); private set
@@ -162,13 +229,88 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var event by mutableStateOf<MoveEvent?>(null); private set
     var review by mutableStateOf<ReviewState?>(null); private set
     var ui by mutableStateOf(buildUi()); private set
+    var screen by mutableStateOf(Screen.MENU); private set
+    var library by mutableStateOf<List<SavedGame>>(emptyList()); private set
+    var menuSort by mutableStateOf(MenuSort.DIFFICULTY); private set
 
     init {
         restore()
+        library = loadLibrary()
+        menuSort = runCatching { MenuSort.valueOf(prefs.getString("menuSort", "") ?: "") }.getOrDefault(MenuSort.DIFFICULTY)
         refresh()
         viewModelScope.launch { tickLoop() }
         maybeAiMove()
         maybeEval()
+    }
+
+    // ---------- main menu and paused games ----------
+
+    fun openMenu() {
+        screen = Screen.MENU
+        save()
+    }
+
+    fun continueCurrent() {
+        screen = Screen.GAME
+        lastTick = SystemClock.elapsedRealtime()
+        maybeAiMove()
+    }
+
+    fun startFromMenu(s: GameSettings) {
+        newGame(s)
+        screen = Screen.GAME
+        lastTick = SystemClock.elapsedRealtime()
+    }
+
+    fun changeMenuSort(sort: MenuSort) {
+        menuSort = sort
+        prefs.edit().putString("menuSort", sort.name).apply()
+    }
+
+    /** The game on the board right now, if it is worth continuing (moves played, not finished). */
+    fun currentSnapshot(): SavedGame? {
+        if (override != null || game.moves.isEmpty() || game.status().isOver) return null
+        return SavedGame(
+            currentId, settings.mode, if (settings.mode == Mode.VS_COMPUTER) settings.level else null, settings.humanColor,
+            settings.timeControl, settings.puzzleKind, puzzle?.id ?: -1, game.startPosition.toFen(), game.serializeMoves(),
+            whiteMs, blackMs, System.currentTimeMillis(),
+        )
+    }
+
+    /** Sets the current game aside as a paused game (used before anything replaces it). */
+    private fun parkCurrent() {
+        val snap = currentSnapshot() ?: return
+        library = (library.filter { it.id != snap.id } + snap).takeLast(100)
+        saveLibrary()
+    }
+
+    fun resumeGame(id: Long) {
+        val sg = library.firstOrNull { it.id == id } ?: return
+        library = library.filter { it.id != id }
+        saveLibrary()
+        val start = runCatching { Position.fromFen(sg.startFen) }.getOrDefault(Position.initial())
+        resetSession(GameSettings(sg.mode, sg.humanColor, sg.level ?: settings.level, sg.timeControl, sg.puzzleKind), Game.fromMoves(sg.moves, start))
+        currentId = sg.id
+        puzzle = if (sg.mode == Mode.PUZZLE) puzzles.firstOrNull { it.id == sg.puzzleId } else null
+        whiteMs = sg.whiteMs
+        blackMs = sg.blackMs
+        save()
+        refresh()
+        screen = Screen.GAME
+        lastTick = SystemClock.elapsedRealtime()
+        maybeAiMove()
+    }
+
+    fun deleteSaved(id: Long) {
+        library = library.filter { it.id != id }
+        saveLibrary()
+    }
+
+    private fun loadLibrary(): List<SavedGame> =
+        if (libraryFile.exists()) libraryFile.readLines().mapNotNull { SavedGame.fromLine(it) } else emptyList()
+
+    private fun saveLibrary() {
+        libraryFile.writeText(library.joinToString("\n") { it.toLine() } + if (library.isEmpty()) "" else "\n")
     }
 
     // ---------- app settings ----------
@@ -178,8 +320,23 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val e = prefs.edit()
         look.save(e)
         e.apply()
+        applyLauncherIcon()
         maybeEval()
         refresh()
+    }
+
+    /** Switches the launcher icon alias to match the theme (or back to the classic icon). */
+    private fun applyLauncherIcon() {
+        val ctx = getApplication<Application>()
+        val pm = ctx.packageManager
+        val wanted = if (look.themedIcon && look.themeId != "custom") look.themeId else "classical"
+        for (id in listOf("classical", "oldtimes", "minimal", "hightech", "xmas", "halloween", "paddys", "summer", "forest", "candy", "midnight", "ocean")) {
+            val cn = android.content.ComponentName(ctx.packageName, "puech.moussat.netchess.Icon" + id.replaceFirstChar { it.uppercase() })
+            val state = if (id == wanted) android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED else android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            val current = pm.getComponentEnabledSetting(cn)
+            val already = current == state || (current == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && id == "classical" && state == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
+            if (!already) runCatching { pm.setComponentEnabledSetting(cn, state, android.content.pm.PackageManager.DONT_KILL_APP) }
+        }
     }
 
     // ---------- user actions ----------
@@ -260,9 +417,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         maybeAiMove()
     }
 
-    fun nextPuzzle() = startPuzzle(settings.copy(mode = Mode.PUZZLE))
+    fun nextPuzzle() = startPuzzle(settings.copy(mode = Mode.PUZZLE), forceRandom = true)
 
-    private fun startPuzzle(s: GameSettings) {
+    private fun startPuzzle(s: GameSettings, forceRandom: Boolean = false) {
         val pool = when (s.puzzleKind) {
             PuzzleKind.DAILY -> puzzles
             PuzzleKind.MATE1 -> puzzles.filter { it.mateIn == 1 }
@@ -273,7 +430,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val solved = solvedIds()
-        val p = if (s.puzzleKind == PuzzleKind.DAILY) {
+        val p = if (s.puzzleKind == PuzzleKind.DAILY && !forceRandom) {
             pool[((System.currentTimeMillis() / 86_400_000L) % pool.size).toInt()]
         } else {
             (pool.filter { it.id !in solved }.ifEmpty { pool }).random()
@@ -291,7 +448,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun resetSession(newSettings: GameSettings, newGame: Game) {
+        parkCurrent()
         cancelJobs()
+        currentId = System.currentTimeMillis()
         settings = newSettings
         game = newGame
         selected = null
@@ -314,6 +473,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         aiJob?.cancel(); aiJob = null
         hintJob?.cancel(); hintJob = null
         reviewJob?.cancel(); reviewJob = null
+        if (review?.running == true) review = null
+        drawJob?.cancel(); drawJob = null
+        puzzleJob?.cancel(); puzzleJob = null
     }
 
     fun undo() {
@@ -327,6 +489,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         promotion = null
         hint = null
         drawOffer = false
+        // a flagged clock must not re-flag at once: give the side a few seconds back
+        if (settings.timeControl.enabled) {
+            if (whiteMs == 0L) whiteMs = 10_000
+            if (blackMs == 0L) blackMs = 10_000
+        }
         game.undo()
         val oneSided = settings.mode != Mode.TWO_PLAYER
         if (oneSided && game.moves.isNotEmpty() && game.turn != settings.humanColor) game.undo()
@@ -376,12 +543,23 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         val pos = game.position
         val computer = settings.humanColor.opposite
-        viewModelScope.launch {
+        val plies = game.moves.size
+        drawJob?.cancel()
+        drawJob = viewModelScope.launch {
             val white = withContext(Dispatchers.Default) { Searcher(3, 1200).scoreForWhite(pos) }
+            drawJob = null
+            if (game.moves.size != plies || override != null) return@launch
             val computerScore = if (computer == Color.WHITE) white else -white
             if (computerScore <= 40) endWith(GameResult(null, "agreement"))
             else showNotice("The computer declined the draw")
         }
+    }
+
+    /** Claims a draw by threefold repetition or the fifty-move rule (FIDE Laws 9.2 and 9.3). */
+    fun claimDraw() {
+        val c = game.claimableDraw() ?: return
+        cancelJobs()
+        endWith(GameResult(null, "${c.label} (claimed)"))
     }
 
     fun answerDraw(accept: Boolean) {
@@ -423,8 +601,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         showNotice("Thinking…")
+        val hintHistory = game.historyHashes()
         hintJob = viewModelScope.launch {
-            val m = withContext(Dispatchers.Default) { Searcher(5, 2500).bestMove(pos) }
+            val m = withContext(Dispatchers.Default) { Searcher(5, 2500).bestMove(pos, hintHistory) }
             hintJob = null
             if (game.position === pos) {
                 hint = m
@@ -445,8 +624,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         val pos = displayPosition()
         val key = pos.toFen()
-        if (evalFor == key && evalCp != null) return
         evalJob?.cancel()
+        if (evalFor == key && evalCp != null) return
         evalJob = viewModelScope.launch {
             val cp = withContext(Dispatchers.Default) { Searcher(3, 700).scoreForWhite(pos) }
             evalFor = key
@@ -518,6 +697,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val g = Pgn.parse(text) ?: return false
         resetSession(GameSettings(Mode.TWO_PLAYER, Color.WHITE, settings.level, TimeControl.NONE), g)
         puzzle = null
+        recorded = true // imported games are not part of the played-games history
         whiteMs = 0; blackMs = 0
         save()
         refresh()
@@ -555,6 +735,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun record(r: GameResult) {
         if (settings.mode == Mode.PUZZLE || game.moves.isEmpty()) return
+        if (game.startPosition.toFen() != Position.START_FEN) return // history only stores standard games
         val line = listOf(
             System.currentTimeMillis(), settings.mode.name, if (settings.mode == Mode.VS_COMPUTER) settings.level.name else "",
             settings.humanColor.name, r.winner?.name ?: "", r.reason, game.serializeMoves(),
@@ -581,14 +762,16 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             val now = SystemClock.elapsedRealtime()
             val dt = now - lastTick
             lastTick = now
-            if (!clockRunning || !settings.timeControl.enabled) continue
+            if (!clockRunning || screen != Screen.GAME || !settings.timeControl.enabled) continue
             if (override != null || game.status().isOver) continue
             if (game.moves.size < 2) continue // the clock starts once both sides have moved
             if (game.turn == Color.WHITE) whiteMs = (whiteMs - dt).coerceAtLeast(0) else blackMs = (blackMs - dt).coerceAtLeast(0)
             if (whiteMs == 0L || blackMs == 0L) {
                 val loser = if (whiteMs == 0L) Color.WHITE else Color.BLACK
                 cancelJobs()
-                endWith(GameResult(loser.opposite, "time out"))
+                // FIDE 6.9: if the opponent could never checkmate, the game is drawn instead of lost
+                if (game.position.canPossiblyCheckmate(loser.opposite)) endWith(GameResult(loser.opposite, "time out"))
+                else endWith(GameResult(null, "time out, no mating material"))
             }
         }
     }
@@ -616,7 +799,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             capture -> EventKind.CAPTURE
             else -> EventKind.MOVE
         }
-        event = MoveEvent(++serial, kind, move, true)
+        val epSq = if (before[move.from]?.type == PieceType.PAWN && before[move.to] == null && chess.engine.Sq.file(move.from) != chess.engine.Sq.file(move.to))
+            chess.engine.Sq.make(chess.engine.Sq.file(move.to), chess.engine.Sq.rank(move.from)) else -1
+        val capSq = if (epSq >= 0) epSq else move.to
+        event = MoveEvent(++serial, kind, move, true, if (capture) before[capSq] else null, if (capture) capSq else -1)
         hint = null
         // increment is awarded once the clock is running for that side
         if (settings.timeControl.incSec > 0 && game.moves.size > 2) {
@@ -650,8 +836,12 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val left = remaining - 1
-        viewModelScope.launch {
+        val plies = game.moves.size
+        puzzleJob?.cancel()
+        puzzleJob = viewModelScope.launch {
             delay(450)
+            puzzleJob = null
+            if (game.moves.size != plies) return@launch
             val reply = MateSolver.bestDefense(game.position, left)
             if (reply != null) commit(reply)
         }
@@ -663,10 +853,23 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val position = game.position
         val plies = game.moves.size
         val level = settings.level
+        val history = game.historyHashes()
+        val canClaim = game.claimableDraw() != null
+        val computer = game.turn
         aiJob = viewModelScope.launch {
             refresh() // shows the "thinking" indicator
             val started = SystemClock.elapsedRealtime()
-            val move = withContext(Dispatchers.Default) { level.searcher().bestMove(position) }
+            if (canClaim) {
+                // the computer claims a repetition/fifty-move draw unless it is clearly better
+                val white = withContext(Dispatchers.Default) { Searcher(3, 800).scoreForWhite(position) }
+                val mine = if (computer == Color.WHITE) white else -white
+                if (mine <= 50 && game.moves.size == plies && override == null) {
+                    aiJob = null
+                    claimDraw()
+                    return@launch
+                }
+            }
+            val move = withContext(Dispatchers.Default) { level.searcher().bestMove(position, history) }
             val wait = 350 - (SystemClock.elapsedRealtime() - started)
             if (wait > 0) delay(wait)
             aiJob = null
@@ -750,6 +953,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             puzzleMateIn = if (settings.mode == Mode.PUZZLE) puzzleLeft else null,
             drawOfferPending = drawOffer,
             puzzleSolvedCount = solvedIds().size,
+            claim = if (live && result == null) game.claimableDraw()?.label else null,
         )
     }
 
@@ -764,6 +968,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private fun save() {
         prefs.edit()
             .putString("moves", game.serializeMoves())
+            .putLong("currentId", currentId)
             .putString("startFen", game.startPosition.toFen())
             .putString("mode", settings.mode.name)
             .putString("color", settings.humanColor.name)
@@ -801,6 +1006,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             override = GameResult(if (w.isEmpty()) null else Color.valueOf(w), reason)
             resultDismissed = true
         }
+        currentId = prefs.getLong("currentId", System.currentTimeMillis())
         recorded = gameResult() != null // a game that was already over when the app started has been recorded
     }
 }
@@ -811,5 +1017,5 @@ fun previewState(pos: Position, last: Move?): UiState = UiState(
     san = emptyList(), thinking = false, flipped = false, promotion = null, result = null, showResult = false,
     capturedByWhite = emptyList(), capturedByBlack = emptyList(), balance = 0, canUndo = false, settings = GameSettings(),
     viewPly = null, totalPlies = 0, hint = null, evalCp = null, opening = null, notice = null, puzzleMateIn = null,
-    drawOfferPending = false, puzzleSolvedCount = 0,
+    drawOfferPending = false, puzzleSolvedCount = 0, claim = null,
 )

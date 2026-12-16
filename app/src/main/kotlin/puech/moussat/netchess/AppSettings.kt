@@ -17,6 +17,9 @@ data class AppSettings(
     val showCoordinates: Boolean = true,
     val evalBar: Boolean = false,
     val highContrast: Boolean = false,
+    val decorations: Boolean = true,
+    val tilt3d: Boolean = false,
+    val themedIcon: Boolean = false,
 ) {
     fun save(e: SharedPreferences.Editor) {
         e.putString("themeId", themeId)
@@ -25,6 +28,7 @@ data class AppSettings(
             .putBoolean("sound", sound).putBoolean("haptics", haptics).putBoolean("animations", animations)
             .putBoolean("showLegal", showLegalMoves).putBoolean("showCoords", showCoordinates)
             .putBoolean("evalBar", evalBar).putBoolean("highContrast", highContrast)
+            .putBoolean("decor", decorations).putBoolean("tilt3d", tilt3d).putBoolean("themedIcon", themedIcon)
     }
 
     companion object {
@@ -39,6 +43,8 @@ data class AppSettings(
                 showLegalMoves = p.getBoolean("showLegal", d.showLegalMoves),
                 showCoordinates = p.getBoolean("showCoords", d.showCoordinates),
                 evalBar = p.getBoolean("evalBar", d.evalBar), highContrast = p.getBoolean("highContrast", d.highContrast),
+                decorations = p.getBoolean("decor", d.decorations), tilt3d = p.getBoolean("tilt3d", d.tilt3d),
+                themedIcon = p.getBoolean("themedIcon", d.themedIcon),
             )
         }
     }

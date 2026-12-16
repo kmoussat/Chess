@@ -55,6 +55,13 @@ class ExtrasTest {
         assertEquals(g.position.toFen(), back.position.toFen())
     }
 
+    @Test fun overDisambiguatedSanIsAccepted() {
+        val pos = Position.initial()
+        assertEquals("g1f3", Pgn.parseSan(pos, "Ngf3")?.uci)
+        assertEquals("g1f3", Pgn.parseSan(pos, "Ng1f3")?.uci)
+        assertEquals("g1f3", Pgn.parseSan(pos, "Nf3")?.uci)
+    }
+
     @Test fun mateSolver() {
         val pos = Position.fromFen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1")
         assertEquals(listOf("a1a8"), MateSolver.mateMoves(pos, 1).map { it.uci })

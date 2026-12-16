@@ -18,3 +18,26 @@
   hint arrow, evaluation bar, game review, replay, draw offers, puzzles, history and stats, PGN share/import.
 - Game review compares equal total depth (depth 3 before the move vs depth 2 after) to avoid horizon-parity noise.
 - Tested on the Pixel 9 Pro and the API 34 emulator.
+
+## 2026-12-16 – rules audit (v2.1.1)
+- Checked against the FIDE Laws of Chess (2023 edition, still the latest on handbook.fide.com): articles 3.7 (pawn,
+  en passant, promotion), 3.8 (castling), 5.2.2 (dead position), 5.2.3 (agreement), 6.9 (flag fall), 9.2/9.3
+  (claims), 9.6 (fivefold, 75 moves, checkmate takes precedence).
+- Changed: threefold repetition and the fifty-move rule are now claims (Draw button turns into Claim); fivefold
+  repetition and the 75-move rule are automatic; a flag fall is a draw when the opponent cannot possibly
+  checkmate; the computer avoids repeating positions and claims draws when it is not clearly better.
+- Cross-check: 16,301 positions from 150 random games compared with python-chess legal moves, 0 mismatches
+  (FuzzTest dumps the positions; the comparison script is not part of the repo). Fuzz test also checks undo,
+  PGN and move-list round trips.
+
+## 2026-12-16 – v2.2.0
+- Rules audit fixes (claims, flag-fall draw, repetition-aware search) and the independent code review's nine bug
+  fixes (stale jobs after undo/new game, wrong draw-offer text, repeated daily puzzle, duplicate import records,
+  over-disambiguated SAN, animation replay).
+- Visuals: piece bevel and drop shadow, framed board with textures and sheen, glowing highlights, pulsing check,
+  spring move animation and capture effect, themed background animation, optional 3D tilt, Nunito typeface,
+  confetti result card, per-theme launcher icons (activity aliases), custom vector icon set.
+- Main menu with animated intro, Continue card, paused-game library (library.tsv) grouped by difficulty.
+- Lesson: sharing one VectorPainter between different draw sizes in the same frame ghosts; use separate painters
+  or non-painter thumbnails.
+- Global rule recorded: no emoji icons in development projects.

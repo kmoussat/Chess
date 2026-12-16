@@ -16,7 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import puech.moussat.netchess.ui.ChessTheme
 import puech.moussat.netchess.ui.Themes
-import puech.moussat.netchess.ui.GameScreen
+import puech.moussat.netchess.ui.ChessApp
 
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
                 LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.resumeClock() }
                 LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.pauseClock() }
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    GameScreen(vm)
+                    ChessApp(vm)
                 }
             }
         }

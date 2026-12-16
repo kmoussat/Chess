@@ -303,6 +303,27 @@ class Position(
     }
 
     /**
+     * Whether [attacker] could possibly deliver checkmate by any series of legal moves, including
+     * cooperation from the opponent (FIDE 6.9 and 5.2.2). Conservative: it only answers false for
+     * the clear cases (bare king, or a lone minor piece against a bare king).
+     */
+    fun canPossiblyCheckmate(attacker: Color): Boolean {
+        var others = 0
+        var minors = 0
+        var defenderOthers = 0
+        for (p in board) {
+            if (p == null || p.type == PieceType.KING) continue
+            if (p.color == attacker) {
+                others++
+                if (p.type == PieceType.KNIGHT || p.type == PieceType.BISHOP) minors++
+            } else defenderOthers++
+        }
+        if (others == 0) return false
+        if (others == 1 && minors == 1 && defenderOthers == 0) return false
+        return true
+    }
+
+    /**
      * Key used for repetition detection: placement, side to move, castling rights, and the
      * en passant square only when an en passant capture is actually possible.
      */

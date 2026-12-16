@@ -10,6 +10,16 @@ object Pgn {
         val legal = pos.legalMoves()
         legal.firstOrNull { clean(toSan(pos, it)) == want }?.let { return it }
         legal.firstOrNull { it.uci == want.lowercase() }?.let { return it }
+        // tolerate over-disambiguated SAN such as Ngf3 or Ng1f3 (extra file, rank or full from-square)
+        legal.firstOrNull {
+            val pc = pos[it.from] ?: return@firstOrNull false
+            if (pc.type == PieceType.PAWN) return@firstOrNull false
+            val letter = pc.type.letter.toString()
+            val to = Sq.name(it.to)
+            val from = Sq.name(it.from)
+            val variants = listOf(letter + from[0] + to, letter + from[1] + to, letter + from + to)
+            variants.any { v -> v == want.replace("x", "") }
+        }?.let { return it }
         // tolerate "e8Q" style promotions without "="
         val noEq = want.replace("=", "")
         return legal.firstOrNull { clean(toSan(pos, it)).replace("=", "") == noEq }

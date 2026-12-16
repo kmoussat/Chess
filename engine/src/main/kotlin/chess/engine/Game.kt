@@ -1,5 +1,8 @@
 package chess.engine
 
+/** Draws a player may claim under FIDE Laws 9.2 (threefold repetition) and 9.3 (fifty-move rule). */
+enum class DrawClaim(val label: String) { REPETITION("threefold repetition"), FIFTY_MOVES("fifty-move rule") }
+
 enum class GameStatus {
     ONGOING, CHECK, CHECKMATE, STALEMATE, DRAW_INSUFFICIENT_MATERIAL, DRAW_FIFTY_MOVES, DRAW_REPETITION;
 
@@ -94,6 +97,17 @@ class Game(start: Position = Position.initial()) {
         return true
     }
 
+    /** A draw the player to move may claim right now (FIDE 9.2 / 9.3), or null. */
+    fun claimableDraw(): DrawClaim? {
+        if (status().isOver) return null
+        if (repetitionCount() >= 3) return DrawClaim.REPETITION
+        if (position.halfmoveClock >= 100) return DrawClaim.FIFTY_MOVES
+        return null
+    }
+
+    /** Hashes of all earlier positions, so a search can recognise repetitions of the game so far. */
+    fun historyHashes(): List<Long> = positions.dropLast(1).map { it.hash }
+
     /** How many times the current position has occurred in this game. */
     fun repetitionCount(): Int = keyCounts[position.repetitionKey()] ?: 0
 
@@ -102,8 +116,10 @@ class Game(start: Position = Position.initial()) {
         val check = pos.inCheck()
         if (pos.legalMoves().isEmpty()) return if (check) GameStatus.CHECKMATE else GameStatus.STALEMATE
         if (pos.hasInsufficientMaterial()) return GameStatus.DRAW_INSUFFICIENT_MATERIAL
-        if (repetitionCount() >= 3) return GameStatus.DRAW_REPETITION
-        if (pos.halfmoveClock >= 100) return GameStatus.DRAW_FIFTY_MOVES
+        // FIDE 9.6: fivefold repetition and the seventy-five-move rule end the game automatically
+        // (checkmate, tested above, takes precedence). Threefold and fifty moves are claims, see claimableDraw().
+        if (repetitionCount() >= 5) return GameStatus.DRAW_REPETITION
+        if (pos.halfmoveClock >= 150) return GameStatus.DRAW_FIFTY_MOVES
         return if (check) GameStatus.CHECK else GameStatus.ONGOING
     }
 

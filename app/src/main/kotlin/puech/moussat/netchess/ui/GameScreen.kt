@@ -5,7 +5,16 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.view.HapticFeedbackConstants
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import puech.moussat.netchess.AppSettings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,6 +83,8 @@ fun GameScreen(vm: GameViewModel) {
     val look = vm.look
     val theme = Themes.resolve(look)
     val painters = rememberPiecePainters()
+    val iconPainters = rememberPiecePainters()   // small captured-piece icons use their own painters
+    val settingsPainters = rememberPiecePainters()
     val ctx = LocalContext.current
     val view = LocalView.current
     var showNew by remember { mutableStateOf(false) }
@@ -97,22 +108,28 @@ fun GameScreen(vm: GameViewModel) {
     }
 
     val bg = MaterialTheme.colorScheme.background
-    BoxWithConstraints(Modifier.fillMaxSize().background(bg).windowInsetsPadding(WindowInsets.safeDrawing).padding(8.dp)) {
+    BackHandler { vm.openMenu() }
+    Box(Modifier.fillMaxSize().background(bg)) {
+    DecorLayer(theme, look.decorations, look.animations, Modifier.fillMaxSize())
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 10.dp, vertical = 8.dp)) {
         val maxW = maxWidth
         val maxH = maxHeight
         val landscape = maxW > maxH
         val board: @Composable (Modifier) -> Unit = { m ->
-            BoardView(s, painters, theme, look, ev, vm::onSquareTapped, vm::onDragStart, vm::onDrop, m)
+            FramedBoard(theme, look, m) {
+                BoardView(s, painters, theme, look, ev, vm::onSquareTapped, vm::onDragStart, vm::onDrop, Modifier.fillMaxWidth())
+            }
         }
         val controls: @Composable () -> Unit = {
-            Controls(
+            ActionBar(
                 s, menu, { menu = it },
                 onNew = { showNew = true }, onUndo = vm::undo, onFlip = vm::flipBoard, onSettings = { showSettings = true },
-                onHint = vm::requestHint, onDraw = vm::offerDraw, onResign = { confirmResign = true },
+                onHint = vm::requestHint, onDraw = { if (s.claim != null) vm.claimDraw() else vm.offerDraw() }, onResign = { confirmResign = true },
                 onReview = vm::startReview, onHistory = { showHistory = true },
                 onShare = { sharePgn(ctx, vm.pgnText()) },
                 onCopyFen = { copyText(ctx, vm.fenText()) },
                 onImport = { showImport = true },
+                compact = landscape,
             )
         }
         if (landscape) {
@@ -120,22 +137,24 @@ fun GameScreen(vm: GameViewModel) {
                 val side = minOf(maxH, maxW * 0.62f)
                 board(Modifier.size(side).align(Alignment.CenterVertically))
                 Column(Modifier.weight(1f).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PlayerBar(vm, s, painters, theme, top = true)
+                    Header(theme, s, vm::openMenu)
+                    PlayerBar(vm, s, iconPainters, theme, top = true)
                     if (look.evalBar) EvalBar(s.evalCp)
                     MoveList(s, vm::viewAt, vertical = true, modifier = Modifier.weight(1f))
                     InfoLine(s)
                     ReplayControls(s, vm::viewAt, vm::stepView)
-                    PlayerBar(vm, s, painters, theme, top = false)
+                    PlayerBar(vm, s, iconPainters, theme, top = false)
                     controls()
                 }
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 val colMod = Modifier.fillMaxWidth().widthIn(max = 640.dp)
-                PlayerBar(vm, s, painters, theme, top = true, modifier = colMod)
+                Header(theme, s, vm::openMenu, colMod)
+                PlayerBar(vm, s, iconPainters, theme, top = true, modifier = colMod)
                 board(colMod)
                 if (look.evalBar) EvalBar(s.evalCp, colMod)
-                PlayerBar(vm, s, painters, theme, top = false, modifier = colMod)
+                PlayerBar(vm, s, iconPainters, theme, top = false, modifier = colMod)
                 InfoLine(s, colMod)
                 MoveList(s, vm::viewAt, vertical = false, modifier = colMod)
                 ReplayControls(s, vm::viewAt, vm::stepView, colMod)
@@ -144,30 +163,44 @@ fun GameScreen(vm: GameViewModel) {
             }
         }
     }
+    }
 
     if (showNew) NewGameDialog(vm.currentSettings(), onDismiss = { showNew = false }) {
         showNew = false
         vm.newGame(it)
     }
-    if (showSettings) SettingsDialog(vm.look, theme, painters, vm::updateApp) { showSettings = false }
+    if (showSettings) SettingsDialog(vm.look, theme, settingsPainters, vm::updateApp) { showSettings = false }
     if (showHistory) HistoryDialog(vm, onClose = { showHistory = false })
     if (showImport) ImportDialog(onClose = { showImport = false }, onImport = vm::importText)
     vm.review?.let { ReviewDialog(it, onClose = vm::closeReview, onJump = { ply -> vm.closeReview(); vm.viewAt(ply) }) }
     if (confirmResign) ConfirmDialog("Resign?", "The game will be lost.", "Resign", { confirmResign = false; vm.resign() }, { confirmResign = false })
     if (s.drawOfferPending) {
-        val offerer = if (s.position.turn == Color.WHITE) "Black" else "White"
-        val other = if (s.position.turn == Color.WHITE) "White" else "Black"
+        val offerer = if (s.position.turn == Color.WHITE) "White" else "Black"
+        val other = if (s.position.turn == Color.WHITE) "Black" else "White"
         ConfirmDialog("Draw offered", "$offerer offers a draw. Does $other accept?", "Accept", { vm.answerDraw(true) }, { vm.answerDraw(false) }, "Decline")
     }
     s.promotion?.let {
         val color = s.position[it.first]?.color ?: s.position.turn
-        PromotionDialog(color, painters, theme, vm::choosePromotion, vm::cancelPromotion)
+        PromotionDialog(color, iconPainters, theme, vm::choosePromotion, vm::cancelPromotion)
     }
     if (s.showResult) {
         val r = s.result!!
         val puzzle = s.settings.mode == Mode.PUZZLE
+        val tone = when {
+            r.winner == null -> Tone.DRAW
+            s.settings.mode == Mode.TWO_PLAYER -> Tone.WIN
+            r.winner == s.settings.humanColor -> Tone.WIN
+            else -> Tone.LOSS
+        }
+        val headline = when {
+            puzzle -> "Puzzle solved!"
+            tone == Tone.DRAW -> "Draw"
+            s.settings.mode == Mode.TWO_PLAYER -> r.title
+            tone == Tone.WIN -> "You win!"
+            else -> "You lost"
+        }
         ResultDialog(
-            r, puzzle,
+            r, puzzle, tone, headline,
             onNew = { vm.dismissResult(); if (puzzle) vm.nextPuzzle() else showNew = true },
             onClose = vm::dismissResult,
             onReview = { vm.dismissResult(); vm.startReview() },
@@ -234,7 +267,7 @@ private fun PlayerBar(vm: GameViewModel, s: UiState, painters: PiecePainters, th
         if (s.settings.timeControl.enabled) {
             Text(
                 formatClock(ms),
-                fontFamily = FontFamily.Monospace,
+                style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (ms < 20_000 && active) CheckRed else barFg,
@@ -270,18 +303,71 @@ private fun InfoLine(s: UiState, modifier: Modifier = Modifier.fillMaxWidth()) {
         s.viewing -> "Move ${s.viewPly} of ${s.totalPlies} – replay"
         s.result != null -> "${s.result.title} – ${s.result.reason}"
         s.puzzleMateIn != null -> "Find the mate in ${s.puzzleMateIn} · $side to move"
-        s.status == GameStatus.CHECK -> "$side is in check"
-        else -> "$side to move"
+        s.claim != null && s.status != GameStatus.CHECK -> "Draw can be claimed (${s.claim})"
+        else -> null
     }
     Column(modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        Text(
-            text,
-            fontWeight = FontWeight.Medium,
-            color = if (s.status == GameStatus.CHECK && !s.viewing) CheckRed else MaterialTheme.colorScheme.onSurface,
-        )
+        if (text != null) Text(text, fontWeight = FontWeight.SemiBold)
         if (s.opening != null && s.settings.mode != Mode.PUZZLE) {
             Text(s.opening, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+@Composable
+private fun Header(theme: BoardTheme, s: UiState, onMenu: () -> Unit, modifier: Modifier = Modifier.fillMaxWidth()) {
+    val side = if (s.position.turn == Color.WHITE) "White" else "Black"
+    val chip = when {
+        s.result != null -> s.result.title to MaterialTheme.colorScheme.tertiaryContainer
+        s.thinking -> "Thinking…" to MaterialTheme.colorScheme.secondaryContainer
+        s.status == GameStatus.CHECK && !s.viewing -> "$side in check" to CheckRed.copy(alpha = 0.25f)
+        s.viewing -> "Replay" to MaterialTheme.colorScheme.secondaryContainer
+        else -> "$side to move" to MaterialTheme.colorScheme.secondaryContainer
+    }
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer).clickable(onClick = onMenu),
+            contentAlignment = Alignment.Center,
+        ) { ChessIcon(IconKind.HOME, MaterialTheme.colorScheme.onSecondaryContainer, 22.dp) }
+        Spacer(Modifier.width(10.dp))
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            ThemeSwatch(theme, 22.dp, Modifier.clip(RoundedCornerShape(5.dp)))
+            Spacer(Modifier.width(8.dp))
+            Text("Chess", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+        }
+        Box(Modifier.clip(RoundedCornerShape(50)).background(chip.second).padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(10.dp).clip(CircleShape)
+                        .background(if (s.position.turn == Color.WHITE) theme.whiteFill else theme.blackFill)
+                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(chip.first, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+/** The board with a rounded frame, drop shadow and, optionally, a perspective tilt. */
+@Composable
+private fun FramedBoard(theme: BoardTheme, look: AppSettings, modifier: Modifier, content: @Composable () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    val tilt = if (look.tilt3d) Modifier.graphicsLayer {
+        rotationX = 18f
+        cameraDistance = 18f * density
+        scaleX = 0.94f
+        scaleY = 0.94f
+    } else Modifier
+    Box(
+        modifier
+            .then(tilt)
+            .shadow(14.dp, shape, ambientColor = theme.frame, spotColor = theme.frame)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(lerp(theme.frame, GColor.White, 0.18f), theme.frame, lerp(theme.frame, GColor.Black, 0.25f))))
+            .padding(8.dp),
+    ) {
+        Box(Modifier.clip(RoundedCornerShape(6.dp))) { content() }
     }
 }
 
@@ -339,43 +425,71 @@ private fun MoveList(s: UiState, onJump: (Int) -> Unit, vertical: Boolean, modif
 private fun ReplayControls(s: UiState, onJump: (Int) -> Unit, onStep: (Int) -> Unit, modifier: Modifier = Modifier.fillMaxWidth()) {
     if (s.totalPlies == 0) return
     val cur = s.viewPly ?: s.totalPlies
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        OutlinedButton({ onJump(0) }, Modifier.weight(1f), enabled = cur > 0, contentPadding = Tight) { Text("⏮") }
-        OutlinedButton({ onStep(-1) }, Modifier.weight(1f), enabled = cur > 0, contentPadding = Tight) { Text("◀") }
-        OutlinedButton({ onStep(1) }, Modifier.weight(1f), enabled = cur < s.totalPlies, contentPadding = Tight) { Text("▶") }
-        OutlinedButton({ onJump(s.totalPlies) }, Modifier.weight(1f), enabled = cur < s.totalPlies, contentPadding = Tight) { Text("⏭") }
+    @Composable
+    fun Seg(icon: IconKind, enabled: Boolean, w: Modifier, onClick: () -> Unit) {
+        Box(
+            w.height(40.dp).clickable(enabled = enabled, onClick = onClick).alpha(if (enabled) 1f else 0.35f),
+            contentAlignment = Alignment.Center,
+        ) { ChessIcon(icon, MaterialTheme.colorScheme.onSurface, 20.dp) }
+    }
+    Row(
+        modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Seg(IconKind.SKIP_BACK, cur > 0, Modifier.weight(1f)) { onJump(0) }
+        Box(Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Seg(IconKind.STEP_BACK, cur > 0, Modifier.weight(1f)) { onStep(-1) }
+        Box(Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Seg(IconKind.STEP_FWD, cur < s.totalPlies, Modifier.weight(1f)) { onStep(1) }
+        Box(Modifier.width(1.dp).height(22.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Seg(IconKind.SKIP_FWD, cur < s.totalPlies, Modifier.weight(1f)) { onJump(s.totalPlies) }
     }
 }
 
 @Composable
-private fun Controls(
+private fun ActionButton(icon: IconKind, label: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, strong: Boolean = false, compact: Boolean = false) {
+    Column(
+        modifier.clip(RoundedCornerShape(14.dp)).clickable(enabled = enabled, onClick = onClick).alpha(if (enabled) 1f else 0.35f).padding(vertical = 3.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier.size(if (compact) 36.dp else 44.dp).clip(CircleShape)
+                .background(if (strong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) { ChessIcon(icon, if (strong) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer, if (compact) 20.dp else 24.dp) }
+        if (!compact) Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+@Composable
+private fun ActionBar(
     s: UiState, menu: Boolean, setMenu: (Boolean) -> Unit,
     onNew: () -> Unit, onUndo: () -> Unit, onFlip: () -> Unit, onSettings: () -> Unit,
     onHint: () -> Unit, onDraw: () -> Unit, onResign: () -> Unit,
     onReview: () -> Unit, onHistory: () -> Unit, onShare: () -> Unit, onCopyFen: () -> Unit, onImport: () -> Unit,
+    compact: Boolean = false,
 ) {
     val over = s.result != null
     val puzzle = s.settings.mode == Mode.PUZZLE
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilledTonalButton(onNew, Modifier.weight(1f), contentPadding = Tight) { Text("New") }
-            OutlinedButton(onUndo, Modifier.weight(1f), enabled = s.canUndo, contentPadding = Tight) { Text("Undo") }
-            OutlinedButton(onFlip, Modifier.weight(1f), contentPadding = Tight) { Text("Flip") }
-            OutlinedButton(onSettings, Modifier.weight(1f), contentPadding = Tight) { Text("Look") }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(onHint, Modifier.weight(1f), enabled = !over && !s.viewing, contentPadding = Tight) { Text("Hint") }
-            OutlinedButton(onDraw, Modifier.weight(1f), enabled = !over && !puzzle && s.canUndo, contentPadding = Tight) { Text("Draw") }
-            OutlinedButton(onResign, Modifier.weight(1f), enabled = !over && !puzzle && s.canUndo, contentPadding = Tight) { Text("Resign") }
-            Box(Modifier.weight(1f)) {
-                OutlinedButton({ setMenu(true) }, Modifier.fillMaxWidth(), contentPadding = Tight) { Text("More") }
-                DropdownMenu(menu, { setMenu(false) }) {
-                    DropdownMenuItem({ Text("Review game") }, { setMenu(false); onReview() }, enabled = s.canUndo)
-                    DropdownMenuItem({ Text("History & stats") }, { setMenu(false); onHistory() })
-                    DropdownMenuItem({ Text("Share game (PGN)") }, { setMenu(false); onShare() }, enabled = s.canUndo)
-                    DropdownMenuItem({ Text("Copy position (FEN)") }, { setMenu(false); onCopyFen() })
-                    DropdownMenuItem({ Text("Import PGN / FEN") }, { setMenu(false); onImport() })
-                }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)).padding(horizontal = 4.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+        ActionButton(IconKind.PLUS, "New", true, onNew, Modifier.weight(1f), strong = true, compact = compact)
+        ActionButton(IconKind.UNDO, "Undo", s.canUndo, onUndo, Modifier.weight(1f), compact = compact)
+        ActionButton(IconKind.FLIP, "Flip", true, onFlip, Modifier.weight(1f), compact = compact)
+        ActionButton(IconKind.PALETTE, "Look", true, onSettings, Modifier.weight(1f), compact = compact)
+        ActionButton(IconKind.BULB, "Hint", !over && !s.viewing, onHint, Modifier.weight(1f), compact = compact)
+        ActionButton(if (s.claim != null) IconKind.CHECK else IconKind.EQUALS, if (s.claim != null) "Claim" else "Draw", !over && !puzzle && s.canUndo, onDraw, Modifier.weight(1f), compact = compact)
+        ActionButton(IconKind.FLAG, "Resign", !over && !puzzle && s.canUndo, onResign, Modifier.weight(1f), compact = compact)
+        Box(Modifier.weight(1f)) {
+            ActionButton(IconKind.MENU, "More", true, { setMenu(true) }, Modifier.fillMaxWidth(), compact = compact)
+            DropdownMenu(menu, { setMenu(false) }) {
+                DropdownMenuItem({ Text("Review game") }, { setMenu(false); onReview() }, enabled = s.canUndo)
+                DropdownMenuItem({ Text("History & stats") }, { setMenu(false); onHistory() })
+                DropdownMenuItem({ Text("Share game (PGN)") }, { setMenu(false); onShare() }, enabled = s.canUndo)
+                DropdownMenuItem({ Text("Copy position (FEN)") }, { setMenu(false); onCopyFen() })
+                DropdownMenuItem({ Text("Import PGN / FEN") }, { setMenu(false); onImport() })
             }
         }
     }

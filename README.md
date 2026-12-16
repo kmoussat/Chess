@@ -4,18 +4,22 @@ A complete chess game for Android: play a friend on one phone, or play the compu
 Originally a 2017 class project (preserved in the history up to tag `legacy-2017`); version 2 is a ground-up rewrite.
 
 ## Features
-- Full rules: legal-move checking, castling, en passant, promotion, check, checkmate, stalemate, draws by
-  insufficient material, threefold repetition and the fifty-move rule; draw offers
+- Animated main menu: continue, new game, daily puzzle, history, and a list of paused games grouped by
+  difficulty (sort by difficulty, recent or most moves); every unfinished game is kept so it can be resumed
+- Rules per the FIDE Laws of Chess: legal moves, castling, en passant, promotion, check, checkmate, stalemate;
+  threefold repetition and the fifty-move rule are claims, fivefold repetition and the 75-move rule are
+  automatic; flag fall is a draw when the opponent cannot mate; draw offers
 - Computer opponent (Beginner, Casual, Club, Strong, Master): alpha-beta search with a transposition table
 - Hint button, optional evaluation bar, and a post-game review that flags blunders, mistakes and inaccuracies
 - Mate-in-1 and mate-in-2 puzzles plus a daily puzzle
-- Drag and drop or tap to move, animated pieces, sound effects and haptics
+- Drag and drop or tap to move, spring-animated pieces with capture effects, sound effects and haptics
 - 12 themes (Classical, Old times, Minimalist, High tech, Christmas, Halloween, St Patrick's Day, Summer, Forest,
-  Candy, Midnight, Ocean) and a fully custom colour editor for squares and both piece colours
+  Candy, Midnight, Ocean) with wood, marble, paper and circuit textures, a framed board, themed background
+  animation, optional 3D tilt, a launcher icon that can follow the theme, and a custom colour editor
 - Chess clocks with increments, undo, flip, resign, replay of any move, opening names
 - PGN and FEN export and import, game history and win/draw/loss stats
 - Light/dark mode, portrait and landscape, screen-reader description of the board
-- The game, settings and clocks survive rotation, app restarts and process death
+- Fully custom-drawn vector icons (no emoji), Nunito typeface (SIL Open Font License)
 
 ## Layout
 | Path | What |
@@ -39,3 +43,5 @@ scripts/release.sh --publish    # ... and create the GitHub release (needs `gh a
 ## Versioning
 Semantic versions, tagged `vX.Y.Z`; each GitHub release carries the signed APK and its SHA-256.
 Bump `versionName` and `versionCode` in `app/build.gradle.kts` before running the release script.
+
+Font: Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org).

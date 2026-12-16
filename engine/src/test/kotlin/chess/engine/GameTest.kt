@@ -129,21 +129,49 @@ class GameTest {
         assertEquals(GameStatus.ONGOING, Game(Position.fromFen("8/8/4k3/8/8/3KNN2/8/8 w - - 0 1")).status())
     }
 
-    @Test fun fiftyMoveRule() {
-        val g = Game(Position.fromFen("4k3/8/8/8/8/8/R7/4K3 w - - 99 80"))
-        assertEquals(GameStatus.ONGOING, g.status())
+    @Test fun fiftyMoveRuleIsAClaimAndSeventyFiveIsAutomatic() {
+        val g = Game(Position.fromFen("4k3/8/8/8/8/8/R7/4K3 w - - 98 80"))
+        assertNull(g.claimableDraw())
         g.play(Move.fromUci("a2a3"))
-        assertEquals(GameStatus.DRAW_FIFTY_MOVES, g.status())
+        assertNull(g.claimableDraw())              // 99 half-moves
+        g.play(Move.fromUci("e8d8"))
+        assertEquals(DrawClaim.FIFTY_MOVES, g.claimableDraw())   // 100 half-moves = 50 moves each
+        assertEquals(GameStatus.ONGOING, g.status())             // still playable until claimed
+        val auto = Game(Position.fromFen("4k3/8/8/8/8/8/R7/4K3 w - - 149 90"))
+        auto.play(Move.fromUci("a2a3"))
+        assertEquals(GameStatus.DRAW_FIFTY_MOVES, auto.status())
     }
 
-    @Test fun threefoldRepetitionAndUndo() {
+    @Test fun checkmateBeatsSeventyFiveMoveRule() {
+        val g = Game(Position.fromFen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 149 90"))
+        g.play(Move.fromUci("a1a8"))
+        assertEquals(GameStatus.CHECKMATE, g.status())
+    }
+
+    @Test fun threefoldIsAClaimAndFivefoldIsAutomatic() {
         val g = Game()
         val shuffle = arrayOf("g1f3", "g8f6", "f3g1", "f6g8")
         repeat(2) { for (m in shuffle) assertTrue(g.play(Move.fromUci(m))) }
+        assertEquals(3, g.repetitionCount())
+        assertEquals(GameStatus.ONGOING, g.status())
+        assertEquals(DrawClaim.REPETITION, g.claimableDraw())
+        assertTrue(g.undo())
+        assertNull(g.claimableDraw())
+        assertTrue(g.play(Move.fromUci("f6g8")))                // third occurrence again
+        repeat(2) { for (m in shuffle) assertTrue(g.play(Move.fromUci(m))) }
+        assertEquals(5, g.repetitionCount())
         assertEquals(GameStatus.DRAW_REPETITION, g.status())
         assertTrue(g.undo())
         assertEquals(GameStatus.ONGOING, g.status())
-        assertEquals(7, g.moves.size)
+    }
+
+    @Test fun canPossiblyCheckmate() {
+        fun p(fen: String) = Position.fromFen(fen)
+        assertFalse(p("8/8/4k3/8/8/3K4/8/8 w - - 0 1").canPossiblyCheckmate(Color.WHITE))
+        assertFalse(p("8/8/4k3/8/8/3KN3/8/8 w - - 0 1").canPossiblyCheckmate(Color.WHITE))
+        assertTrue(p("8/8/4k3/8/8/3KN3/8/8 w - - 0 1").canPossiblyCheckmate(Color.BLACK).not()) // bare king cannot mate
+        assertTrue(p("8/4p3/4k3/8/8/3KN3/8/8 w - - 0 1").canPossiblyCheckmate(Color.WHITE))   // helpmate exists
+        assertTrue(p("8/8/4k3/8/8/3KR3/8/8 w - - 0 1").canPossiblyCheckmate(Color.WHITE))
     }
 
     @Test fun undoRestoresEverything() {
