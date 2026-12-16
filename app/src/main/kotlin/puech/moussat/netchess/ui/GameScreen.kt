@@ -20,6 +20,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color as GColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -88,7 +93,7 @@ fun GameScreen(vm: GameViewModel) {
     val ctx = LocalContext.current
     val view = LocalView.current
     var showNew by remember { mutableStateOf(false) }
-    var showSettings by remember { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var showImport by remember { mutableStateOf(false) }
     var confirmResign by remember { mutableStateOf(false) }
@@ -149,7 +154,12 @@ fun GameScreen(vm: GameViewModel) {
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            // with large text the content may be taller than the screen, so let it scroll
+            val roomy = LocalDensity.current.fontScale <= 1.15f
+            Column(
+                Modifier.fillMaxSize().then(if (roomy) Modifier else Modifier.verticalScroll(rememberScrollState())),
+                verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 val colMod = Modifier.fillMaxWidth().widthIn(max = 720.dp)
                 Header(theme, s, vm::openMenu, colMod)
                 PlayerBar(vm, s, iconPainters, theme, top = true, modifier = colMod)
@@ -158,10 +168,10 @@ fun GameScreen(vm: GameViewModel) {
                 PlayerBar(vm, s, iconPainters, theme, top = false, modifier = colMod)
                 InfoLine(s, colMod)
                 // on a tablet the leftover height becomes a proper vertical move list
-                val tabletPortrait = maxW >= 600.dp
+                val tabletPortrait = maxW >= 600.dp && roomy
                 MoveList(s, vm::viewAt, vertical = tabletPortrait, modifier = if (tabletPortrait) colMod.weight(1f) else colMod)
                 ReplayControls(s, vm::viewAt, vm::stepView, colMod)
-                if (!tabletPortrait) Spacer(Modifier.weight(1f))
+                if (roomy && !tabletPortrait) Spacer(Modifier.weight(1f)) else Spacer(Modifier.height(8.dp))
                 Box(colMod) { controls() }
             }
         }
@@ -408,7 +418,7 @@ private fun MoveList(s: UiState, onJump: (Int) -> Unit, vertical: Boolean, modif
         }
     } else {
         LazyRow(
-            modifier.height(40.dp).clip(shape).background(bg).padding(horizontal = 8.dp),
+            modifier.heightIn(min = 40.dp).clip(shape).background(bg).padding(horizontal = 8.dp, vertical = 4.dp),
             state = listState,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -475,26 +485,40 @@ private fun ActionBar(
 ) {
     val over = s.result != null
     val puzzle = s.settings.mode == Mode.PUZZLE
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)).padding(horizontal = 4.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-    ) {
-        ActionButton(IconKind.PLUS, "New", true, onNew, Modifier.weight(1f), strong = true, compact = compact)
-        ActionButton(IconKind.UNDO, "Undo", s.canUndo, onUndo, Modifier.weight(1f), compact = compact)
-        ActionButton(IconKind.FLIP, "Flip", true, onFlip, Modifier.weight(1f), compact = compact)
-        ActionButton(IconKind.PALETTE, "Look", true, onSettings, Modifier.weight(1f), compact = compact)
-        ActionButton(IconKind.BULB, "Hint", !over && !s.viewing, onHint, Modifier.weight(1f), compact = compact)
-        ActionButton(if (s.claim != null) IconKind.CHECK else IconKind.EQUALS, if (s.claim != null) "Claim" else "Draw", !over && !puzzle && s.canUndo, onDraw, Modifier.weight(1f), compact = compact)
-        ActionButton(IconKind.FLAG, "Resign", !over && !puzzle && s.canUndo, onResign, Modifier.weight(1f), compact = compact)
-        Box(Modifier.weight(1f)) {
-            ActionButton(IconKind.MENU, "More", true, { setMenu(true) }, Modifier.fillMaxWidth(), compact = compact)
-            DropdownMenu(menu, { setMenu(false) }) {
-                DropdownMenuItem({ Text("Review game") }, { setMenu(false); onReview() }, enabled = s.canUndo)
-                DropdownMenuItem({ Text("History & stats") }, { setMenu(false); onHistory() })
-                DropdownMenuItem({ Text("Share game (PGN)") }, { setMenu(false); onShare() }, enabled = s.canUndo)
-                DropdownMenuItem({ Text("Copy position (FEN)") }, { setMenu(false); onCopyFen() })
-                DropdownMenuItem({ Text("Import PGN / FEN") }, { setMenu(false); onImport() })
+    // large text: two rows of four so the labels still fit
+    val big = LocalDensity.current.fontScale > 1.2f && !compact
+
+    @Composable
+    fun RowScope.Item(i: Int) {
+        when (i) {
+            0 -> ActionButton(IconKind.PLUS, "New", true, onNew, Modifier.weight(1f), strong = true, compact = compact)
+            1 -> ActionButton(IconKind.UNDO, "Undo", s.canUndo, onUndo, Modifier.weight(1f), compact = compact)
+            2 -> ActionButton(IconKind.FLIP, "Flip", true, onFlip, Modifier.weight(1f), compact = compact)
+            3 -> ActionButton(IconKind.PALETTE, "Look", true, onSettings, Modifier.weight(1f), compact = compact)
+            4 -> ActionButton(IconKind.BULB, "Hint", !over && !s.viewing, onHint, Modifier.weight(1f), compact = compact)
+            5 -> ActionButton(if (s.claim != null) IconKind.CHECK else IconKind.EQUALS, if (s.claim != null) "Claim" else "Draw", !over && !puzzle && s.canUndo, onDraw, Modifier.weight(1f), compact = compact)
+            6 -> ActionButton(IconKind.FLAG, "Resign", !over && !puzzle && s.canUndo, onResign, Modifier.weight(1f), compact = compact)
+            else -> Box(Modifier.weight(1f)) {
+                ActionButton(IconKind.MENU, "More", true, { setMenu(true) }, Modifier.fillMaxWidth(), compact = compact)
+                DropdownMenu(menu, { setMenu(false) }) {
+                    DropdownMenuItem({ Text("Review game") }, { setMenu(false); onReview() }, enabled = s.canUndo)
+                    DropdownMenuItem({ Text("History & stats") }, { setMenu(false); onHistory() })
+                    DropdownMenuItem({ Text("Share game (PGN)") }, { setMenu(false); onShare() }, enabled = s.canUndo)
+                    DropdownMenuItem({ Text("Copy position (FEN)") }, { setMenu(false); onCopyFen() })
+                    DropdownMenuItem({ Text("Import PGN / FEN") }, { setMenu(false); onImport() })
+                }
             }
+        }
+    }
+
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)).padding(horizontal = 4.dp, vertical = 4.dp),
+    ) {
+        if (big) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { for (i in 0..3) Item(i) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { for (i in 4..7) Item(i) }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { for (i in 0..7) Item(i) }
         }
     }
 }

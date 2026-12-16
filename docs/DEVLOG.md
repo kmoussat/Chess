@@ -85,3 +85,14 @@
 - The emulator's launcher has no widget picker, so placement was not tested there; rendering, provider
   registration and the pin button path were. First real placement test needs the phone.
 - Variable font weights in bitmap text use Paint.setFontVariationSettings (the default instance of Nunito is ExtraLight).
+
+## 2026-12-16 – v2.8.0 (colour-blind and large-text options)
+- Text size: 1.0 / 1.3 / 1.6 times the system font size. Applied in MainActivity.attachBaseContext (a configuration
+  context with the scaled fontScale) so dialogs scale too; a LocalDensity override did not reach dialog windows.
+  Changing it recreates the activity; the settings dialog state is rememberSaveable so it stays open.
+- Layout for big text: menu buttons stack one per row (>1.3), the game action bar becomes two rows of four (>1.2),
+  the portrait game screen scrolls (>1.15), move list rows grow.
+- Colour vision (A11y.kt): palettes follow Okabe-Ito; theme pieces are replaced by neutral black/white with outlines,
+  light/dark squares are forced to differ in luminance, highlights change per mode, king-in-check gets a ring and
+  legal-move dots get a white outline so colour is never the only cue.
+- Also fixed: board coordinate letters no longer grow with the font scale (drawn with toSp).

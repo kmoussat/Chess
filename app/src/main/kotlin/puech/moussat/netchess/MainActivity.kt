@@ -21,6 +21,18 @@ import puech.moussat.netchess.ui.ChessApp
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
 
+    /** The in-app text size multiplies the system font size for every window, dialogs included. */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        val scale = newBase.getSharedPreferences("chess", MODE_PRIVATE).getFloat("textScale", 1f)
+        if (scale == 1f) {
+            super.attachBaseContext(newBase)
+        } else {
+            val cfg = android.content.res.Configuration(newBase.resources.configuration)
+            cfg.fontScale = cfg.fontScale * scale
+            super.attachBaseContext(newBase.createConfigurationContext(cfg))
+        }
+    }
+
     private fun handleOpen(intent: android.content.Intent?) {
         when (intent?.getStringExtra("open")) {
             "widgetpng" -> if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {

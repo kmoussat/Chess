@@ -237,6 +237,7 @@ private val previewMove = Move.fromUci("g1f3")
 @Composable
 fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters, update: ((AppSettings) -> AppSettings) -> Unit, onClose: () -> Unit) {
     var target by remember { mutableStateOf(0) }
+    val ctxA = LocalContext.current
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -297,6 +298,16 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                     }
                 }
 
+                HorizontalDivider()
+                Text("Accessibility", fontWeight = FontWeight.SemiBold)
+                Chips("Text size", listOf(1f, 1.3f, 1.6f), look.textScale, { when (it) { 1f -> "Normal"; 1.3f -> "Large"; else -> "Extra large" } }) { v ->
+                    update { it.copy(textScale = v) }
+                    // fonts are applied when the activity is created, so rebuild it now
+                    var c: Context? = ctxA
+                    while (c is android.content.ContextWrapper) { if (c is android.app.Activity) { c.recreate(); break }; c = c.baseContext }
+                }
+                Chips("Colour vision", ColorVision.entries, runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF), { it.label }) { v -> update { it.copy(colorVision = v.name) } }
+                Text(runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF).note, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 HorizontalDivider()
                 SwitchRow("Sound effects", look.sound) { v -> update { it.copy(sound = v) } }
                 SwitchRow("Haptic feedback", look.haptics) { v -> update { it.copy(haptics = v) } }

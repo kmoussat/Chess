@@ -33,6 +33,9 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
 - Home-screen widget: today's puzzle in your current theme, the streak, and a tap to start it; resizable, with an
   "Add widget" button in Look & settings
 - Tablet layouts: two-pane menu on wide screens, larger board, vertical move list, multi-column lists
+- Accessibility: three text sizes on top of the system font size; colour-vision modes (red-green, blue-yellow) with
+  safe highlight colours, neutral high-contrast pieces, guaranteed square contrast and shape cues (a ring on a king in
+  check, outlined move dots); high-contrast highlights; screen-reader board description
 - Light/dark mode, portrait and landscape, screen-reader description of the board
 - Fully custom-drawn vector icons (no emoji), Nunito typeface (SIL Open Font License)
 

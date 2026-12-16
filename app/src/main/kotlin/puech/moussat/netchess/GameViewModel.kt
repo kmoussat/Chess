@@ -10,6 +10,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import chess.engine.Color
+import puech.moussat.netchess.ui.A11y
+import puech.moussat.netchess.ui.ColorVision
 import chess.engine.Game
 import chess.engine.GameStatus
 import chess.engine.Level
@@ -235,6 +237,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var menuSort by mutableStateOf(MenuSort.DIFFICULTY); private set
 
     init {
+        applyColorVision()
         restore()
         library = loadLibrary()
         menuSort = runCatching { MenuSort.valueOf(prefs.getString("menuSort", "") ?: "") }.getOrDefault(MenuSort.DIFFICULTY)
@@ -468,6 +471,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateApp(transform: (AppSettings) -> AppSettings) {
         look = transform(look)
+        applyColorVision()
         DailyWidgetProvider.updateAll(getApplication())
         val e = prefs.edit()
         look.save(e)
@@ -476,6 +480,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         DailyWidgetProvider.updateAll(getApplication())
         maybeEval()
         refresh()
+    }
+
+    private fun applyColorVision() {
+        A11y.vision = runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF)
     }
 
     /** Switches the launcher icon alias to match the theme (or back to the classic icon). */

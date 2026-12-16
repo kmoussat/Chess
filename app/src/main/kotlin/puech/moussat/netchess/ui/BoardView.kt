@@ -57,7 +57,7 @@ import puech.moussat.netchess.MoveEvent
 import puech.moussat.netchess.R
 import puech.moussat.netchess.UiState
 
-val CheckRed = Color(0xFFE53935)
+val CheckRed: Color get() = A11y.danger
 
 /** Solid silhouette (fills the piece) and outline (draws the details) painters for each piece type. */
 class PiecePainters(private val solid: Map<PieceType, Painter>, private val outline: Map<PieceType, Painter>) {
@@ -149,7 +149,7 @@ private fun BoardBackground(theme: BoardTheme, flipped: Boolean, coords: Boolean
             }
         }
         if (coords) {
-            val style = { c: Color -> TextStyle(color = c, fontSize = (cell / density / 4.4f).sp, fontWeight = FontWeight.SemiBold) }
+            val style = { c: Color -> TextStyle(color = c, fontSize = (cell / 4.4f).toSp(), fontWeight = FontWeight.SemiBold) }
             for (i in 0..7) {
                 val file = if (flipped) 7 - i else i
                 val rank = if (flipped) i else 7 - i
@@ -272,6 +272,7 @@ fun BoardView(
                 val a = pulse?.value ?: 1f
                 val r = cell * (0.62f + 0.22f * a)
                 drawCircle(Brush.radialGradient(listOf(CheckRed.copy(alpha = 0.95f * a), CheckRed.copy(alpha = 0f)), center = c, radius = r), radius = r, center = c)
+                if (A11y.on) drawCircle(CheckRed, radius = cell * 0.46f, center = c, style = Stroke(cell * 0.07f)) // a shape cue, not only a colour
             }
             state.selected?.let {
                 val sel = if (highContrast) Color(0xFFFFEB3B) else theme.selected
@@ -327,14 +328,16 @@ fun BoardView(
                 }
             }
 
-            state.hint?.let { drawArrow(center(it.from), center(it.to), cell, Color(0xCC1E88E5)) }
+            state.hint?.let { drawArrow(center(it.from), center(it.to), cell, A11y.hintArrow) }
 
             if (look.showLegalMoves) {
-                val hintColor = if (highContrast) Color(0xCC000000) else Color(0x55000000)
+                val hintColor = if (highContrast || A11y.on) Color(0xCC000000) else Color(0x55000000)
                 for (sq in state.targets) {
                     val c = center(sq)
+                    val dotR = cell * (if (highContrast || A11y.on) 0.2f else 0.16f)
+                    if (A11y.on) drawCircle(Color.White.copy(alpha = 0.85f), radius = (if (state.position[sq] != null) cell * 0.46f else dotR) + cell * 0.035f, center = c, style = if (state.position[sq] != null) Stroke(cell * 0.14f) else androidx.compose.ui.graphics.drawscope.Fill)
                     if (state.position[sq] != null) drawCircle(hintColor, radius = cell * 0.46f, center = c, style = Stroke(width = cell * 0.09f))
-                    else drawCircle(hintColor, radius = cell * (if (highContrast) 0.2f else 0.16f), center = c)
+                    else drawCircle(hintColor, radius = dotR, center = c)
                 }
             }
 

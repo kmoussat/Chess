@@ -20,6 +20,10 @@ data class AppSettings(
     val decorations: Boolean = true,
     val tilt3d: Boolean = false,
     val themedIcon: Boolean = false,
+    /** Text size multiplier on top of the system font size (1.0, 1.3 or 1.6). */
+    val textScale: Float = 1f,
+    /** [puech.moussat.netchess.ui.ColorVision] name. */
+    val colorVision: String = "OFF",
 ) {
     fun save(e: SharedPreferences.Editor) {
         e.putString("themeId", themeId)
@@ -29,6 +33,7 @@ data class AppSettings(
             .putBoolean("showLegal", showLegalMoves).putBoolean("showCoords", showCoordinates)
             .putBoolean("evalBar", evalBar).putBoolean("highContrast", highContrast)
             .putBoolean("decor", decorations).putBoolean("tilt3d", tilt3d).putBoolean("themedIcon", themedIcon)
+            .putFloat("textScale", textScale).putString("colorVision", colorVision)
     }
 
     companion object {
@@ -45,6 +50,7 @@ data class AppSettings(
                 evalBar = p.getBoolean("evalBar", d.evalBar), highContrast = p.getBoolean("highContrast", d.highContrast),
                 decorations = p.getBoolean("decor", d.decorations), tilt3d = p.getBoolean("tilt3d", d.tilt3d),
                 themedIcon = p.getBoolean("themedIcon", d.themedIcon),
+                textScale = p.getFloat("textScale", d.textScale), colorVision = p.getString("colorVision", d.colorVision) ?: d.colorVision,
             )
         }
     }

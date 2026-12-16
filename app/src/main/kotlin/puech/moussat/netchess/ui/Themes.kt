@@ -127,5 +127,7 @@ object Themes {
         )
     }
 
-    fun resolve(s: AppSettings): BoardTheme = if (s.themeId == "custom") custom(s) else byId(s.themeId) ?: classical
+    fun resolve(s: AppSettings): BoardTheme =
+        (if (s.themeId == "custom") custom(s) else byId(s.themeId) ?: classical)
+            .forVision(runCatching { ColorVision.valueOf(s.colorVision) }.getOrDefault(ColorVision.OFF))
 }

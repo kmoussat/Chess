@@ -48,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,6 +108,18 @@ fun ChessApp(vm: GameViewModel) {
     }
 }
 
+/** Two menu buttons side by side; stacked one per row when the text is large. */
+@Composable
+private fun PairRow(stack: Boolean, a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) -> Unit) {
+    if (stack) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { a(Modifier.fillMaxWidth()); b(Modifier.fillMaxWidth()) }
+    } else {
+        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            a(Modifier.weight(1f).fillMaxHeight()); b(Modifier.weight(1f).fillMaxHeight())
+        }
+    }
+}
+
 @Composable
 private fun Staggered(index: Int, appeared: Boolean, content: @Composable () -> Unit) {
     AnimatedVisibility(
@@ -128,10 +141,11 @@ fun MainMenu(vm: GameViewModel) {
     var appeared by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { appeared = true }
     var showNew by remember { mutableStateOf(false) }
-    var showSettings by remember { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf<SavedGame?>(null) }
     val current = remember(vm.ui, vm.screen) { vm.currentSnapshot() }
+    val stack = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
     val bg = MaterialTheme.colorScheme.background
 
     Box(Modifier.fillMaxSize().background(bg)) {
@@ -148,30 +162,18 @@ fun MainMenu(vm: GameViewModel) {
                         MenuButton(IconKind.PLUS, "New game", "Play the computer or a friend", strong = true) { showNew = true }
                     }
                     Staggered(2, appeared) {
-                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.PUZZLE, "Daily puzzle", vm.currentStreak().let { s -> if (vm.dailySolvedToday()) "Solved today · $s-day streak" else if (s > 0) "Keep your $s-day streak" else "Start a streak" }, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) {
+                        PairRow(stack, { m -> MenuButton(IconKind.PUZZLE, "Daily puzzle", vm.currentStreak().let { s -> if (vm.dailySolvedToday()) "Solved today · $s-day streak" else if (s > 0) "Keep your $s-day streak" else "Start a streak" }, strong = false, modifier = m) {
                                 vm.startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, vm.currentSettings().level, vm.currentSettings().timeControl, PuzzleKind.DAILY))
-                            }
-                            MenuButton(IconKind.BOOK, "Learn", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.LEARN) }
-                        }
+                            } }, { m -> MenuButton(IconKind.BOOK, "Learn", null, strong = false, modifier = m) { vm.openScreen(Screen.LEARN) } })
                     }
                     Staggered(3, appeared) {
-                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.FILM, "Great games", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.GAMES) }
-                            MenuButton(IconKind.INFO, "Piece guide", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.GUIDE) }
-                        }
+                        PairRow(stack, { m -> MenuButton(IconKind.FILM, "Great games", null, strong = false, modifier = m) { vm.openScreen(Screen.GAMES) } }, { m -> MenuButton(IconKind.INFO, "Piece guide", null, strong = false, modifier = m) { vm.openScreen(Screen.GUIDE) } })
                     }
                     Staggered(4, appeared) {
-                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.FLAG, "Endgame trainer", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.ENDGAMES) }
-                            MenuButton(IconKind.ROUTE, "Opening trainer", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.OPENINGS) }
-                        }
+                        PairRow(stack, { m -> MenuButton(IconKind.FLAG, "Endgame trainer", null, strong = false, modifier = m) { vm.openScreen(Screen.ENDGAMES) } }, { m -> MenuButton(IconKind.ROUTE, "Opening trainer", null, strong = false, modifier = m) { vm.openScreen(Screen.OPENINGS) } })
                     }
                     Staggered(5, appeared) {
-                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showHistory = true }
-                            MenuButton(IconKind.TROPHY, "Trophies", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.ACHIEVEMENTS) }
-                        }
+                        PairRow(stack, { m -> MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = m) { showHistory = true } }, { m -> MenuButton(IconKind.TROPHY, "Trophies", null, strong = false, modifier = m) { vm.openScreen(Screen.ACHIEVEMENTS) } })
                     }
                 }
             }
@@ -211,7 +213,7 @@ fun MainMenu(vm: GameViewModel) {
                 if (showHeader) item(key = "h-${g.category}") {
                     val count = sorted.count { it.category == g.category }
                     Row(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).clip(CircleShape).background(categoryColor.getValue(g.category)))
+                        Box(Modifier.size(10.dp).clip(CircleShape).background(A11y.category(g.category)))
                         Spacer(Modifier.width(8.dp))
                         CategoryMark(g.category, MaterialTheme.colorScheme.onBackground, 11.dp)
                         Spacer(Modifier.width(8.dp))
@@ -392,7 +394,7 @@ private fun SavedCard(g: SavedGame, theme: BoardTheme, painters: PiecePainters, 
         runCatching { Game.fromMoves(g.moves, Position.fromFen(g.startFen)).position }.getOrDefault(Position.initial())
     }
     val flipped = g.mode != Mode.TWO_PLAYER && g.humanColor == Color.BLACK
-    val color = categoryColor.getValue(g.category)
+    val color = A11y.category(g.category)
     val label = when (g.mode) {
         Mode.VS_COMPUTER -> "vs ${g.level?.label ?: "computer"} · you play ${if (g.humanColor == Color.WHITE) "White" else "Black"}"
         Mode.TWO_PLAYER -> "Two players"
