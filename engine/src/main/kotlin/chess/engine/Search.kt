@@ -75,6 +75,14 @@ class Searcher(
         return best
     }
 
+    /** Every legal root move with its full-window score (side-to-move point of view) at [depth]; used to verify drills. */
+    fun rootScores(pos: Position, depth: Int, timeMs: Long = 120_000): List<Pair<Move, Int>> {
+        deadline = System.nanoTime() + timeMs * 1_000_000
+        aborted = false
+        onPath.clear()
+        return pos.legalMoves().map { m -> m to -negamax(pos.makeMove(m), depth - 1, -INF, INF, 1) }
+    }
+
     /** Search score in centipawns from White's point of view (mate scores clamped to +-3000). */
     fun scoreForWhite(pos: Position): Int {
         deadline = System.nanoTime() + timeLimitMs * 1_000_000

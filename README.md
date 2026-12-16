@@ -11,6 +11,10 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
 - Great games: a cinematic player that replays 11 famous games (Opera Game, Immortal, Evergreen, Game of the
   Century, Kasparov's Immortal, Fischer vs Spassky game 6, Deep Blue vs Kasparov game 6 and classic traps) with
   commentary, autoplay, speed control and "play on from here"
+- Endgame trainer: random mating drills (queen, rook, two rooks, two bishops) and verified pawn endings, played
+  against the computer with hints, undo and best-result tracking
+- Opening trainer: 15 popular lines (7 for White, 8 for Black). Study each with comments, then practise it from
+  memory; the computer plays the other side, mistakes are explained and accuracy is saved
 - Piece guide with animated move demos; long-press a piece in a game for its rules
 - Rules per the FIDE Laws of Chess: legal moves, castling, en passant, promotion, check, checkmate, stalemate;
   threefold repetition and the fifty-move rule are claims, fivefold repetition and the 75-move rule are

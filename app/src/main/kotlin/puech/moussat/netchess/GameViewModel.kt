@@ -65,7 +65,7 @@ data class GameResult(val winner: Color?, val reason: String) {
     val pgn: String get() = when (winner) { Color.WHITE -> "1-0"; Color.BLACK -> "0-1"; null -> "1/2-1/2" }
 }
 
-enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE }
+enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE, ENDGAMES, OPENINGS }
 
 enum class MenuSort(val label: String) { DIFFICULTY("Difficulty"), RECENT("Recent"), PROGRESS("Most moves") }
 
@@ -278,6 +278,29 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.GAME
         lastTick = SystemClock.elapsedRealtime()
         maybeAiMove()
+    }
+
+    /** Trainer progress (solved counts, best move counts, best accuracy), stored as key=value pairs. */
+    var trainStats by mutableStateOf(
+        (prefs.getString("trainStats", "") ?: "").split(';').mapNotNull {
+            val kv = it.split('='); if (kv.size == 2) kv[1].toIntOrNull()?.let { v -> kv[0] to v } else null
+        }.toMap(),
+    ); private set
+
+    fun stat(key: String): Int? = trainStats[key]
+
+    /** Stores [value] for [key]; with [lowerIsBetter] only improvements replace an old value. */
+    fun recordStat(key: String, value: Int, lowerIsBetter: Boolean? = null, increment: Boolean = false) {
+        val old = trainStats[key]
+        val new = when {
+            increment -> (old ?: 0) + value
+            old == null -> value
+            lowerIsBetter == true -> minOf(old, value)
+            lowerIsBetter == false -> maxOf(old, value)
+            else -> value
+        }
+        trainStats = trainStats + (key to new)
+        prefs.edit().putString("trainStats", trainStats.entries.joinToString(";") { "${it.key}=${it.value}" }).apply()
     }
 
     var lessonsDone by mutableStateOf(

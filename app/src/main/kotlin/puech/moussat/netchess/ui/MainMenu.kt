@@ -95,6 +95,8 @@ fun ChessApp(vm: GameViewModel) {
             Screen.GAMES -> GamesScreen(vm)
             Screen.LEARN -> LearnScreen(vm)
             Screen.GUIDE -> GuideScreen(vm)
+            Screen.ENDGAMES -> EndgamesScreen(vm)
+            Screen.OPENINGS -> OpeningsScreen(vm)
         }
     }
 }
@@ -160,6 +162,12 @@ fun MainMenu(vm: GameViewModel) {
                     }
                     Staggered(4, appeared) {
                         Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MenuButton(IconKind.FLAG, "Endgame trainer", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.ENDGAMES) }
+                            MenuButton(IconKind.ROUTE, "Opening trainer", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.OPENINGS) }
+                        }
+                    }
+                    Staggered(5, appeared) {
+                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showHistory = true }
                             MenuButton(IconKind.PALETTE, "Look", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showSettings = true }
                         }
@@ -169,7 +177,7 @@ fun MainMenu(vm: GameViewModel) {
 
             // paused games
             item {
-                Staggered(5, appeared) {
+                Staggered(6, appeared) {
                     Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Paused games", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
                         if (vm.library.isEmpty()) {

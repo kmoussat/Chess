@@ -50,3 +50,12 @@
   hints and progress), Piece guide (looping move demo), long-press piece info in games, menu rework.
 - Content note: game scores and the commentary were written from memory and checked for legality only, not against
   a published database. Treat annotations as teaching aids.
+
+## 2026-12-16 – v2.4.0 (trainers)
+- Endgame trainer: engine generates random legal mating positions (no mate in one, bishops on opposite colours,
+  no free pieces for the defender); pawn endings were found by search (`./gradlew :engine:generatePawnEndings`)
+  as positions with exactly one winning first move at depth 11. Goal for pawn drills is a safe promotion.
+- Opening trainer: 15 lines in OpeningLines.kt; comment keys such as "3.Bc4" are checked against the real move by
+  a test, so notes cannot drift. Practice accepts only the book move, gives a hint arrow after two tries and plays
+  it after three.
+- Searcher.rootScores added for verifying drills.

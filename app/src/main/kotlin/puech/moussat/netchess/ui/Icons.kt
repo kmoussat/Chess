@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 enum class IconKind {
     PLUS, UNDO, FLIP, PALETTE, BULB, EQUALS, CHECK, FLAG, MENU, HOME, PLAY, TRASH, CLOCK, PUZZLE,
     SKIP_BACK, STEP_BACK, STEP_FWD, SKIP_FWD, TROPHY, FACE_SAD, USERS, STAR,
-    SNOW, BAT, CLOVER, LEAF, SPARK, BOOK, FILM, INFO, BACK, PAUSE,
+    SNOW, BAT, CLOVER, LEAF, SPARK, BOOK, FILM, INFO, BACK, PAUSE, ROUTE,
 }
 
 @Composable
@@ -130,6 +130,10 @@ fun DrawScope.drawChessIcon(kind: IconKind, color: Color, o: Offset, s: Float, a
                 if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close(); drawPath(p, c, style = Fill)
+        }
+        IconKind.ROUTE -> {
+            poly(0.24f, 0.76f, 0.5f, 0.5f, 0.76f, 0.24f)
+            circle(0.24f, 0.76f, 0.09f, true); circle(0.5f, 0.5f, 0.09f, true); circle(0.76f, 0.24f, 0.09f, true)
         }
         IconKind.BOOK -> {
             poly(0.5f, 0.3f, 0.12f, 0.22f, 0.12f, 0.76f, 0.5f, 0.84f, 0.88f, 0.76f, 0.88f, 0.22f, close = true)

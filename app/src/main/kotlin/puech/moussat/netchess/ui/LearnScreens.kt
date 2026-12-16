@@ -47,7 +47,7 @@ import puech.moussat.netchess.previewState
 // ---------- shared pieces ----------
 
 @Composable
-private fun ScreenScaffold(vm: GameViewModel, theme: BoardTheme, content: @Composable ColumnScope.() -> Unit) {
+internal fun ScreenScaffold(vm: GameViewModel, theme: BoardTheme, content: @Composable ColumnScope.() -> Unit) {
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         DecorLayer(theme, vm.look.decorations, vm.look.animations, Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 14.dp, vertical = 8.dp), content = content)
@@ -55,7 +55,7 @@ private fun ScreenScaffold(vm: GameViewModel, theme: BoardTheme, content: @Compo
 }
 
 @Composable
-private fun TopBar(title: String, subtitle: String?, onBack: () -> Unit) {
+internal fun TopBar(title: String, subtitle: String?, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         RoundIcon(IconKind.BACK, 40.dp, onClick = onBack)
         Spacer(Modifier.width(12.dp))
@@ -79,7 +79,7 @@ internal fun RoundIcon(kind: IconKind, size: Dp, enabled: Boolean = true, strong
 }
 
 @Composable
-private fun TextCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun TextCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)).padding(14.dp),
@@ -89,7 +89,7 @@ private fun TextCard(modifier: Modifier = Modifier, content: @Composable ColumnS
 
 /** A read-only (or task-driven) board for lessons, replays and the piece guide. */
 @Composable
-private fun TeachBoard(
+internal fun TeachBoard(
     position: Position, vm: GameViewModel, theme: BoardTheme, painters: PiecePainters, modifier: Modifier,
     lastMove: Move? = null, marks: Set<Int> = emptySet(), arrow: Move? = null, selected: Int? = null,
     flipped: Boolean = false, event: MoveEvent? = null, interactive: Boolean = false,
@@ -103,7 +103,7 @@ private fun TeachBoard(
     }
 }
 
-private fun sq(name: String) = Sq.parse(name)
+internal fun sq(name: String) = Sq.parse(name)
 
 // ---------- great games (cinematic mode) ----------
 

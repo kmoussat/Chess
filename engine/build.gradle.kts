@@ -27,3 +27,9 @@ tasks.register<JavaExec>("generatePuzzles") {
     mainClass.set("chess.engine.PuzzleGeneratorKt")
     workingDir = projectDir
 }
+
+tasks.register<JavaExec>("generatePawnEndings") {
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("chess.engine.PawnEndingGeneratorKt")
+    workingDir = projectDir
+}

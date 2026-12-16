@@ -11,8 +11,8 @@ android {
         applicationId = "puech.moussat.netchess"
         minSdk = 26
         targetSdk = 36
-        versionCode = 230
-        versionName = "2.3.0"
+        versionCode = 240
+        versionName = "2.4.0"
     }
 
     // Release signing: values come from the environment (scripts/release.sh reads the
