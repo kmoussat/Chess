@@ -21,9 +21,31 @@ import puech.moussat.netchess.ui.ChessApp
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
 
+    private fun handleOpen(intent: android.content.Intent?) {
+        when (intent?.getStringExtra("open")) {
+            "widgetpng" -> if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+                // developer aid on debug builds: write what the widget draws at a few sizes to files/widget-*.png
+                for ((name, w, h) in listOf(Triple("small", 330, 330), Triple("wide", 800, 360), Triple("tall", 400, 700))) {
+                    val img = WidgetRenderer.render(this, w, h)
+                    java.io.File(filesDir, "widget-$name.png").outputStream().use { img.bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+                }
+            }
+            "daily" -> vm.openDailyPuzzle()
+            "menu" -> vm.openMenu()
+        }
+        intent?.removeExtra("open")
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleOpen(intent)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        handleOpen(intent)
         setContent {
             val boardTheme = Themes.resolve(vm.look)
             val systemDark = isSystemInDarkTheme()

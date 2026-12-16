@@ -30,6 +30,8 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
   animation, optional 3D tilt, a launcher icon that can follow the theme, and a custom colour editor
 - Chess clocks with increments, undo, flip, resign, replay of any move, opening names
 - PGN and FEN export and import, game history and win/draw/loss stats
+- Home-screen widget: today's puzzle in your current theme, the streak, and a tap to start it; resizable, with an
+  "Add widget" button in Look & settings
 - Tablet layouts: two-pane menu on wide screens, larger board, vertical move list, multi-column lists
 - Light/dark mode, portrait and landscape, screen-reader description of the board
 - Fully custom-drawn vector icons (no emoji), Nunito typeface (SIL Open Font License)

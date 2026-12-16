@@ -73,3 +73,15 @@
 - Game screen: board up to 720 dp, a vertical move list uses the spare height on tablets in portrait, action bar
   keeps its labels unless the screen is really short; settings dialog content is capped at 640 dp.
 - Tested by resizing the emulator (`wm size 1600x2560`, `wm density 320`, then back with `wm size reset`).
+
+## 2026-12-16 – v2.7.0 (home-screen widget)
+- DailyWidgetProvider (AppWidgetProvider) draws the whole card into one bitmap with the Android canvas (board from
+  the same vector pieces and the user's theme, text, flame or tick), so the look matches the app and needs no
+  RemoteViews styling. Resizable from 2x2; landscape-style layout when wide.
+- Refreshes on solve, theme change, date/time/timezone change and every 30 minutes. Tap opens the daily puzzle
+  (or the menu when it is already solved) through a MainActivity extra; MainActivity is now singleTop.
+- Daily.kt now holds today's date, the streak calculation and the puzzle-of-the-day choice for app and widget.
+- Debug builds can render the widget to PNG files (`am start ... --es open widgetpng`, then `run-as ... cat files/widget-*.png`).
+- The emulator's launcher has no widget picker, so placement was not tested there; rendering, provider
+  registration and the pin button path were. First real placement test needs the phone.
+- Variable font weights in bitmap text use Paint.setFontVariationSettings (the default instance of Nunito is ExtraLight).

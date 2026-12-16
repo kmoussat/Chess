@@ -257,6 +257,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         maybeAiMove()
     }
 
+    /** Opens the day's puzzle straight away (used by the home-screen widget). */
+    fun openDailyPuzzle() {
+        startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, settings.level, settings.timeControl, PuzzleKind.DAILY))
+    }
+
     fun startFromMenu(s: GameSettings) {
         newGame(s)
         screen = Screen.GAME
@@ -292,7 +297,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- daily streak ----------
 
-    private fun today(): Int = java.time.LocalDate.now().toEpochDay().toInt()
+    private fun today(): Int = Daily.today()
 
     /** Days (as epoch days) on which the daily puzzle was solved. */
     var dailyDays by mutableStateOf(
@@ -300,13 +305,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     ); private set
 
     /** Consecutive days ending today, or yesterday if today's puzzle is still open. */
-    fun currentStreak(): Int {
-        val t = today()
-        var d = if (t in dailyDays) t else if (t - 1 in dailyDays) t - 1 else return 0
-        var n = 0
-        while (d in dailyDays) { n++; d-- }
-        return n
-    }
+    fun currentStreak(): Int = Daily.streak(dailyDays, today())
 
     fun dailySolvedToday(): Boolean = today() in dailyDays
 
@@ -318,6 +317,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         dailyDays = (dailyDays + t).filter { it >= t - 400 }.toSet()
         prefs.edit().putString("dailyDays", dailyDays.joinToString(",")).apply()
         recordStat("streak.best", currentStreak(), lowerIsBetter = false)
+        DailyWidgetProvider.updateAll(getApplication())
     }
 
     // ---------- achievements ----------
@@ -468,10 +468,12 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateApp(transform: (AppSettings) -> AppSettings) {
         look = transform(look)
+        DailyWidgetProvider.updateAll(getApplication())
         val e = prefs.edit()
         look.save(e)
         e.apply()
         applyLauncherIcon()
+        DailyWidgetProvider.updateAll(getApplication())
         maybeEval()
         refresh()
     }

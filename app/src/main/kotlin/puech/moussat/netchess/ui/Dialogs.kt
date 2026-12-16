@@ -309,6 +309,11 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 SwitchRow("3D board tilt", look.tilt3d) { v -> update { it.copy(tilt3d = v) } }
                 SwitchRow("Match app icon to theme", look.themedIcon) { v -> update { it.copy(themedIcon = v) } }
                 Text("The launcher may take a moment to show the new icon.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val ctxW = LocalContext.current
+                androidx.compose.material3.FilledTonalButton({
+                    if (puech.moussat.netchess.DailyWidgetProvider.isPinSupported(ctxW)) puech.moussat.netchess.DailyWidgetProvider.requestPin(ctxW)
+                    else android.widget.Toast.makeText(ctxW, "Long-press an empty spot on your home screen, open Widgets and choose Chess.", android.widget.Toast.LENGTH_LONG).show()
+                }, Modifier.fillMaxWidth()) { Text("Add the daily puzzle widget to the home screen") }
             }
             }
         }
