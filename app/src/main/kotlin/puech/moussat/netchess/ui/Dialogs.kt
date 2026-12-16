@@ -1,0 +1,414 @@
+package puech.moussat.netchess.ui
+
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color as GColor
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import chess.engine.Color
+import chess.engine.Level
+import chess.engine.Move
+import chess.engine.Piece
+import chess.engine.PieceType
+import chess.engine.Position
+import puech.moussat.netchess.AppSettings
+import puech.moussat.netchess.GameResult
+import puech.moussat.netchess.GameSettings
+import puech.moussat.netchess.GameViewModel
+import puech.moussat.netchess.HistoryEntry
+import puech.moussat.netchess.Mode
+import puech.moussat.netchess.PuzzleKind
+import puech.moussat.netchess.ReviewState
+import puech.moussat.netchess.TimeControl
+import puech.moussat.netchess.previewState
+import java.text.DateFormat
+import java.util.Date
+
+@Composable
+fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit, dismissLabel: String = "Cancel") {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(text) },
+        confirmButton = { TextButton(onConfirm) { Text(confirm) } },
+        dismissButton = { TextButton(onDismiss) { Text(dismissLabel) } },
+    )
+}
+
+@Composable
+fun ResultDialog(r: GameResult, puzzle: Boolean, onNew: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(r.title) },
+        text = {
+            Column {
+                Text(if (puzzle) "Well done." else "by ${r.reason}")
+                if (!puzzle) TextButton(onReview) { Text("Review the game") }
+            }
+        },
+        confirmButton = { TextButton(onNew) { Text(if (puzzle) "Next puzzle" else "New game") } },
+        dismissButton = { TextButton(onClose) { Text("View board") } },
+    )
+}
+
+@Composable
+fun PromotionDialog(color: Color, painters: PiecePainters, theme: BoardTheme, onPick: (PieceType) -> Unit, onCancel: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text("Promote to") },
+        text = {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                for (t in listOf(PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT)) {
+                    Box(
+                        Modifier.size(60.dp).clip(RoundedCornerShape(10.dp)).background(theme.dark).clickable { onPick(t) },
+                        contentAlignment = Alignment.Center,
+                    ) { PieceIcon(Piece.of(color, t), painters, theme, 52.dp) }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onCancel) { Text("Cancel") } },
+    )
+}
+
+@Composable
+fun NewGameDialog(initial: GameSettings, onDismiss: () -> Unit, onStart: (GameSettings) -> Unit) {
+    var mode by remember { mutableStateOf(initial.mode) }
+    var color by remember { mutableStateOf(initial.humanColor) }
+    var level by remember { mutableStateOf(initial.level) }
+    var tc by remember { mutableStateOf(initial.timeControl) }
+    var pk by remember { mutableStateOf(initial.puzzleKind) }
+    var random by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("New game") },
+        text = {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Chips("Mode", Mode.entries, mode, { it.label }) { mode = it }
+                when (mode) {
+                    Mode.VS_COMPUTER -> {
+                        Chips("You play", listOf("White", "Black", "Random"), if (random) "Random" else if (color == Color.WHITE) "White" else "Black", { it }) {
+                            random = it == "Random"
+                            if (it == "White") color = Color.WHITE
+                            if (it == "Black") color = Color.BLACK
+                        }
+                        Chips("Level", Level.entries, level, { it.label }) { level = it }
+                        Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
+                    }
+                    Mode.TWO_PLAYER -> Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
+                    Mode.PUZZLE -> Chips("Puzzle", PuzzleKind.entries, pk, { it.label }) { pk = it }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton({
+                val human = if (random) (if (kotlin.random.Random.nextBoolean()) Color.WHITE else Color.BLACK) else color
+                onStart(GameSettings(mode, human, level, tc, pk))
+            }) { Text("Start") }
+        },
+        dismissButton = { TextButton(onDismiss) { Text("Cancel") } },
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> Chips(title: String, options: List<T>, selected: T, label: (T) -> String, onPick: (T) -> Unit) {
+    Column {
+        Text(title, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            options.forEach { o -> FilterChip(selected = o == selected, onClick = { onPick(o) }, label = { Text(label(o)) }) }
+        }
+    }
+}
+
+// ---------- settings / appearance ----------
+
+private val previewPos = Position.fromFen("r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4")
+private val previewMove = Move.fromUci("g1f3")
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters, update: ((AppSettings) -> AppSettings) -> Unit, onClose: () -> Unit) {
+    var target by remember { mutableStateOf(0) }
+    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Look & settings", fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    TextButton(onClose) { Text("Done") }
+                }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    BoardView(
+                        previewState(previewPos, previewMove), painters, theme, look, null, {}, { false }, { _, _ -> },
+                        Modifier.widthIn(max = 260.dp).fillMaxWidth(), interactive = false,
+                    )
+                }
+
+                Text("Theme", fontWeight = FontWeight.SemiBold)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Themes.presets.forEach { t ->
+                        FilterChip(selected = look.themeId == t.id, onClick = { update { it.copy(themeId = t.id) } }, label = { Text("${t.emoji} ${t.name}") })
+                    }
+                    FilterChip(
+                        selected = look.themeId == "custom",
+                        onClick = {
+                            update {
+                                if (it.themeId == "custom") it else it.copy(
+                                    themeId = "custom",
+                                    customLight = theme.light.toArgb(), customDark = theme.dark.toArgb(),
+                                    customWhite = theme.whiteFill.toArgb(), customBlack = theme.blackFill.toArgb(),
+                                )
+                            }
+                        },
+                        label = { Text("🎨 Custom") },
+                    )
+                }
+
+                if (look.themeId == "custom") {
+                    Text("Custom colours", fontWeight = FontWeight.SemiBold)
+                    Chips("Edit", listOf("Light squares", "Dark squares", "White pieces", "Black pieces"), listOf("Light squares", "Dark squares", "White pieces", "Black pieces")[target], { it }) {
+                        target = listOf("Light squares", "Dark squares", "White pieces", "Black pieces").indexOf(it)
+                    }
+                    val current = when (target) { 0 -> look.customLight; 1 -> look.customDark; 2 -> look.customWhite; else -> look.customBlack }
+                    ColorSliders(current) { argb ->
+                        update {
+                            when (target) {
+                                0 -> it.copy(customLight = argb)
+                                1 -> it.copy(customDark = argb)
+                                2 -> it.copy(customWhite = argb)
+                                else -> it.copy(customBlack = argb)
+                            }
+                        }
+                    }
+                }
+
+                HorizontalDivider()
+                SwitchRow("Sound effects", look.sound) { v -> update { it.copy(sound = v) } }
+                SwitchRow("Haptic feedback", look.haptics) { v -> update { it.copy(haptics = v) } }
+                SwitchRow("Piece animations", look.animations) { v -> update { it.copy(animations = v) } }
+                SwitchRow("Show legal moves", look.showLegalMoves) { v -> update { it.copy(showLegalMoves = v) } }
+                SwitchRow("Board coordinates", look.showCoordinates) { v -> update { it.copy(showCoordinates = v) } }
+                SwitchRow("Evaluation bar (computer analysis)", look.evalBar) { v -> update { it.copy(evalBar = v) } }
+                SwitchRow("High-contrast highlights", look.highContrast) { v -> update { it.copy(highContrast = v) } }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(label: String, value: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f))
+        Switch(value, onChange)
+    }
+}
+
+@Composable
+private fun ColorSliders(argb: Int, onChange: (Int) -> Unit) {
+    val r = (argb shr 16) and 0xFF
+    val g = (argb shr 8) and 0xFF
+    val b = argb and 0xFF
+    fun pack(r: Int, g: Int, b: Int) = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)).background(GColor(argb)))
+        Spacer(Modifier.width(10.dp))
+        Text("#%02X%02X%02X".format(r, g, b), fontWeight = FontWeight.Medium)
+    }
+    for ((name, v, set) in listOf(
+        Triple("R", r) { x: Int -> onChange(pack(x, g, b)) },
+        Triple("G", g) { x: Int -> onChange(pack(r, x, b)) },
+        Triple("B", b) { x: Int -> onChange(pack(r, g, x)) },
+    )) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(name, Modifier.width(20.dp))
+            Slider(v.toFloat(), { set(it.toInt()) }, valueRange = 0f..255f, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+// ---------- history & stats ----------
+
+@Composable
+fun HistoryDialog(vm: GameViewModel, onClose: () -> Unit) {
+    var entries by remember { mutableStateOf(vm.history()) }
+    val vsComputer = entries.filter { it.mode == Mode.VS_COMPUTER }
+    fun outcome(e: HistoryEntry) = when {
+        e.mode == Mode.TWO_PLAYER -> when (e.winner) { Color.WHITE -> "White won"; Color.BLACK -> "Black won"; null -> "Draw" }
+        e.winner == null -> "Draw"
+        e.winner == e.humanColor -> "Won"
+        else -> "Lost"
+    }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("History & stats") },
+        text = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val w = vsComputer.count { it.winner == it.humanColor }
+                val d = vsComputer.count { it.winner == null }
+                val l = vsComputer.size - w - d
+                Text("Vs computer: $w won · $d drawn · $l lost", fontWeight = FontWeight.Medium)
+                Text("Puzzles solved: ${vm.ui.puzzleSolvedCount}", fontSize = 13.sp)
+                HorizontalDivider()
+                if (entries.isEmpty()) Text("Finished games will appear here.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                LazyColumn(Modifier.heightIn(max = 340.dp)) {
+                    items(entries) { e ->
+                        Column(
+                            Modifier.fillMaxWidth().clickable { vm.loadFromHistory(e); onClose() }.padding(vertical = 8.dp),
+                        ) {
+                            Text(
+                                "${outcome(e)} · ${if (e.mode == Mode.VS_COMPUTER) "vs ${e.level?.label ?: "computer"}" else "two players"}",
+                                fontWeight = FontWeight.Medium,
+                            )
+                            Text(
+                                "${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.time))} · ${(e.plies + 1) / 2} moves · ${e.reason}",
+                                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        HorizontalDivider()
+                    }
+                }
+                if (entries.isNotEmpty()) Text("Tap a game to open it (replaces the current game).", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text("Close") } },
+        dismissButton = { if (entries.isNotEmpty()) TextButton({ vm.clearHistory(); entries = emptyList() }) { Text("Clear") } },
+    )
+}
+
+// ---------- game review ----------
+
+@Composable
+fun ReviewDialog(state: ReviewState, onClose: () -> Unit, onJump: (Int) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Game review") },
+        text = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (state.running) {
+                    Text("Analysing with the computer… ${(state.progress * 100).toInt()}%")
+                    LinearProgressIndicator(progress = { state.progress }, Modifier.fillMaxWidth())
+                } else {
+                    for (side in listOf(Color.WHITE, Color.BLACK)) {
+                        val mine = state.entries.filter { it.mover == side }
+                        Text(
+                            "${if (side == Color.WHITE) "White" else "Black"}: " +
+                                "${mine.count { it.label == "??" }} blunders · ${mine.count { it.label == "?" }} mistakes · ${mine.count { it.label == "?!" }} inaccuracies",
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                    EvalChart(state.evals)
+                    val flagged = state.entries.filter { it.label.isNotEmpty() }
+                    if (flagged.isEmpty()) Text("No significant mistakes found.")
+                    else LazyColumn(Modifier.heightIn(max = 240.dp)) {
+                        items(flagged) { e ->
+                            Row(
+                                Modifier.fillMaxWidth().clickable { onJump(e.ply) }.padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text("${(e.ply + 1) / 2}${if (e.mover == Color.WHITE) "." else "…"} ${e.san}${e.label}", Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                                Text("-%.1f".format(e.lossCp / 100f), color = CheckRed)
+                            }
+                        }
+                    }
+                    Text("Tap a move to see the position. Scores come from a quick computer search, so treat them as a guide.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text("Close") } },
+    )
+}
+
+@Composable
+private fun EvalChart(evals: List<Int>) {
+    if (evals.size < 2) return
+    val line = MaterialTheme.colorScheme.primary
+    val mid = MaterialTheme.colorScheme.outline
+    Canvas(Modifier.fillMaxWidth().height(70.dp).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+        drawLine(mid, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 1f)
+        var prev: Offset? = null
+        evals.forEachIndexed { i, v ->
+            val x = size.width * i / (evals.size - 1)
+            val y = size.height / 2 - (v.coerceIn(-1000, 1000) / 1000f) * (size.height / 2 - 4f)
+            val p = Offset(x, y)
+            prev?.let { drawLine(line, it, p, 3f) }
+            prev = p
+        }
+    }
+}
+
+// ---------- import ----------
+
+@Composable
+fun ImportDialog(onClose: () -> Unit, onImport: (String) -> Boolean) {
+    var text by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Import PGN or FEN") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(text, { text = it; error = false }, Modifier.fillMaxWidth().height(180.dp), isError = error, placeholder = { Text("Paste a game (PGN) or a position (FEN)") })
+                if (error) Text("That is not a valid PGN or FEN.", color = CheckRed, fontSize = 13.sp)
+                TextButton({
+                    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    cm.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.let { text = it.toString(); error = false }
+                }) { Text("Paste from clipboard") }
+            }
+        },
+        confirmButton = { TextButton({ if (onImport(text)) onClose() else error = true }, enabled = text.isNotBlank()) { Text("Import") } },
+        dismissButton = { TextButton(onClose) { Text("Cancel") } },
+    )
+}

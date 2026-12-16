@@ -16,6 +16,19 @@ class Position(
 ) {
     operator fun get(sq: Int): Piece? = board[sq]
 
+    /** Zobrist hash of placement, side to move, castling rights and en passant file. */
+    val hash: Long by lazy(LazyThreadSafetyMode.NONE) {
+        var h = 0L
+        for (i in 0 until 64) {
+            val p = board[i] ?: continue
+            h = h xor Zobrist.piece[(p.color.ordinal * 6 + p.type.ordinal) * 64 + i]
+        }
+        if (turn == Color.BLACK) h = h xor Zobrist.side
+        h = h xor Zobrist.castling[castling]
+        if (epSquare >= 0) h = h xor Zobrist.epFile[Sq.file(epSquare)]
+        h
+    }
+
     fun kingSquare(color: Color): Int {
         for (i in 0 until 64) {
             val p = board[i]
@@ -405,4 +418,12 @@ class Position(
             return nodes
         }
     }
+}
+
+internal object Zobrist {
+    private val rng = java.util.Random(0x5EEDC0FFEEL)
+    val piece = LongArray(12 * 64) { rng.nextLong() }
+    val side = rng.nextLong()
+    val castling = LongArray(16) { rng.nextLong() }
+    val epFile = LongArray(8) { rng.nextLong() }
 }

@@ -60,6 +60,11 @@ class Game(start: Position = Position.initial()) {
     val moves: List<Move> get() = played
     val san: List<String> get() = sans
     val lastMove: Move? get() = played.lastOrNull()
+
+    /** The position after [ply] half-moves (0 = start position). */
+    fun positionAt(ply: Int): Position = positions[ply.coerceIn(0, positions.lastIndex)]
+
+    fun openingName(): String? = Openings.nameFor(sans)
     val turn: Color get() = position.turn
 
     fun legalMoves(): List<Move> = if (status().isOver) emptyList() else position.legalMoves()

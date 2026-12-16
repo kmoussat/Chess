@@ -21,3 +21,9 @@ tasks.test {
     useJUnit()
     maxHeapSize = "1g"
 }
+
+tasks.register<JavaExec>("generatePuzzles") {
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("chess.engine.PuzzleGeneratorKt")
+    workingDir = projectDir
+}

@@ -13,6 +13,12 @@ class Searcher(
     private val randomness: Int = 0,
     private val random: Random = Random.Default,
 ) {
+    private val ttSize = 1 shl 18
+    private val ttKey = LongArray(ttSize)
+    private val ttDepth = IntArray(ttSize) { -1 }
+    private val ttScore = IntArray(ttSize)
+    private val ttFlag = IntArray(ttSize) // 0 exact, 1 lower bound, 2 upper bound
+    private val ttMove = IntArray(ttSize) { -1 }
     private var deadline = 0L
     private var aborted = false
     var nodes = 0L
@@ -64,7 +70,21 @@ class Searcher(
         return best
     }
 
-    private fun negamax(pos: Position, depth: Int, alphaIn: Int, beta: Int, ply: Int): Int {
+    /** Search score in centipawns from White's point of view (mate scores clamped to +-3000). */
+    fun scoreForWhite(pos: Position): Int {
+        deadline = System.nanoTime() + timeLimitMs * 1_000_000
+        aborted = false
+        var score = 0
+        for (depth in 1..maxDepth) {
+            val s = negamax(pos, depth, -INF, INF, 0)
+            if (aborted) break
+            score = s
+        }
+        score = score.coerceIn(-3000, 3000)
+        return if (pos.turn == Color.WHITE) score else -score
+    }
+
+    private fun negamax(pos: Position, depth: Int, alphaIn: Int, betaIn: Int, ply: Int): Int {
         nodes++
         if ((nodes and 1023L) == 0L && System.nanoTime() > deadline) aborted = true
         if (aborted) return 0
@@ -72,21 +92,62 @@ class Searcher(
 
         val inCheck = pos.inCheck()
         val d = if (inCheck) depth + 1 else depth // check extension
-        if (d <= 0) return quiescence(pos, alphaIn, beta, ply)
+        if (d <= 0) return quiescence(pos, alphaIn, betaIn, ply)
 
         var alpha = alphaIn
+        var beta = betaIn
+        val key = pos.hash
+        val idx = ((key xor (key ushr 29)).toInt()) and (ttSize - 1)
+        var hashMove = -1
+        if (ttKey[idx] == key) {
+            hashMove = ttMove[idx]
+            if (ttDepth[idx] >= d) {
+                val sc = ttScore[idx]
+                when (ttFlag[idx]) {
+                    0 -> return sc
+                    1 -> if (sc > alpha) alpha = sc
+                    else -> if (sc < beta) beta = sc
+                }
+                if (alpha >= beta) return sc
+            }
+        }
+
+        val origAlpha = alpha
         var legal = 0
-        for (m in orderMoves(pos, pos.pseudoLegalMoves())) {
+        var bestMove = -1
+        for (m in orderMoves(pos, pos.pseudoLegalMoves(), hashMove)) {
             val next = pos.makeMove(m)
             if (next.inCheck(pos.turn)) continue
             legal++
             val score = -negamax(next, d - 1, -beta, -alpha, ply + 1)
             if (aborted) return 0
-            if (score >= beta) return beta
-            if (score > alpha) alpha = score
+            if (score >= beta) {
+                store(idx, key, d, beta, 1, pack(m))
+                return beta
+            }
+            if (score > alpha) {
+                alpha = score
+                bestMove = pack(m)
+            }
         }
         if (legal == 0) return if (inCheck) -(MATE - ply) else 0
+        if (kotlin.math.abs(alpha) < MATE - 200) {
+            store(idx, key, d, alpha, if (alpha > origAlpha) 0 else 2, bestMove)
+        }
         return alpha
+    }
+
+    private fun pack(m: Move): Int = m.from or (m.to shl 6) or ((m.promotion?.ordinal ?: 7) shl 12)
+
+    private fun store(idx: Int, key: Long, depth: Int, score: Int, flag: Int, move: Int) {
+        if (kotlin.math.abs(score) >= MATE - 200) return
+        val same = ttKey[idx] == key
+        if (same && ttDepth[idx] > depth) return
+        ttKey[idx] = key
+        ttDepth[idx] = depth
+        ttScore[idx] = score
+        ttFlag[idx] = flag
+        if (move >= 0 || !same) ttMove[idx] = move
     }
 
     private fun quiescence(pos: Position, alphaIn: Int, beta: Int, ply: Int): Int {
@@ -110,9 +171,9 @@ class Searcher(
         return alpha
     }
 
-    private fun orderMoves(pos: Position, moves: List<Move>): List<Move> =
+    private fun orderMoves(pos: Position, moves: List<Move>, hashMove: Int = -1): List<Move> =
         moves.sortedByDescending { m ->
-            var s = 0
+            var s = if (hashMove >= 0 && pack(m) == hashMove) 1_000_000 else 0
             val victim = pos[m.to]
             val mover = pos[m.from]
             if (victim != null) s += 10 * victim.type.value - (mover?.type?.value ?: 0) / 10 + 1000
@@ -230,7 +291,8 @@ enum class Level(val label: String, val depth: Int, val randomness: Int, val tim
     BEGINNER("Beginner", 1, 150, 500),
     CASUAL("Casual", 2, 60, 1000),
     CLUB("Club", 3, 15, 2500),
-    STRONG("Strong", 4, 0, 4000);
+    STRONG("Strong", 5, 0, 5000),
+    MASTER("Master", 8, 0, 10000);
 
     fun searcher() = Searcher(depth, timeMs, randomness)
 }
