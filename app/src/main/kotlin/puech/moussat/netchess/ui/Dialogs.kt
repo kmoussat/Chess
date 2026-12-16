@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -238,8 +239,9 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
     var target by remember { mutableStateOf(0) }
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                Modifier.widthIn(max = 640.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -307,6 +309,7 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 SwitchRow("3D board tilt", look.tilt3d) { v -> update { it.copy(tilt3d = v) } }
                 SwitchRow("Match app icon to theme", look.themedIcon) { v -> update { it.copy(themedIcon = v) } }
                 Text("The launcher may take a moment to show the new icon.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             }
         }
     }

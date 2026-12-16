@@ -66,3 +66,10 @@
 - Achievements.kt: 26 achievements computed from counters in the trainer stats map; unlock days are stored as
   ach.<id>; the first run after the update backfills counters from history and solved puzzles and unlocks silently.
 - Correction: there are 10 great games, not 11 as stated in the v2.3.0 notes and earlier README.
+
+## 2026-12-16 – v2.6.0 (tablet layout)
+- Menu: two panes at 840 dp wide or more (actions left, paused games right).
+- Lists (lessons, great games, trainers, achievements) are adaptive grids: one column on phones, several on tablets.
+- Game screen: board up to 720 dp, a vertical move list uses the spare height on tablets in portrait, action bar
+  keeps its labels unless the screen is really short; settings dialog content is capped at 640 dp.
+- Tested by resizing the emulator (`wm size 1600x2560`, `wm density 320`, then back with `wm size reset`).

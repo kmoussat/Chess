@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -53,8 +54,8 @@ fun EndgamesScreen(vm: GameViewModel) {
     ScreenScaffold(vm, theme) {
         if (endgame == null) {
             TopBar("Endgame trainer", "Practise the finishing techniques against the computer", vm::openMenu)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
-                items(Endgames.all, key = { it.id }) { e ->
+            AdaptiveGrid {
+                gridItems(Endgames.all, key = { it.id }) { e ->
                     val solved = vm.stat("end.${e.id}.solved") ?: 0
                     val best = vm.stat("end.${e.id}.best")
                     Column(
@@ -244,7 +245,7 @@ private fun EndgameDrill(endgame: Endgame, vm: GameViewModel, theme: BoardTheme,
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                boardBlock(Modifier.fillMaxWidth().widthIn(max = 560.dp))
+                boardBlock(Modifier.fillMaxWidth().widthIn(max = 720.dp))
                 side(Modifier.fillMaxWidth().weight(1f))
             }
         }
@@ -285,15 +286,15 @@ fun OpeningsScreen(vm: GameViewModel) {
     ScreenScaffold(vm, theme) {
         if (line == null) {
             TopBar("Opening trainer", "Learn the first moves, then practise them from memory", vm::openMenu)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
-                item {
+            AdaptiveGrid {
+                fullItem {
                     FilledTonalButton({ val l = OpeningLines.all.random(); openId = l.id; practice = true }, Modifier.fillMaxWidth()) { Text("Random drill") }
                 }
                 for (side in listOf(Color.WHITE, Color.BLACK)) {
-                    item(key = "h-$side") {
+                    fullItem("h-$side") {
                         Text(if (side == Color.WHITE) "Play as White" else "Play as Black", fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
                     }
-                    items(OpeningLines.all.filter { it.youPlay == side }, key = { it.id }) { o ->
+                    gridItems(OpeningLines.all.filter { it.youPlay == side }, key = { it.id }) { o ->
                         val best = vm.stat("open.${o.id}")
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
@@ -485,7 +486,7 @@ private fun OpeningTrainer(
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                boardBlock(Modifier.fillMaxWidth().widthIn(max = 560.dp))
+                boardBlock(Modifier.fillMaxWidth().widthIn(max = 720.dp))
                 side(Modifier.fillMaxWidth().weight(1f))
             }
         }

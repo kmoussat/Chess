@@ -7,6 +7,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -45,6 +51,20 @@ import puech.moussat.netchess.buildMoveEvent
 import puech.moussat.netchess.previewState
 
 // ---------- shared pieces ----------
+
+/** One column on a phone, two or more on a tablet. */
+@Composable
+internal fun AdaptiveGrid(content: LazyGridScope.() -> Unit) {
+    LazyVerticalGrid(
+        GridCells.Adaptive(340.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(bottom = 24.dp), content = content,
+    )
+}
+
+/** A grid item that spans every column (section headers, big cards). */
+internal fun LazyGridScope.fullItem(key: Any? = null, content: @Composable LazyGridItemScope.() -> Unit) =
+    item(key = key, span = { GridItemSpan(maxLineSpan) }, content = content)
 
 @Composable
 internal fun ScreenScaffold(vm: GameViewModel, theme: BoardTheme, content: @Composable ColumnScope.() -> Unit) {
@@ -122,11 +142,11 @@ fun GamesScreen(vm: GameViewModel) {
 @Composable
 private fun GameList(vm: GameViewModel, onOpen: (GreatGame) -> Unit, onBack: () -> Unit) {
     TopBar("Great games", "Watch history's famous games move by move", onBack)
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+    AdaptiveGrid {
         val groups = GreatGames.all.groupBy { it.category }
         for ((cat, games) in groups) {
-            item(key = "h-$cat") { Text(cat, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp)) }
-            items(games, key = { it.id }) { g ->
+            fullItem("h-$cat") { Text(cat, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp)) }
+            gridItems(games, key = { it.id }) { g ->
                 Column(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f)).clickable { onOpen(g) }.padding(14.dp),
@@ -238,7 +258,7 @@ private fun GamePlayer(game: GreatGame, vm: GameViewModel, theme: BoardTheme, on
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                board(Modifier.fillMaxWidth().widthIn(max = 560.dp))
+                board(Modifier.fillMaxWidth().widthIn(max = 720.dp))
                 commentary(Modifier.fillMaxWidth().weight(1f))
             }
         }
@@ -257,7 +277,7 @@ fun LearnScreen(vm: GameViewModel) {
         if (lesson == null) {
             TopBar("Learn chess", "${vm.lessonsDone.size} of ${Lessons.all.size} lessons completed", vm::openMenu)
             LinearProgressIndicator(progress = { vm.lessonsDone.size.toFloat() / Lessons.all.size }, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+            AdaptiveGrid {
                 items(Lessons.all.size) { i ->
                     val l = Lessons.all[i]
                     val done = l.id in vm.lessonsDone
@@ -416,7 +436,7 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                boardBlock(Modifier.fillMaxWidth().widthIn(max = 560.dp))
+                boardBlock(Modifier.fillMaxWidth().widthIn(max = 720.dp))
                 textBlock(Modifier.fillMaxWidth().weight(1f))
             }
         }
@@ -451,7 +471,7 @@ fun GuideScreen(vm: GameViewModel) {
                 }
             } else {
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    demo(Modifier.fillMaxWidth().widthIn(max = 520.dp))
+                    demo(Modifier.fillMaxWidth().widthIn(max = 680.dp))
                     details(Modifier.fillMaxWidth().weight(1f))
                 }
             }

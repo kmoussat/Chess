@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -35,6 +36,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -134,12 +136,7 @@ fun MainMenu(vm: GameViewModel) {
 
     Box(Modifier.fillMaxSize().background(bg)) {
         DecorLayer(theme, look.decorations, look.animations, Modifier.fillMaxSize())
-        LazyColumn(
-            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
+        val left: LazyListScope.() -> Unit = {
             item { Logo(theme, painters, appeared) }
 
             item {
@@ -179,6 +176,8 @@ fun MainMenu(vm: GameViewModel) {
                 }
             }
 
+        }
+        val right: LazyListScope.() -> Unit = {
             // paused games
             item {
                 Staggered(6, appeared) {
@@ -228,6 +227,33 @@ fun MainMenu(vm: GameViewModel) {
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
+        }
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val wide = maxWidth >= 840.dp
+            if (wide) {
+                // tablet: the menu on the left, the paused games on the right
+                Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LazyColumn(
+                        Modifier.weight(1f).fillMaxHeight(),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) { left() }
+                    LazyColumn(
+                        Modifier.weight(1f).fillMaxHeight(),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 24.dp, top = 72.dp, bottom = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) { right() }
+                }
+            } else {
+                LazyColumn(
+                    Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) { left(); right() }
+            }
         }
         Box(Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp)) {
             RoundIcon(IconKind.PALETTE, 44.dp) { showSettings = true }

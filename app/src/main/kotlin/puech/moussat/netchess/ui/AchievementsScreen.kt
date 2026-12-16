@@ -9,6 +9,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,11 +44,11 @@ fun AchievementsScreen(vm: GameViewModel) {
     val unlocked = Achievements.all.count { vm.isUnlocked(it.id) }
     ScreenScaffold(vm, theme) {
         TopBar("Achievements", "$unlocked of ${Achievements.all.size} unlocked", vm::openMenu)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
-            item { StreakCard(vm) }
+        AdaptiveGrid {
+            fullItem { StreakCard(vm) }
             for ((group, list) in Achievements.all.groupBy { it.group }) {
-                item(key = "g-$group") { Text(group, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp)) }
-                items(list, key = { it.id }) { a -> AchievementRow(a, vm.isUnlocked(a.id), a.value(sv)) }
+                fullItem("g-$group") { Text(group, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp)) }
+                gridItems(list, key = { it.id }) { a -> AchievementRow(a, vm.isUnlocked(a.id), a.value(sv)) }
             }
         }
     }

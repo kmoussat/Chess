@@ -130,7 +130,7 @@ fun GameScreen(vm: GameViewModel) {
                 onShare = { sharePgn(ctx, vm.pgnText()) },
                 onCopyFen = { copyText(ctx, vm.fenText()) },
                 onImport = { showImport = true },
-                compact = landscape,
+                compact = landscape && maxH < 520.dp,
             )
         }
         if (landscape) {
@@ -150,16 +150,18 @@ fun GameScreen(vm: GameViewModel) {
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                val colMod = Modifier.fillMaxWidth().widthIn(max = 640.dp)
+                val colMod = Modifier.fillMaxWidth().widthIn(max = 720.dp)
                 Header(theme, s, vm::openMenu, colMod)
                 PlayerBar(vm, s, iconPainters, theme, top = true, modifier = colMod)
                 board(colMod)
                 if (look.evalBar) EvalBar(s.evalCp, colMod)
                 PlayerBar(vm, s, iconPainters, theme, top = false, modifier = colMod)
                 InfoLine(s, colMod)
-                MoveList(s, vm::viewAt, vertical = false, modifier = colMod)
+                // on a tablet the leftover height becomes a proper vertical move list
+                val tabletPortrait = maxW >= 600.dp
+                MoveList(s, vm::viewAt, vertical = tabletPortrait, modifier = if (tabletPortrait) colMod.weight(1f) else colMod)
                 ReplayControls(s, vm::viewAt, vm::stepView, colMod)
-                Spacer(Modifier.weight(1f))
+                if (!tabletPortrait) Spacer(Modifier.weight(1f))
                 Box(colMod) { controls() }
             }
         }
