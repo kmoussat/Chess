@@ -1,11 +1,3 @@
 <resources>
-    <string name="app_name">NETChess</string>
-    <string name="gameTitle">ChessGame</string>
-    <string name="time_white"> Time white: 0s</string>
-    <string name="time_black">Time black: 0s </string>
-    <string name="reset">Reset</string>
-    <string name="must_play">must play !</string>
-    <string name="white">white </string>
-    <string name="black">black </string>
-    <string name="turn_number">Turn number: </string>
+    <string name="app_name">Chess</string>
 </resources>
