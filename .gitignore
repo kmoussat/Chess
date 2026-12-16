@@ -10,3 +10,5 @@ build/
 *.jks
 *.keystore
 keystore.properties
+releases/*.apk
+releases/*.sha256
