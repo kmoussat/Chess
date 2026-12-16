@@ -1,0 +1,917 @@
+# id;fen;moves;rating;themes;daily  (Lichess puzzle database, CC0, https://database.lichess.org/#puzzles)
+059XJ;6k1/5p1p/4pnp1/ppq1N3/5P2/2P4P/PP4PK/3Q4 b - - 0 27;c5f2 d1d8 g8g7 d8f6 g7f6 e5g4 f6f5 g4f2;1608;attraction endgame fork sacrifice;0
+0AqXs;1Q4R1/5pkp/6p1/p2b2q1/2p5/2P2B1P/5rPK/8 b - - 3 29;g7h6 b8f8;1437;endgame mateIn1;0
+0FaLK;r4rk1/5ppp/p2b3q/3Q4/3P4/5N2/5PPP/RR4K1 w - - 5 25;b1b6 d6h2 f3h2 h6b6;1322;discoveredAttack;1
+0IPDv;r1b1k2r/1p3ppp/pqn1pn2/2bp4/P7/2N1PN2/1PPB1PPP/R2QKB1R b KQkq - 1 11;b6b2 a1b1 b2a3 b1b3 a3b3 c2b3;1704;trappedPiece;0
+0K3Ll;2kr2r1/pb3p1p/1p2p3/1P6/2Pp4/P3PN2/4BPPP/BN3RK1 w - - 0 17;f3d4 g8g2 g1h1 g2g1 h1g1 d8g8 e2g4 g8g4;2269;attraction doubleCheck sacrifice;0
+0UPW2;6k1/1pp2p2/p4qpp/3P4/2P3Pn/1P1Q1N1P/P4P2/6K1 w - - 1 27;f3d4 f6d4 d3d4 h4f3 g1f1 f3d4;1472;attraction endgame fork sacrifice;1
+0YhxU;5r1k/p1r5/1p2pN2/4P1p1/3P1n1q/P3Q1R1/5R1P/7K w - - 2 43;f2f4 g5f4 g3h3 c7c1 e3c1 h4h3;2189;deflection fork;0
+0Z9Kk;1r3k2/1b2p2p/pq1p2pP/2p3P1/2Q5/8/PPP2r2/2KR1R2 b - - 1 31;f2f1 d1f1 f8e8 c4g8 e8d7 g8b8;1611;endgame skewer;1
+0a2EG;2r3k1/pr3p1p/2NR2p1/6n1/1P2P3/2P2P2/2K4P/3R4 w - - 1 32;d6d7 b7d7 d1d7 c8c6;1206;endgame;0
+0c9yc;r3k2r/pp1qbppp/2n2n2/2pp4/8/2NP1N2/PPP2PPP/R1BQR1K1 w kq - 1 10;c1e3 d5d4 e3g5 d4c3 g5f6 g7f6;1315;fork;1
+0s3F0;2r3k1/1p4pp/p2R4/2Bp4/3Pn1r1/1P6/P5PP/3R2K1 w - - 4 28;d6d5 e4c3 d5d7 c3d1;1352;endgame fork;1
+0v1KL;r2qkbnr/1b3ppp/p1p1p3/3pN3/2pP4/2N1PQ2/PPP2PPP/R1B2RK1 b kq - 3 9;f7f6 f3h5 g7g6 e5g6 h7g6 h5h8;1166;trappedPiece;0
+15PGZ;6k1/3q1Rp1/p2P2rp/2BQ4/8/1B4KP/6P1/7r w - - 1 40;g3h4 d7g4;1698;mateIn1 pin;0
+176zV;8/pp3p2/2pkpp2/8/2Pr1PP1/1P2K3/P7/4R3 b - - 5 29;d6c5 b3b4 c5c4 e1c1 c4d5 c1c5 d5d6 e3d4;1169;deflection endgame;0
+19QHR;rn1k1r2/ppp1q3/6Q1/3p4/6b1/2P5/PP1P2PP/RNB2BK1 w - - 3 15;d2d4 f8f1 g1f1 e7e2 f1g1 e2e1;1264;attraction mateIn3 sacrifice;0
+1OnoK;5r1k/6bp/p5p1/2pQ4/4p3/2P1P1B1/PP2q1PP/R5K1 w - - 2 24;g3d6 e2f2 g1h1 f2f1 a1f1 f8f1;1582;backRankMate endgame mateIn3 sacrifice;0
+1Ukzv;r2k3r/pbpp1ppp/1p6/2q3Pn/2P3Q1/3B1P2/P6P/3RR2K b - - 2 23;g7g6 g4d7 d8d7 d3f5 d7c6 f5d7;2023;attraction doubleCheck mateIn3 sacrifice;0
+1Vxpy;3r2k1/5pp1/4p2p/2PnP3/3Q1P2/q3N3/6PP/3R2K1 b - - 6 35;d5e3 d4d8 g8h7 d8d3 a3d3 d1d3;1681;endgame hangingPiece;0
+1XZk8;4rn2/3r1k1p/2N2p2/p1p2n2/R1p1P1p1/2B4P/2P3P1/4R1K1 b - - 1 31;g4g3 e4f5 e8e1 c3e1 d7d1 g1f1;1471;hangingPiece;0
+1edS3;8/3k4/7R/2p1P3/3P4/1P2p2P/r7/6K1 w - - 0 43;d4c5 a2a1 g1g2 e3e2;1712;advancedPawn endgame;0
+1m4eD;r2qkb1r/pb1p1ppp/1pn1pn2/1N6/5B2/4P2P/PPP1BPP1/RN1QK2R b KQkq - 3 8;a7a6 b5c7 d8c7 f4c7;1416;fork;1
+1nech;r1b5/3n3R/2p2p2/p4P2/qpkP4/1P2P3/5PQ1/1NK5 b - - 0 32;c4b3 g2g8;2369;mateIn1;0
+1r4LO;7k/6p1/1P1R3p/p1p5/6P1/7P/1P2p1P1/2r1B2K w - - 1 39;b6b7 c1e1 h1h2 e1h1 h2h1 e2e1q;1098;advancedPawn attraction endgame hangingPiece;0
+1uxyY;r1b2rk1/1p3pp1/p2p4/4p1q1/P3P1P1/N1N5/1PP1Q3/2R1K2R w K - 1 18;c3d5 g5c1 e2d1 c1d1;1601;hangingPiece;0
+1wlYt;r3q3/p2r2pk/1pp1b1Np/4P2P/4Q1p1/P7/1PP5/1K3R1R b - - 0 25;e6d5 g6f8 h7g8 e4h7;1435;doubleCheck fork mateIn2;0
+1xszw;2R5/1p6/2bp1kp1/1p1n4/3K4/1P3P1P/6P1/8 b - - 4 44;d5f4 c8f8 f6g5 h3h4 g5h4 f8f4;1244;attraction deflection endgame;1
+288vv;2R1R3/1r1n1k1p/1p3r1p/1p2bN2/1P4P1/5K1P/8/8 b - - 5 36;b7a7 e8e7 f7g6 e7g7;1185;mateIn2;1
+2Cbew;8/2R2p2/2p1rpk1/1pb2N1p/p1p1PKPP/3r4/PP4R1/8 b - - 4 35;c5d4 g4h5 g6h5 f5g7;1312;attraction doubleCheck endgame;0
+2FRvj;8/3b2Q1/2p1p1p1/2pk1pP1/3p1q2/1P1P4/2r3PP/4R1K1 b - - 15 45;c2c1 g7d7 f4d6 d7d6 d5d6 e1c1;1293;endgame hangingPiece;0
+2GM9F;6r1/pp1kn2Q/4p3/1P6/P1qb1P2/8/R6P/1N1R3K w - - 3 31;d1d4 c4d4 h7g8 d4e4 g8g2 e4b1 g2g1 b1a2;2268;deflection fork;0
+2VzRM;4r1k1/p7/2p1r1qp/1p1p1R2/3P4/nPNQP1bB/P6P/4R1K1 w - - 0 24;h2g3 g6g3 h3g2 g3e1;989;fork;0
+2Y4hS;8/6r1/5p2/3B1P2/3kPKP1/8/8/8 b - - 4 54;g7g5 e4e5 d4d5 e5f6 g5g8 g4g5 g8f8 g5g6;1870;endgame quietMove sacrifice;0
+2phuk;rn2k2r/pp2q3/2p5/4pn1p/2P1N1pP/3Q4/PP2PP1N/3R1RK1 b kq - 2 20;b8d7 d3d7 e7d7 e4f6 e8e7 f6d7;1704;attraction fork sacrifice;0
+2sRhp;5nk1/6pp/6q1/p2P1Q2/2P5/6B1/Pr4rP/R4RK1 w - - 1 30;g1h1 g2h2 g3h2 g6g2;1455;mateIn2 sacrifice;0
+2wMQd;3q4/5k2/4br2/6Q1/8/P2B1PP1/1P3K1P/6R1 w - - 2 39;g1d1 f6f3 f2f3 d8g5;1808;discoveredAttack endgame;0
+2y56M;rn3k2/ppp3pq/3p4/2bP4/6b1/2BQp3/PPP4P/R6K w - - 0 21;d3h7 g4f3 h1g1 e3e2 c3d4 c5d4;1066;advancedPawn discoveredAttack mateIn3;0
+2ybqN;5rk1/ppp2ppp/1q6/1n2N3/1Q6/8/PPP5/2K1R3 b - - 3 26;b5d4 b4f8 g8f8 e5d7 f8g8 e1e8;2001;attraction backRankMate endgame fork mateIn3 sacrifice;0
+31DFp;1r3rk1/5ppp/3p4/3Bp3/QP2P2P/7R/3K1qP1/R7 w - - 0 25;d2d3 f2d4 d3e2 b8b4 a4a7 b4b2 e2f1 b2b1 a1b1 d4a7;2246;deflection;0
+31Uka;8/4P1k1/p5p1/2p2p2/P1B2Pn1/1P2q3/4K3/4Q3 w - - 2 59;e2f1 g4h2 f1g2 e3e1;1102;deflection endgame;1
+39qSs;6R1/8/7P/5K2/1k3P2/p7/5P2/7r w - - 2 43;g8g6 a3a2 g6a6 h1h5 f5g6 h5a5 a6a5 b4a5 f4f5 a2a1q;2299;advancedPawn endgame;0
+3CDS9;2q5/pp2Q1bk/2pp2pB/3b4/3P2P1/2P4P/PP6/5RK1 b - - 0 31;h7h6 e7h4;1167;endgame mateIn1;0
+3JYPq;5r2/3k1ppp/p2p4/1pb2q2/4N1n1/1Q3N2/PP2RPPP/6K1 b - - 2 22;f8e8 e4c5 d6c5 b3d1 d7c6 e2e8;1954;deflection;0
+3K6Cc;2q5/6pk/3P3p/1P2P3/3p3r/1Q1P2pP/5bP1/R4R1K w - - 1 35;e5e6 h4h3 g2h3 c8b7 b3d5 b7d5;1430;endgame mateIn3 sacrifice;0
+3Nbmi;r1b1q1k1/1p4b1/p1pp1rp1/4p2B/4P2P/6Q1/PPP2PP1/2KR2NR w - - 0 16;h5f3 g7h6 c1b1 h6f4 g3h3 c8h3;1304;trappedPiece;0
+3Saae;8/p7/1p3Q1q/k2bP3/P7/1P3B2/1K3P2/8 w - - 3 44;f3d1 h6d2 d1c2 d5e4 e5e6 d2c2;1688;endgame fork pin;0
+3aVPE;3r2k1/p1p2ppp/4b3/8/4PP2/2QBb2q/PPPN4/R2K1R2 w - - 0 21;c3c7 e6g4 d1c1 h3f1 d3f1 d8d2 c2c4 d2d7 c1c2 d7c7;2469;discoveredAttack pin;0
+3hIOO;2r3r1/1p6/p2bpk2/3P4/R7/1PP3NP/1P4PK/R7 w - - 1 30;a4g4 g8g4 h3g4 c8h8 h2g1 d6g3;1399;deflection endgame;0
+3om1c;3Q4/3p1pkp/6p1/8/4P3/P2q1P2/P1r3PP/1R4K1 w - - 5 27;d8h4 d3e3 g1h1 c2c1 b1c1 e3c1 h4e1 c1e1;1958;backRankMate endgame;0
+3pnq1;2Q5/3rk2q/8/4PPp1/PP2K3/2Pp2P1/3R4/8 w - - 7 43;c8c6 h7h1 e4e3 h1c6;1366;endgame skewer;0
+3r9Uj;r1b2rk1/p1q1bp1p/6p1/1p4P1/2p1Q3/2P2N2/PPB2P1P/2KR3R w - - 0 21;e4a8 c8b7 a8a7 e7c5 a7b7 c7b7;2262;trappedPiece;0
+3sAJs;5rk1/1Q2b2p/3q1rp1/3p4/BP2p3/P4P1R/6PP/4R1K1 w - - 0 29;f3e4 d6c5 b4c5 e7c5 h3e3 c5e3 g1h1 f6f1 e1f1 f8f1;2187;backRankMate sacrifice;0
+3zva9;r2qr1k1/pp1n1pp1/2p3p1/3pN3/3PnBP1/2P1RQ1P/P1P2P2/R5K1 w - - 1 17;e5f7 g8f7 f4c7 d8f6;1874;hangingPiece;0
+41irf;2k3rr/2p2p2/2ppb3/b7/P2PPp2/2P2P1p/3N1RqB/R1Q3NK w - - 3 29;f2g2 h3g2;965;advancedPawn mateIn1 pin;0
+46k5V;6r1/3QN3/pkp2p1p/2p1p3/4P3/1Pq5/P4PrP/R2R2K1 w - - 0 25;g1h1 g2g1 d1g1 c3f3 g1g2 f3g2;1640;mateIn3 sacrifice;1
+470KW;r4r1k/1b3N1B/p1n1pp1p/1p1q3Q/8/P7/1P3PPP/2R2RK1 b - - 0 25;h8h7 h5h6 h7g8 h6g6;1487;mateIn2;1
+4AnZA;1k1r3r/qp6/p1bp3Q/4pP2/1R6/3B2P1/P1P2P1P/1R4K1 w - - 1 25;h6g6 h8h2 g1h2 d8h8 b4h4 a7f2;2001;attraction sacrifice;0
+4Jiyb;r7/p1p2Q1p/1p2p2q/3nN3/3P1pk1/8/PP3Pr1/2KR4 b - - 5 30;g4h3 d1h1 g2h2 h1h2 h3h2 e5g4 h2g2 g4h6;1411;attraction fork;0
+4KiYz;Q4b1B/4kp1p/4b1p1/1p6/4n3/8/PPP2qPP/RN2K2R w KQ - 0 17;e1d1 e6g4 d1c1 f8h6 b1d2 f2d2 c1b1 d2c1 h1c1 e4d2;2098;sacrifice smotheredMate;0
+4LbT0;1r6/5ppk/p2q3p/8/Q1PpP3/3P4/5PP1/R5K1 w - - 6 33;a4a6 b8b1 a1b1 d6a6;1160;deflection endgame;1
+4LeS5;5b1k/1b2rPP1/p2pp2p/1p6/4P1Q1/2qB4/P1P5/1K5R b - - 0 34;f8g7 h1h6 g7h6 g4g8;1193;mateIn2 sacrifice;0
+4NzCq;8/7p/3k2p1/3p4/3p2P1/3K3P/5P2/8 w - - 2 41;d3d4 g6g5 f2f4 g5f4;1822;endgame quietMove;0
+4SPnw;8/pR6/1p1k4/1K6/1PP5/8/r7/8 w - - 11 51;b7b8 d6c7 b8a8 c7b7 c4c5 b7a8;1745;endgame;0
+4U5sd;r3r1k1/2q1bppp/1pb1p3/p2n4/3B2Q1/PP2P1PP/3N1PB1/R4RK1 b - - 2 17;d5f6 d4f6 e7f6 a1c1 c7d8 g2c6;1949;pin;0
+4Ybtv;r1b3k1/1pp3bp/3p2r1/p1BPp1qn/4Pp2/P1N2Pp1/BP2N1PP/3RQR1K b - - 0 21;d6c5 d5d6 g8h8 d6d7 c8d7 d1d7;1601;advancedPawn discoveredAttack trappedPiece;0
+4c1uJ;8/8/2PP1k2/4rp2/1p6/1P1Kp3/P3N3/8 b - - 0 49;e5c5 e2d4 f6e5 d6d7;2333;advancedPawn endgame;0
+4dBTJ;2r5/1ppR1rbk/p1n3q1/5pp1/1P6/P3P1B1/3NQPP1/2R3K1 w - - 3 30;e2d3 f7d7 d3d7 c8d8 d7c7 d8d2;1963;skewer;0
+4iGrc;8/4b3/1pkp1p2/p3pPp1/P1P1K1P1/1P1RP3/5B2/5r2 w - - 17 49;e4f3 e5e4 f3e4 f1f2;1129;deflection endgame;0
+4jizj;r1bqr1k1/pppnbppp/8/3p2P1/3P4/5N2/PPPBQP1P/2KR1BR1 b - - 5 12;e7g5 d2g5 e8e2 g5d8;1249;trappedPiece;0
+4p32c;3r3k/4Q1pp/p3Bn2/8/1P5q/P7/6P1/5RK1 b - - 1 46;d8e8 e7e8 f6e8 f1f8;1418;backRankMate endgame mateIn2 sacrifice;0
+4qpKY;kr4r1/p6Q/5p2/3p4/8/2p1PqP1/2PB1P1P/1R4K1 w - - 0 28;b1b8 g8b8 d2e1 b8b1 h7g8 a8b7;1685;endgame pin;0
+4wM2d;8/1p6/8/P7/2P3p1/P2K1k2/8/8 w - - 0 38;a5a6 b7a6 c4c5 g4g3 c5c6 g3g2 c6c7 g2g1q c7c8q g1d1;1559;advancedPawn endgame;1
+52Uxa;r1b4r/6kp/pp3p2/2bp1B1Q/3q4/4R3/P4PPP/4R1K1 b - - 1 21;c8f5 e3e7 c5e7 e1e7 g7g8 h5f7;1177;mateIn3 sacrifice;0
+56OFi;r2q1rkN/pb1n2p1/1pn1pp2/2b4Q/5P2/1P5R/PBPp2PP/R6K b - - 1 18;f8e8 h5f7;1513;mateIn1;0
+59DOn;1rb2rk1/pp1nb1p1/1qn1p3/3pP1PQ/3P1N2/P7/1P3PP1/R1B1K2R b KQ - 0 16;f8f4 h5h8 g8f7 g5g6 f7g6 h8h5;2162;attraction mateIn3;0
+5BOAY;r5k1/p5pp/1pN1p1n1/1Pq2p2/2P1nP2/4PQ1P/6P1/1N1R2K1 w - - 1 26;b1d2 g6h4 f3e2 e4c3 e2e1 c3d1;1786;fork;0
+5CpF7;5rk1/1p4p1/p2NP3/2p1n3/P1PnB3/8/1P4PP/5RK1 w - - 3 26;e6e7 d4e2 g1h1 f8f1;1171;backRankMate deflection endgame mateIn2;0
+5Npvb;r3kb1r/ppq2ppp/1n2p3/8/6b1/5N1P/PP2QPP1/RNBR2K1 b kq - 0 14;g4h5 e2b5 c7c6 b5h5;1408;fork;1
+5Npwg;2b4k/pp4bp/2p3p1/2P5/1PB1QP2/P3p3/N2q2KP/4R3 w - - 1 33;g2f3 d2f2;997;mateIn1;0
+5gD6E;r2q1k2/2p2Br1/pb1p1n1B/1p2N3/4P3/2P5/PP3PP1/RN1R2K1 b - - 0 18;d8e7 e5g6 f8f7 g6e7;1396;fork pin;0
+5mQQD;5R2/P7/3k4/3p4/8/2KP4/1P2rpb1/8 w - - 1 44;a7a8q d5d4 c3b4 g2a8;1290;discoveredAttack endgame;1
+5nDe5;4k3/1pR2n2/pr2NK2/3P4/6p1/5b2/P7/8 b - - 5 42;f3d5 c7e7;1620;endgame mateIn1;0
+5z1sG;5bk1/Bp3p1p/3r2p1/4n1q1/5p2/2P4P/PP1NQP1K/3R4 w - - 2 36;d2e4 f4f3 e4g5 f3e2;1567;advancedPawn;0
+6033h;1rr3k1/Q4pp1/1P2p2p/4P3/2BpqP2/1P5P/6P1/5RK1 b - - 0 32;b8a8 b6b7 a8a7 b7c8q;1449;advancedPawn endgame fork;0
+63fki;3r1b1k/1q4p1/p4pNp/1p2pP2/2r1P1Q1/7R/PP4PP/5R1K b - - 3 32;h8g8 h3h6 g7h6 g6e7 g8f7 g4g6 f7e7 g6h7 e7e8 h7b7;2254;doubleCheck sacrifice skewer;0
+64Rn9;6k1/6pp/R3p3/2Pb3r/8/4QPB1/Pq3KP1/8 w - - 1 33;e3e2 b2e2 f2e2 d5c4 e2f2 c4a6;1568;attraction endgame fork;1
+67E7p;6k1/5qpp/pp2RB2/8/5PQ1/1P1r2P1/P1r3b1/6K1 b - - 1 27;g2f3 e6e8 f7e8 g4g7;1208;deflection mateIn2 pin sacrifice;0
+6GtA7;3r2n1/ppQ5/6pk/8/b2qP3/P4P2/3NR1PP/1R2K3 w - - 5 27;b1b4 d4g1 d2f1 d8d1;1620;mateIn2;1
+6IdKY;5r1k/pp2qrp1/4p1Qp/3pp1PR/8/2P4R/PP3P1P/6K1 b - - 0 26;f7f2 h5h6 g7h6 h3h6 e7h7 h6h7;1384;endgame mateIn3 sacrifice;0
+6PnNx;3r2k1/p1q1npbp/1p4p1/2p5/2P2B2/P1N2Q1P/1P3PP1/4R1K1 b - - 1 22;c7c6 e1e7 c6f3 g2f3 g7c3 b2c3;1258;hangingPiece;0
+6QXF3;2r4r/Qbq2p1p/4kp2/1B1pp3/8/P7/1PP2PPP/2KR3R w - - 1 17;b5a4 c8a8 a7e3 a8a4;1446;skewer;1
+6XK35;4r3/2pr1k1p/p1p3p1/1p3P1b/4PB2/P2P4/1PP1NK2/7R b - - 1 32;h5e2 h1h7 f7g8 h7d7;1138;endgame skewer;1
+6b4WN;3r4/pp1q1pk1/1b1P3p/5b2/4pN2/1P4P1/P4P1P/Q4RK1 b - - 1 23;g7g8 f4h5 f7f6 h5f6 g8f7 f6d7;1535;fork quietMove;0
+6c0jq;2b1k3/4qp1p/p1p1pn1Q/6B1/4p3/bBN5/PrP2r1P/2KR2R1 w - - 2 19;g5f6 b2b3;1995;discoveredAttack mateIn1;0
+6eygc;r2k4/pp5p/2pp3r/4pb2/2B1N3/3P4/PP1R2KP/7R w - - 0 22;h1f1 f5h3 g2h1 h3f1;1097;skewer;0
+6flxm;2k3r1/2prnR1p/ppq5/3p4/3B4/bP1PPQ1P/P5P1/R5K1 b - - 3 21;c6e6 f7f6 e6c6 f6c6;1945;trappedPiece;0
+6gZNX;8/8/1p5p/5p1k/2p2P2/PbKp4/1P4RP/8 w - - 4 44;g2g8 d3d2 c3d2 c4c3 d2c3 b3g8;1488;advancedPawn attraction discoveredAttack endgame;0
+6tAPR;Q2r2k1/5p1p/2Q1p1p1/8/8/7n/6PP/b4RqK w - - 6 31;f1g1 h3f2;1054;endgame mateIn1 smotheredMate;0
+6yxy3;r2qkr2/pp2bpQp/2p1p2B/3pn2n/4P3/2NP3P/PPP1BPP1/R4RK1 w q - 5 14;g7h7 h5f6 h7g7 f8g8 g7g8 f6g8;1657;trappedPiece;0
+74vKe;k2r4/pp6/4Qb2/2N4p/8/PP2R2P/2P2P2/1K4q1 w - - 7 32;e3e1 d8d1 b1a2 d1a1 e1a1 g1a1;1657;endgame mateIn3;1
+77K3G;r1b1k2r/ppp1nppp/8/8/1b1N1B2/2N3P1/PPP1QKBq/R7 b kq - 1 13;b4c5 e2b5 c7c6 b5c5 c8h3 a1g1 h3g2 g1g2;1799;fork quietMove;0
+77pPn;rn2r1k1/ppq2ppp/8/8/1P1p2B1/3bP3/P2P1PPP/RNBQK2R w KQ - 0 14;g4e2 d3c2 d1c2 c7c2;1906;trappedPiece;0
+78i9S;1qr3r1/1p2N1pk/n6p/3p1Q2/3P4/4P2P/4nPP1/5R1K b - - 4 30;h7h8 e7g6 h8h7 g6f8 h7h8 f5h7;1515;doubleCheck mateIn3;0
+79pwd;5rk1/2qn1p1p/2p3pQ/p2p4/1p1P1R2/2P5/PPB1r1P1/5R1K b - - 2 27;e2c2 f4h4 d7f6 f1f6 c2c1 h6c1;1678;quietMove;0
+7OpSF;r4rk1/1b2pp1p/p2p2p1/3n1NQ1/5P2/4P1P1/q5BP/2R2RK1 b - - 1 23;f7f6 g2d5 b7d5 f5e7 g8h8 g5d5;1949;discoveredAttack pin;0
+7YFHm;6k1/pp4p1/2p1r2p/7q/2P3n1/6B1/PP4PP/4R1RK w - - 0 28;e1e6 h5h2 g3h2 g4f2;1494;endgame mateIn2 sacrifice smotheredMate;0
+7a5KI;rn2k2r/p2p1ppp/1p2p3/3P4/8/4P3/PP1K2PP/2R2B1R b kq - 0 14;e6d5 c1c8 e8e7 c8h8;632;endgame skewer;0
+7eBEC;5r1k/2p3pp/8/8/P3n3/2BQ4/1PP2qPP/4R2K w - - 5 30;d3d4 f2f1 e1f1 f8f1 d4g1 e4f2;1904;endgame mateIn3 pin sacrifice smotheredMate;0
+7gSKT;8/8/1K6/6p1/8/4k3/4N3/8 w - - 2 55;e2g1 g5g4 b6c5 e3f2 c5d4 f2g1;1839;endgame quietMove trappedPiece;0
+7hzCu;4r1k1/pp3pp1/7p/P2Nn3/3Q4/4P2P/2q2PP1/3R2K1 b - - 0 28;c2g6 d5e7 e8e7 d4d8 g8h7 d8e7 e5f3 g1h1;1928;attraction endgame fork sacrifice;0
+7i6aW;8/1p6/p1k1p3/2P2p2/2KP1P2/8/1P6/8 b - - 2 35;b7b6 c5b6 c6b6 d4d5 a6a5 d5e6;1954;endgame;0
+7j36S;2k4r/pp1r1p1p/2p2np1/4B3/4P3/5P2/PPP4P/3R1RK1 b - - 2 20;d7d1 f1d1 h8d8 d1d8 c8d8 e5f6;1188;attraction endgame;0
+7l56d;2r3k1/1qP2pp1/p3r3/8/1p3BQP/1P4PK/P7/3R4 b - - 6 39;e6e8 f4h6 g7g6 g4d4;2105;endgame pin;0
+7mW9k;7r/8/8/8/8/3k4/4R3/3K4 w - - 22 72;d1e1 h8h1 e1f2 h1h2 f2g3 h2e2;951;deflection endgame skewer;0
+7oSND;5rk1/1ppq2pp/6b1/3PR3/p1P5/PnQ3P1/1B4BP/6K1 w - - 1 27;g2h3 d7h3 e5f5 h3h6;2024;hangingPiece;0
+7sHH6;r5k1/2p3p1/p2p3p/1p3P2/2n2Q2/1P4P1/P1B1K1q1/R1B1R3 w - - 1 26;f4f2 a8e8 e2d3 g2f2 e1e8 g8f7;1456;deflection;1
+7uISb;6rk/pR3Qbp/5p1N/7p/2p3q1/8/4rPP1/5RK1 b - - 3 33;g8f8 f7g8 f8g8 h6f7;1937;mateIn2 sacrifice smotheredMate;0
+7zr3z;1n3rk1/4r2p/4P1P1/ppqP2Q1/2p1p3/6R1/PP4PK/8 b - - 0 29;c5c7 g6h7 g8h8 g5g8 f8g8 h7g8q;1409;advancedPawn doubleCheck endgame mateIn3;0
+8Na6Z;r4rk1/pp3ppB/2n1p3/3p3n/3P1P2/2q5/P2N2PP/R2Q1RK1 b - - 0 17;g8h8 d1h5 g7g6 h7g6;1116;discoveredAttack hangingPiece;0
+8W488;5rk1/1R3Rpp/8/1B2p3/P2bP3/r5P1/5P1P/6K1 b - - 0 34;f8f7 b7b8 f7f8 b5c4 g8h8 b8f8;2005;backRankMate deflection endgame mateIn3;0
+8fe4r;r4r2/p3n1kp/1b1q1pp1/3p4/3Np2P/2P5/PP2QPP1/R1B1R1K1 b - - 1 21;b6c7 c1f4 d6f4 d4e6 g7h6 e6f4;2025;attraction fork sacrifice;0
+8izWY;8/6pp/5k2/8/P7/1pK5/1P6/8 b - - 0 61;h7h5 a4a5 h5h4 a5a6 h4h3 a6a7 h3h2 a7a8q;1164;advancedPawn endgame quietMove;0
+8ojEI;8/p7/8/7p/1k3P2/1B1pK3/P3b2P/8 b - - 0 41;b4c3 f4f5 h5h4 f5f6 e2h5 f6f7 h5f7 b3f7;1395;advancedPawn endgame quietMove;0
+8s8eK;8/8/1K6/p2Q2pk/P7/8/8/4q3 w - - 0 53;d5a5 e1a5 b6a5 g5g4 a5a6 g4g3 a4a5 g3g2 a6b7 g2g1q;1023;advancedPawn endgame quietMove;0
+91Lqg;5rk1/p5q1/1p2b1R1/3pPpnQ/2pP1P2/2P5/PP6/2K5 b - - 1 35;g5h7 h5h6 f8f7 g6g7 f7g7 h6e6;2175;discoveredAttack endgame pin;0
+94cUK;5rk1/pR3ppp/1p6/7r/5QP1/1P2p3/P3qbBP/5R1K b - - 0 32;h5h6 f4f7 f8f7 b7b8 f7f8 g2d5 h6e6 d5e6 g8h8 b8f8;1763;backRankMate sacrifice;0
+94xec;2k2b1r/ppp2p2/2np1p1p/3N4/2PP4/5B1P/PP3PP1/4R1K1 b - - 0 18;c6d4 e1e8 c8d7 d5f6;1518;endgame mateIn2;1
+9B4fa;5rr1/Qp1k4/2q1b3/3p4/2p5/2B5/P4PPP/R3R1K1 w - - 1 31;a7e3 g8g2 g1g2 d5d4;1910;discoveredAttack sacrifice;0
+9DEZT;r1b3k1/p4r1p/4p1pQ/3q1N2/1b2p3/1P2P3/PB3PPP/R2R2K1 b - - 0 24;d5f5 d1d8 b4f8 d8f8 f7f8 h6g7;1228;mateIn3 sacrifice;0
+9E47Q;6rk/1pp4p/p2p2r1/3Pp3/P1P2p1q/5P2/1P2QRPP/6RK w - - 9 25;b2b4 h4h2 h1h2 g6h6;1373;attraction endgame mateIn2 sacrifice;0
+9GSTb;2r3k1/1b2p2p/p3qppB/1p2b3/8/3R2P1/2P1BP1P/3R2K1 b - - 3 28;g6g5 d3d8 c8d8 d1d8 g8f7 e2h5;1638;mateIn3;1
+9JdkG;6k1/p7/1p4n1/2pp2Q1/6P1/2P4P/P3Kq2/1RB2r2 w - - 10 35;e2d3 c5c4;1971;endgame mateIn1;0
+9KqCC;3q2k1/p2b2p1/4p2p/n2p2BP/3P2P1/Pr1B4/K4Q2/5R2 b - - 1 36;h6g5 f2f7 g8h8 f7f8 d8f8 f1f8;1187;mateIn3;0
+9LSek;5k2/pq3p2/7Q/2br4/8/P5P1/7P/5R1K b - - 3 31;f8e7 f1f7 e7f7 h6h7 f7e6 h7b7;1974;attraction endgame sacrifice skewer;0
+9MotO;8/5p2/1kR2p2/p7/Pb3r2/5B2/K6P/8 b - - 0 46;b6b7 c6f6 f4f3 f6f3;1124;discoveredAttack endgame;0
+9TTwL;2r3k1/1bq3pp/4pr2/p3N3/3QpP2/6P1/1PP4P/2KR3R w - - 0 24;d1d2 e4e3 d4e3 b7h1;1368;discoveredAttack;0
+9el5l;6kr/p5p1/1p2q1bp/3n4/3Bp3/8/PPP2QPP/1K3R2 b - - 7 32;e4e3 f2f8 g8h7 f8g7;883;mateIn2;0
+9jyrB;4rr1k/1b4q1/p1n1p2p/1p2PpN1/3p1P1Q/1P1B3P/2PBK3/6R1 b - - 3 27;e8e7 g5e6 g7g1 h4h6 e7h7 h6f8;2174;fork sacrifice;0
+9lDcX;4r2k/ppp3pp/8/3pN3/3Pn1P1/BQP5/P3nqBP/R5RK w - - 0 22;a1f1 f2g1 f1g1 e4f2;1981;mateIn2 sacrifice smotheredMate;0
+9ucY2;8/8/p4k2/1pq1p3/2p1PPbP/2P5/PPBQ3K/8 w - - 0 49;h2g3 c5g1 d2g2 e5f4 g3f4 g1g2;1544;deflection endgame;0
+A4THM;r1b1r3/kp6/p1P1p3/3q2Pp/3N4/4Q3/PP6/1KR5 b - - 0 31;e6e5 d4b5 a7b8 c6c7;1376;advancedPawn doubleCheck mateIn2;0
+AL2lV;2k4r/7r/8/1p1N1p2/p1p2P2/P3BbP1/1PB2R1P/4R2K w - - 1 31;f2f3 h7h2 h1g1 h2h1 g1g2 h8h2;1450;fork mateIn3;0
+AOCCQ;r1bq1rk1/2ppn1p1/p4pP1/1pbPN3/8/3P4/PPPNQPP1/R3K2R b KQ - 0 13;f6e5 h1h8 g8h8 e2h5 h8g8 h5h7;1636;attraction mateIn3 sacrifice;0
+APjws;r3k1nr/1pp2pp1/1b1p2q1/pP2p2p/P3PPb1/2PP1N2/3NBPKP/R1BQ1R2 w kq - 1 15;f3h4 g4f3 g2h3 g6g4;1919;doubleCheck mateIn2;0
+AUytg;8/P1R4p/2P1k3/8/2K1b3/8/1r6/8 b - - 0 66;e6d6 c7d7 d6c6 a7a8q c6d7 a8e4;2080;advancedPawn endgame skewer;0
+AalsR;4r3/3n1kb1/b1p2p2/2Pp2p1/3PP2p/BpP2B2/1P3KPP/4R3 b - - 1 32;a6d3 f3h5 f7f8 h5e8 f8e8 e4d5;1132;discoveredAttack skewer;0
+AcJXO;8/6p1/p4kp1/1p3q2/n7/1Q6/Kp3P2/6R1 b - - 18 42;f5e6 g1g6 f6g6 b3e6;1183;attraction deflection endgame;0
+Ahwuo;6k1/6p1/p4p1p/1p1pn3/3N1K1P/PPRP2P1/2R2P2/4r1r1 w - - 0 32;d4f5 g7g5 h4g5 h6g5;1621;endgame mateIn2;1
+AirJx;r1k2b1r/1p2p1p1/4p2p/pP1p3P/2P1nB2/N2Q4/P3NqP1/R3R1K1 w - - 0 23;g1h1 f2e1 a1e1 e4f2 h1g1 f2d3;2034;fork sacrifice;0
+AzTkb;1r3rk1/2q3p1/3R4/3PpQ2/8/P4P2/1P6/1K5R w - - 5 37;d6d7 b8b2 b1a1 b2a2 a1a2 c7c4;2076;attraction endgame sacrifice;0
+B4cv6;6k1/p2p1qpp/3Bp3/R3P3/8/2P5/Pr2Q1PP/1r1R2K1 w - - 3 30;e2f1 b1d1 f1d1 f7f2 g1h1 f2g2;1551;mateIn3 pin;0
+BCsJK;2rb4/2N2kpp/p7/1p6/3n4/7P/PP3PP1/2R1R1K1 w - - 3 26;c7a6 c8c1 e1c1 d4e2 g1f1 e2c1;1354;attraction endgame fork;1
+BHtAp;2r3r1/pp3ppk/7p/3n1N1P/q2p4/PP3P2/K1PQ1P2/3R2R1 b - - 0 24;a4d7 g1g7 g8g7 d2h6 h7g8 h6g7;1341;attraction mateIn3 sacrifice;0
+BP8Ai;r6r/pp1k1p1p/2nb3p/1B1p4/8/2N2qPQ/PP3P1P/4R1K1 b - - 3 18;f7f5 b5e2 h8e8 e2f3 e8e1 g1g2;1978;pin trappedPiece;0
+BT3Ir;r2qkb1r/1p1bnppp/2n4B/1ppN2N1/3P4/8/PPP1QPPP/R3K2R b KQkq - 1 10;g7h6 d5f6;1218;mateIn1 smotheredMate;0
+BThk1;1kbrr3/pppnqpp1/8/2p2P1p/4P3/2BPNQPP/2P3BK/1R6 b - - 4 22;d7e5 c3e5 e7e5 e3c4 e5e7 e4e5;1610;attraction;0
+BX0gw;3rkr2/6Qp/p3pp2/3p4/8/5R2/PPP1q1PP/1K3R2 w - - 1 28;f3f6 e2f1 f6f1 f8f1;1188;backRankMate endgame mateIn2;0
+BZKcD;8/p7/1p6/n1p1k3/P1P1B1PP/8/5K2/8 w - - 1 41;g4g5 e5e4 g5g6 a5c6 g6g7 c6e7;1921;endgame hangingPiece quietMove;0
+BZZDk;1r2r1k1/pb1q1ppp/1b6/1Np4N/3p2n1/1P2P1Q1/PBP3PP/4RRK1 b - - 1 20;g7g6 g3g4 d7g4 h5f6 g8f8 f6g4;1601;attraction fork pin sacrifice;1
+BZvDM;4r1k1/Qpp2ppp/4b3/8/4NqP1/Pn1rRP1P/1P2N3/1K3B1R w - - 0 23;e2f4 d3d1 b1c2 d1c1 c2d3 e6c4;1956;mateIn3;0
+BbaSC;r5k1/p4q1p/6p1/3r4/3bPp2/1P6/P1Q1BKPP/R6R w - - 1 25;f2f3 g6g5 g2g4 f4g3 f3g2 f7f2;2367;discoveredAttack quietMove;0
+BhYqK;4r1k1/3nq3/2p5/1p1p1P1p/3Q2b1/PPB5/2B2KP1/7R w - - 0 43;h1e1 e7h4 f2g1 e8e1 c3e1 h4e1;1419;deflection discoveredAttack;0
+Bpby6;rnk2bnr/ppp4p/3p1q2/6PQ/3PPp2/8/PPP3P1/RNB1K2R b KQ - 0 11;f6g6 h5g6 h7g6 h1h8;1389;discoveredAttack;1
+BsAw8;4rrk1/ppb2ppp/8/2qpP2Q/8/PB5P/1PP1R1P1/4R2K b - - 6 25;d5d4 e5e6 c5h5 e6f7 h5f7 e2e8;2228;advancedPawn discoveredAttack fork pin sacrifice;0
+BuekK;2kr3r/p1p2pp1/1p6/nPb1P2p/Q4Pq1/P1Np1NP1/5PKP/R2R4 w - - 2 19;f3g5 d8d4 a4d4 c5d4;2097;trappedPiece;0
+BwGgZ;r1b1k2r/pp3ppp/n1pQp3/8/2P4q/5B2/PP3PPP/2KR2NR b kq - 2 13;h4e7 f3c6 b7c6 d6c6 e8f8 c6a8;1408;fork pin;0
+BwggS;r4rk1/2p2pp1/p1Pp3p/Pp1P4/1P3b2/4RB1q/3B1P2/2RQ3K w - - 6 27;h1g1 f4h2 g1h1 h2g3 h1g1 h3h2 g1f1 h2f2;1891;discoveredAttack;0
+ByE4j;r2q1rk1/1bppbppp/p4n2/1p6/3QP3/1BN5/PPP2PPP/R1B2RK1 w - - 2 11;f1e1 c7c5 d4d3 c5c4 b3c4 b5c4;1396;fork trappedPiece;0
+C2Ux4;4r1k1/pQ4R1/6pp/8/P1P5/1P1K4/1q6/8 b - - 5 52;g8h8 g7h7 h8g8 b7f7;1466;endgame mateIn2;1
+C3oS5;rnb2knr/p4ppp/1qpN4/1p1PP3/3b4/5P2/PPP3PP/R1BQKBNR w KQ - 5 9;g1e2 d4f2 e1d2 b6e3;1172;mateIn2;1
+CA8rJ;r3kbnr/1pp2ppp/p1p5/3qN3/4N1P1/7P/PPPP1P2/R1BQK2R w KQkq - 1 10;e5f7 d5e4 d1e2 e4e2 e1e2 e8f7;1096;fork hangingPiece;0
+CN7n6;2k2r2/2p5/1Q4p1/n2p1r1p/q7/4P3/5PPP/1RR3K1 b - - 0 29;a5c4 b6e6 a4d7 b1b8 c8b8 e6d7;1667;deflection;0
+CPNiF;rn2r1k1/pp3ppp/8/2pP4/2B5/2b2P1q/P1PNN2P/1R1Q1K1R w - - 3 17;f1g1 e8e2 d1e2 c3d4;1574;sacrifice;0
+CRHGx;r7/3PR2p/k4p2/2Br1p2/1p3K2/7P/8/8 b - - 0 41;d5c5 e7e8 a8e8 d7e8q;1447;advancedPawn endgame;0
+CW5S6;8/4k3/1p4K1/pP3R2/P1P3P1/4bP2/1r6/8 b - - 4 55;b2f2 f5e5 e7d6 e5e3;1179;endgame fork;0
+CWILG;r1bq1rk1/1p2nppp/p1n1p3/2bpP3/1P6/P1NB1N2/2P2PPP/R1BQ1RK1 b - - 0 11;c5a7 d3h7 g8h7 f3g5 h7g8 d1h5;1444;attraction sacrifice;0
+CdX1x;r1b2Nk1/p3Bpp1/4p2p/8/P1pP2Q1/1pq1P2P/3n1PP1/R3R1K1 w - - 0 22;e7a3 b3b2 a3b2 c3b2;1585;advancedPawn;1
+CpWCG;r1bqk2r/ppp2ppp/2n2n2/3pp3/8/3P1NP1/PPPNPKBP/R1BQ3R w kq - 0 7;h1e1 f6g4 f2g1 g4e3 d2f1 e3d1;1434;trappedPiece;0
+CtLpF;r1bq1k1r/ppp5/3p2Qp/5nN1/5R2/8/PpP2PPP/4R1K1 b - - 0 17;d8g5 e1e8;1575;mateIn1;0
+CyWVf;8/8/8/3n1N2/1pK1pkP1/7P/8/8 w - - 4 56;c4d5 b4b3 f5d4 b3b2;1291;advancedPawn endgame;0
+D8G1c;8/pp3p1k/2p3p1/4Q3/1qpK3p/1P1B1P1P/P7/8 w - - 0 43;b3c4 b4b2 d4e4 f7f5 e5f5 g6f5;1547;endgame;1
+DRJhP;7k/p2Bp2p/1pn2rpB/2p5/8/2P4P/P1P2P2/3bK1R1 w - - 0 21;e1d1 f6d6 d1e2 d6d7;1104;endgame fork;0
+DYC1h;6k1/1Rp2q2/3p1PpQ/b2Pr2p/P2n4/4p3/6PP/5R1K b - - 0 29;e3e2 b7b8 e5e8 b8e8 f7e8 h6g7;1257;mateIn3;1
+DZWwa;5rk1/1p4p1/p2P3p/4pP2/1P6/5P2/1P3R1P/6K1 b - - 0 32;f8f5 d6d7 f5f8 f2c2 f8d8 c2c8;1928;advancedPawn endgame pin quietMove;0
+Dez1T;8/1P1k2p1/K3pp2/2P2r2/8/3N4/5P1p/8 b - - 0 45;d7c7 a6a7 h2h1q b7b8q c7d7 b8d6 d7e8 d6e6;1951;advancedPawn deflection endgame;0
+Df9Tg;r1b3k1/pp2Qpp1/2p2r1p/3qN3/3P4/8/P4PPP/3RR1K1 b - - 1 23;d5e6 e7d8 g8h7 e5g6 f6g6 e1e6;2119;discoveredAttack quietMove;0
+DjEhe;4r3/2R1kp2/p4q2/1b6/7Q/3p3P/6P1/7K b - - 7 46;b5d7 c7d7 e7d7 h4f6;1532;deflection endgame;0
+Dswlt;r1bqkr2/2p1bpQp/p1p5/3p4/4n3/1P2P3/PBPP1PPP/RN2K1NR w KQq - 1 11;g7h7 e7f6 b1c3 f8h8 h7h8 f6h8;1983;trappedPiece;0
+DtLfl;7R/pp5p/2n1k3/4P1B1/4P2P/4K3/7r/8 b - - 3 29;e6e5 g5f4 e5f6 f4h2;1521;endgame fork;0
+DvQzy;rnbqkb1r/pp2pppp/2p2n2/8/2BPN3/5P2/PPPBQ1PP/R3K1NR b KQkq - 4 9;b8d7 e4d6;1489;mateIn1 pin smotheredMate;0
+DzIH2;3r2k1/1p4p1/2n1b2p/1pR2p2/4pB1P/P1N1P1P1/3r1P2/2R2K2 w - - 0 27;c5b5 e6c4 f1g2 c4b5;1124;fork;0
+E0BAw;1r2q2r/p1R1pkbp/3pNnp1/pb6/4PB2/1Q6/P4PPP/5RK1 b - - 9 27;b5f1 e6d8 f7f8 b3b8;2195;doubleCheck;0
+E2U37;r4rk1/ppp2ppp/b1q1p3/2N1PnB1/Pb6/3P1N2/1PQ2PPP/2RR2K1 b - - 12 17;b7b6 c5a6 c6c2 c1c2;1212;hangingPiece;0
+E3MLd;7b/3b1k2/3p2p1/6P1/1p2pP2/1P2q1N1/1B6/3Q1K2 w - - 0 30;b2h8 d7h3;1637;endgame mateIn1;0
+E44vb;8/1K5P/3k2P1/8/P7/8/7r/8 b - - 0 59;d6e7 g6g7 h2h7 g7g8q;1245;advancedPawn endgame;0
+E4RTd;k7/pp6/2p5/3p2p1/P2P3q/2P4P/1P2r1PQ/3R2K1 w - - 0 33;h2c7 h4f2 g1h2 f2g2;1209;endgame mateIn2;0
+EAAXY;2r3k1/5ppp/8/1q6/np1p4/5P1P/2P3PK/R1Q2R2 w - - 0 32;f1d1 b4b3 c1f4 b3b2 a1a3 a4c3;2590;advancedPawn endgame;0
+EDeRQ;3r2k1/2R2p1p/1p2bqpB/3r4/Q7/5P2/6PP/2R4K b - - 5 30;f6h4 a4h4 d5d1 h4e1;1805;hangingPiece;0
+EMrfi;4r2k/6Rp/2p5/8/p2P4/q1P1B2P/1rBKbP2/6R1 b - - 3 32;a3a2 g7h7;1255;mateIn1;1
+EVIux;r4rk1/1p1b1pb1/1q1p2p1/2p1nP1n/p3P3/2NBB3/PPPQ3P/1KNR3R w - - 1 18;c3d5 b6b2 b1b2 e5c4 b2b1 c4a3;1928;attraction doubleCheck mateIn3 sacrifice;0
+EWpJf;8/7k/1p1p1q2/1Pp1p3/2P1P1pP/5rP1/3Q2K1/3R4 w - - 5 36;d2d6 f3f2 g2g1 f2f1 d1f1 f6d6;1266;deflection endgame;0
+EZcea;4Q3/3K4/2p5/8/6q1/1k2P3/8/8 w - - 0 57;e8e6 g4e6 d7e6 c6c5 e3e4 c5c4 e6f7 c4c3 e4e5 c3c2 e5e6 c2c1q;1110;advancedPawn endgame quietMove;0
+Ed6dd;3r2k1/4qpp1/3Rp2p/p6P/1p3Q2/1P2P1P1/2P2P2/6K1 w - - 1 33;d6a6 d8d1 g1g2 e7b7 f4f3 d1g1 g2g1 b7f3;1985;deflection endgame fork;0
+EdyNR;6k1/5pp1/p2q2np/1pN1p3/4Q3/2P2P1P/PP4PK/8 w - - 2 28;c5d3 f7f5 e4f5 e5e4;1645;discoveredAttack endgame;1
+EeAfc;1kr5/ppp2ppp/8/4q1r1/1PP1P3/P1N2P1Q/3R2P1/3R1K2 b - - 2 28;e5c3 h3c8 b8c8 d2d8;1347;attraction endgame mateIn2 sacrifice;0
+EfkOt;7k/1p3R1p/p1b2p2/2n2P2/2P4R/5p2/P1Pr3P/5K2 b - - 0 30;c5e4 f7h7 h8g8 h7h8 g8f7 h4h7;1975;endgame mateIn3;0
+EmyeR;3R2k1/1p4pp/p3p1p1/8/2P1n3/4P3/PB3rPP/6K1 b - - 1 23;g8f7 b2a3 g6g5 d8f8 f7g6 f8f2 e4f2 g1f2;2083;endgame quietMove;0
+F0LG3;rr4k1/5pPp/2q5/4Q3/4P3/1P6/p1P5/K2R2R1 w - - 1 34;e5d5 c6c3;1259;endgame mateIn1;0
+F8enC;8/p7/1PpB2kp/3p1p2/P2P4/2b1rPKP/1R6/8 b - - 0 36;c3b2 b6a7 e3e8 d6b8 b2d4 a7a8q;1946;advancedPawn endgame quietMove;0
+F8wYc;3r1k2/5pbQ/4p1p1/p1n1Pr2/PpP5/1P1p1N2/6PK/3R1R2 w - - 2 41;h2g1 f5h5 h7h5 g6h5;1350;trappedPiece;0
+FC0Ci;8/8/4p3/1B1pPb2/1KpP4/2P5/2k5/8 w - - 14 67;b5c4 d5c4 b4c4 f5e4 d4d5 e4d5;2080;endgame quietMove;0
+FHQYc;5rk1/2q2pp1/4p2N/2Pp3P/1P3R1Q/6PK/r3bP2/4R3 b - - 0 37;g7h6 e1e2 a2e2 h4g4 g8h7 g4e2;2050;attraction fork sacrifice;0
+FNUQW;r1b1k2r/p1p2ppp/1b3q2/8/4Q3/2PP4/PP3PPP/RN2K2R b KQkq - 0 13;c8e6 e4a8 e8d7 a8f3 f6f3 g2f3;2125;hangingPiece;0
+FPDVW;8/pp4pp/b7/2p2P1P/P7/1P3kP1/4p3/4K3 b - - 0 39;f3g3 h5h6 g7h6 f5f6 c5c4 f6f7 c4c3 f7f8q;1511;advancedPawn endgame;0
+FQ9Vm;r4rk1/1pp2pp1/p1n1pq1p/3p4/2PP4/3BQP2/P1P2PPP/2KR3R b - - 0 13;f6d4 d3h7 g8h7 d1d4;1193;discoveredAttack;0
+FSH4M;r2qr1k1/pbp2pbp/1p3np1/4p3/2P1N3/1P1B1N2/PB1Q1PPP/3R1R1K b - - 0 14;f6e4 d3e4 b7e4 d2e3 e4f3 d1d8;2236;discoveredAttack;0
+FSUyE;r4rk1/ppp2ppp/8/3p4/5qb1/2NP1N2/PPP2R2/R2Q2K1 w - - 0 19;c3d5 f4g3 f2g2 g3f3 d1f3 g4f3;1496;deflection;1
+FZSUx;2r3k1/5p2/R1b2b2/3p2pp/3P4/1r1BPN1P/5PP1/2R2K2 w - - 4 37;d3f5 c6b5 f1e1 c8c1;1398;discoveredAttack fork;1
+FcLpS;5r2/pp4k1/2p5/4N1Q1/2P1b1B1/7P/P4qPK/8 b - - 1 35;g7h8 g5h6 h8g8 g4e6;1608;endgame;1
+FiDc6;8/8/2k1R3/p2pB2p/2p1nK2/P1P4P/1r6/8 b - - 0 37;c6c5 e5d4 c5b5 e6b6 b5a4 b6b2;1371;endgame skewer;0
+Fv0wz;2r1kb1r/pp5p/5n2/4p1B1/2q5/PNP4Q/2K2P1P/3R3R b k - 2 22;f6e4 h3d7;2005;mateIn1;0
+FvafA;1r3kr1/5p1p/p1Q5/2PP4/3P4/6P1/P6P/qN2R1K1 b - - 0 24;b8b1 c6h6 g8g7 h6d6 f8g8 d6d8;1925;backRankMate endgame mateIn3;0
+FwUzY;8/5Bk1/1Q4p1/4p3/4Pq2/7p/P3nPPP/5RK1 w - - 1 26;g1h1 h3g2 h1g2 f4g4 g2h1 g4f3;1888;advancedPawn attraction endgame mateIn3;0
+G26XT;7r/5p2/2b1pk2/4bN2/1pP3K1/1P3P2/6Qp/7R w - - 4 45;f5h4 h8g8 g4h3 g8g2 h4g2 c6f3;1319;endgame skewer;0
+G3ApZ;Nn2r1k1/ppQ3bp/5pp1/8/8/8/Pq2bPPP/RN2R1K1 w - - 0 21;c7c3 f6f5 c3b2 g7b2;1663;quietMove;0
+G4JSt;8/4R3/r2p2p1/2p5/4kP2/p5PP/2Nr4/5K2 b - - 6 46;e4f3 e7e3;977;endgame mateIn1;0
+GAN7T;5rk1/5r1R/pq1pQ1p1/3P1P2/2pbP3/1B6/PP6/2KR4 b - - 0 26;g8h7 e6g6 h7h8 d1h1 f7h7 g6h7;1562;mateIn3;0
+GAsuZ;2r2b1k/1p3p2/p1q1pN1p/3pPn1P/P2P4/1P1Q3R/1r1B1P2/6RK b - - 11 29;f8g7 g1g7 h8g7 h3g3 g7h8 d2h6 c6c1 h6c1;2313;attraction deflection sacrifice;0
+GCIQ2;7k/p7/6R1/1p1r4/2p3PK/1P5P/P1P2r2/4bB1R w - - 3 36;f1c4 f2f1;2031;discoveredAttack endgame mateIn1;0
+GFl80;1rr3k1/ppq1pp1p/6pB/2P1b3/8/2P1Q2P/P4PP1/R2R2K1 b - - 6 19;c7c5 d1d8 c8d8 e3c5;1028;deflection;0
+GGP8z;1k1r1r2/ppp3p1/5n1p/nP2p3/P1q1P3/B1N3QP/R1P2PP1/5R1K w - - 5 24;a3f8 c4f1 h1h2 d8f8;1588;hangingPiece;0
+GHcWt;1N6/p7/4k2p/1Q3ppP/3q4/P2pnKP1/1P6/8 b - - 4 44;e3d5 b5e8 d5e7 e8e7 e6e7 b8c6 e7f6 c6d4;2368;attraction endgame fork sacrifice;0
+GMHrS;3r4/1R2Rp2/4bkpp/8/4BPPP/8/rp2P1K1/8 b - - 0 39;d8d4 g4g5 f6g7 e7e6;1756;deflection endgame pin;0
+GNjOO;r1bqk2r/pppp1ppp/2n5/3P4/1b2np2/2N2N2/PPP1Q1PP/R1B1KB1R b KQkq - 1 7;c6e7 e2e4 b4c3 b2c3;1054;hangingPiece;0
+GQDrn;r1b2rk1/2N4p/3p1b2/3P1p1P/q4B2/3pQ3/PP3PP1/R3K2R w KQ - 1 24;c7a8 f8e8 e1g1 e8e3;1862;skewer;0
+GRE7b;3R1b2/p2N1rkp/2p3p1/4p3/8/8/PPP2PPP/6K1 w - - 2 29;d8f8 f7d7 g1f1 g7f8;1580;endgame hangingPiece;1
+Gk6Iu;r3k2r/pp3pp1/2pb1n1p/4p3/3pP3/5Q1P/PPPBNPPq/R3RK2 b kq - 1 17;f6h7 e2g3 h7g5 d2g5 h6g5 f1e2;1975;quietMove trappedPiece;0
+GmnDl;3q1rkQ/3bpp2/3p2p1/2pP1P2/4n1PB/8/PP6/2KR3R b - - 1 23;g8h8 h4f6 h8g8 h1h8;1694;doubleCheck mateIn2;0
+GsjJq;1kr5/1p4pp/p7/6P1/4p3/qN2P2P/2Q5/2KRR3 w - - 0 29;c1d2 a3b4 d2c1 b4b3 c2c8 b8c8;1956;endgame pin;0
+GwH5g;2r1kb1r/pp2pp1p/q1p2np1/4BbN1/1Q6/2N5/PP3PPP/3RR1K1 b k - 5 18;f8g7 b4e7 e8e7 e5d6 e7d8 g5f7 d8d7 e1e7;2205;attraction deflection doubleCheck fork sacrifice;0
+H5ZgL;8/4ppkp/3p2p1/2nP4/n3P3/R3BP1P/2rNK1P1/8 b - - 4 29;a4c3 a3c3 c2c3 e3d4 g7f8 d4c3;1424;attraction endgame fork sacrifice;0
+HHese;r4rk1/p1p3pp/1p2p2B/8/6Q1/8/PPP2qPP/R3K2R w KQ - 2 19;e1d1 a8d8 d1c1 f2f1 h1f1 f8f1 g4d1 f1d1;1674;sacrifice;1
+HIPZr;3r1r1k/pp2R1pp/8/2p5/3NQ3/8/P1P1KPPP/2q2B1R w - - 0 21;d4b3 c1d1 e2e3 d1e1 f1e2 e1f2;2139;mateIn3;0
+HKNvK;8/5Q1k/p3p1rp/1p2Pp2/3qpP2/Pb2R3/1P1rBK2/7R b - - 3 36;g6g7 h1h6 h7h6 f7h5;1356;attraction mateIn2 sacrifice;0
+HLKmb;r5k1/5Rp1/p1nNp3/1p4R1/8/2N5/PPP3br/2K5 b - - 0 24;a8d8 f7g7 g8h8 d6f7;1767;mateIn2;0
+HNRnh;r1bqk1nr/pppp1ppp/8/2bPp3/1n2P3/8/PPPB1PPP/RN1QKBNR w KQkq - 3 5;a2a3 d8h4 d2e3 c5e3;2071;pin;0
+HXQRJ;8/8/1p2r1k1/6p1/1p3pP1/1P2p3/P2bK2R/3R4 w - - 3 45;h2h8 f4f3 e2f3 e3e2;1439;advancedPawn endgame;0
+HXmtA;8/8/8/pppp2kP/3p2P1/P2K1P2/2P5/8 b - - 0 43;b5b4 a3a4 c5c4 d3d4;2173;endgame quietMove;0
+HZztG;7k/1pp3pp/p2p4/3Ppn1q/8/2P2P1r/PP2Q1RP/6RK w - - 3 34;f3f4 f5g3 g2g3 h5e2;1784;deflection endgame pin;0
+Hbveg;r1b1r1k1/pp1n1pp1/2p5/3p1qPB/3Pp2Q/2P5/P1PK1PP1/R6R b - - 4 19;g7g6 h5g6 f7g6 h4h8 g8f7 h1h7 f7e6 h8e8;1851;deflection sacrifice;0
+HglRi;rnbk1b1r/ppp2qpp/8/4P3/4Q3/8/PPP2PPP/RNB1K2R b KQ - 0 9;c8f5 e4b7 f7g6 b7a8;1949;pin trappedPiece;0
+HoL0o;r4rk1/1p3ppp/p3pn2/3p4/q2P4/P2Q3P/1P2BPP1/2R1K2R b K - 2 17;b7b5 b2b4 a6a5 e2d1 a5b4 d1a4;1928;quietMove trappedPiece;0
+HoQEA;1rbq2k1/1pb2r1p/4p1p1/2PP1p2/PpBB4/1P3R1P/2Q3P1/4R1K1 w - - 0 26;d5e6 d8d4 g1f1 f7e7;1568;hangingPiece;0
+HsOuv;4nr1k/1p2Nppp/p2p4/2r1p3/2B1b3/1PP3R1/6PP/5RK1 b - - 7 29;f7f5 e7g6 h7g6 g3h3;1172;mateIn2 sacrifice;0
+HtDoP;6k1/1Bp3pp/p3pr2/1p6/7q/2PP4/PP2QbPP/R6K w - - 4 21;b7c8 h4h2 h1h2 f6h6 e2h5 h6h5;1392;attraction endgame mateIn3 sacrifice;0
+HwJF9;3n4/p2kn3/1p3bp1/2p3P1/4P2P/2P4B/PP6/5K2 b - - 0 28;d8e6 g5f6 e7c6 f6f7 d7e7 h3e6;1440;advancedPawn endgame hangingPiece;1
+I6mfS;r4k2/1b3pRp/3p3b/3P1P2/4Pn2/qPB2Q1P/2P5/1K1R4 w - - 1 32;g7h7 a3a2 b1c1 f4d3;1173;doubleCheck mateIn2;0
+I7k2H;8/8/pk1KP3/1p6/P1pb4/8/2B5/8 b - - 1 46;b5b4 a4a5 b6b5 c2a4 b5a5 e6e7;2291;advancedPawn endgame;0
+IAVGM;4q2k/4r3/p4p1p/2p5/P1B1QP2/2PP4/6PP/5K2 w - - 3 32;e4f5 e7e1 f1f2 e8e3;1548;endgame mateIn2;0
+ICnYB;1r2kb1r/p1p1npp1/2np3p/4p3/Q1B1P3/2P2P1q/PP1P1P1P/RNB2RK1 w k - 3 11;c4e2 e7g6 g1h1 g6f4 f1g1 f4e2;1686;quietMove;0
+IHZrw;3r2k1/ppp2ppp/4R3/3p2q1/3P4/2P2Q2/PP4PP/5RK1 b - - 0 19;f7e6 f3f7 g8h8 f7f8 d8f8 f1f8;967;backRankMate endgame mateIn3 sacrifice;0
+INV4b;1n1r1bnr/1kp1pppp/1p6/1N3b2/Q2P4/P3P3/1P3PqP/R1B1K1NR b KQ - 3 16;g2h1 a4a7 b7c6 a7a8 c6d7 a8h1;1971;skewer;0
+INqjH;5rk1/pp2q3/2p5/3pN1bQ/3P2p1/4P1P1/PP4PP/4R1K1 w - - 1 27;e5g6 e7e3 e1e3 g5e3 g1h1 f8f1;1899;backRankMate endgame mateIn3 sacrifice;0
+IPnI1;r3kb1r/p2ppppp/b4n2/q2P4/2NNP3/3Q1P2/2R3PP/2R3K1 b kq - 1 21;a5d8 c4d6 e7d6 d3a6 f8e7 c2c8;1352;discoveredAttack pin;0
+IToD4;r1b2Nk1/pp3p1p/2nb3Q/2p5/2q5/4B3/P4PPP/R3R1K1 b - - 0 19;d6f8 h6f8 g8f8 e3h6 f8g8 e1e8;1944;attraction mateIn3 sacrifice;0
+IYWAd;4r1k1/5pp1/3q1P1p/1pbB4/5P2/1P1Q2P1/1B4KP/8 w - - 1 31;f6g7 e8d8 d5f7 g8f7 d3f5 f7g8;2066;endgame quietMove;0
+Iag04;3r4/pp3pkp/6p1/8/PP2Qn2/1BNp2Pq/5P2/3R1K2 w - - 1 35;f1e1 d3d2 d1d2 d8e8;2213;advancedPawn pin;0
+IiJqg;7k/1p4b1/p1p2r1p/1PP1pq2/P2p2p1/1Q1Pn1P1/R5PP/2N1R1K1 w - - 2 34;b3b2 f5f1 e1f1 f6f1;1168;mateIn2 sacrifice;0
+Ijl8z;6rk/pppq2rp/2npbB2/2b1p3/5pBN/2PP3Q/PP3PPP/R4K1R b - - 1 19;e6g4 h4g6;1069;mateIn1 pin smotheredMate;0
+IqhOT;8/6k1/p2p4/2pPb1N1/4r3/7P/6P1/5R1K b - - 2 43;e4d4 g5e6 g7h6 e6d4;1306;endgame fork;1
+IvClD;7k/5R2/5Kpp/4p1P1/8/5r2/7P/8 w - - 7 38;f6g6 f3f7 g6f7 h6g5 f7g6 e5e4 g6g5 e4e3 g5f4 e3e2;1889;advancedPawn endgame quietMove;0
+IysHj;r2q1rk1/1R3pp1/Q6p/4b3/8/2p1P1P1/P4PBP/2R3K1 w - - 1 22;b7a7 a8a7 a6a7 d8d2 c1f1 c3c2;1932;advancedPawn;0
+J0o3v;2kr3r/pp3ppp/2n1p3/2p4q/6n1/2PPBNb1/PP1NBPP1/R2QRK2 w - - 4 14;d2e4 h5h1 f3g1 g4h2;1819;mateIn2 smotheredMate;0
+J1RX1;2Qnk1N1/1p2b3/p7/4p3/4B3/1bPpB2P/1P2r3/3K4 w - - 1 38;d1c1 e2e1 c1d2 e1d1;1830;fork mateIn2;0
+J6axB;5r2/ppk3pp/2p5/4q3/3p4/5Q1P/PPP1nKP1/R3R3 w - - 7 27;f3f8 e5e3 f2f1 e2g3;1466;endgame mateIn2;0
+JHx18;r1bq1rk1/1pp3pp/p1nb1n2/1B1N2N1/3Pp3/1Q6/PP3PPP/R1B1K2R b KQ - 0 11;a6b5 d5f6 g8h8 b3g8 f8g8 g5f7;2052;doubleCheck mateIn3 sacrifice smotheredMate;0
+JU6k8;6k1/p4rbp/2p3p1/Q1p2r2/8/1P1P4/b1P3PP/4R1K1 w - - 5 31;a5a2 g7d4 g1h1 f5f1 e1f1 f7f1;1136;backRankMate endgame mateIn3;0
+JZXv1;r1b2rk1/6pp/p1pqp3/1p2P3/4Q3/3B1P2/PP4PP/5RK1 b - - 0 21;d6d5 e4h7 g8f7 d3g6 f7e7 h7g7 e7d8 g7f8;1424;deflection;1
+JexeL;3r1rk1/p3ppb1/1pp3pp/2PqP3/1P1pR3/P2P1NNb/2Q2PP1/3R2K1 b - - 1 25;b6c5 g2h3 f7f5 e5f6;1953;hangingPiece;0
+JfETf;3r4/pbp5/1p4pk/6q1/4P3/2N2Q2/PPP2PP1/R3K3 w Q - 3 20;c3e2 g5d2 e1f1 d2d1 a1d1 d8d1;1103;backRankMate endgame mateIn3 sacrifice;0
+JhbV2;2r3k1/7p/4pp2/3p4/3n1P2/1Q6/6PP/6K1 w - - 0 32;b3b2 c8c1 b2c1 d4e2 g1f1 e2c1;1351;attraction endgame fork sacrifice;0
+JvR4m;8/p1p2pk1/3p4/8/5q2/6NP/P1P1Qb1K/4R3 w - - 0 30;e1f1 f4g3 h2h1 g3h3;1161;deflection endgame mateIn2;0
+Jva2l;2rr2k1/5p1p/1p2bp2/3pn3/1b6/1NN1PB2/PP2KPPP/R2R4 w - - 12 23;c3d5 c8c2 e2f1 e5f3 d5f6 g8g7;1993;deflection;0
+Jz1Ks;6k1/6pp/8/3pR3/rq1P4/5P2/6PP/Q5K1 w - - 0 33;e5e8 g8f7 a1e1 b4d4 g1f1 a4a1;1606;endgame pin;1
+K0pvN;2kr4/1p5r/4R3/1Npp2pp/6n1/P7/5P1P/1R4K1 b - - 1 32;d8d7 e6e8 d7d8 b5d6 c8c7 b1b7;1961;discoveredAttack endgame pin;0
+K1LBe;r2qkbr1/1b3p2/p2ppp1p/1pp2N2/4N3/3P3P/PPP2PP1/R2QR1K1 b q - 3 16;e6f5 e4f6;1008;doubleCheck mateIn1;0
+K2JJw;1r3rk1/p1bR3p/2p1n1pQ/4P2n/5P2/2N3qP/PP4P1/1RB4K b - - 3 25;g3h4 h6h7;1111;mateIn1;0
+K4l51;r1bn3r/ppppkpBp/1q3R2/4p3/2B1P2Q/3P3N/P1P3PP/2bK4 b - - 0 16;b6b1 f6e6;1959;doubleCheck mateIn1;0
+K9ABy;8/5ppk/7p/2Q4K/2P2PP1/7P/8/4q3 w - - 7 44;g4g5 e1g3 c5f5 g7g6 f5g6 f7g6;2291;endgame fork mateIn3;0
+KBKfK;4N1k1/5pp1/p4p1p/1p3q2/2p5/3n4/PPKQ1PPP/3R4 w - - 4 26;e8d6 d3b4 c2c3 b4a2 c3d4 f5e5;1711;doubleCheck endgame mateIn3;0
+KEH7M;r5k1/1Q3pp1/2pp3p/2p1q3/6P1/8/P4PP1/5RK1 b - - 4 35;a8a2 b7b8 g8h7 b8b1 f7f5 b1a2;1660;endgame fork;0
+KHCzT;4r1k1/pRp2pp1/7p/8/8/3P3P/q1PQ1PP1/6K1 w - - 0 23;b7c7 a2a1 g1h2 a1e5 g2g3 e5c7;1217;endgame fork;1
+KJGyZ;r2qkb1r/ppp1np1p/3pbp2/8/2PPN3/7P/PP2PPP1/R2QKB1R b KQkq - 0 10;e6c4 e4f6;1550;mateIn1;0
+KY6G7;2b5/3k4/p7/PpP1Ppb1/1P3q2/2B2B2/5KQ1/8 w - - 0 60;g2g3 g5h4 g3h4 f4h4;1313;endgame pin;0
+Kdd81;8/6k1/6p1/5p1p/1p3K2/p5P1/B6P/8 b - - 1 36;g7f6 h2h4 f6e7 f4g5 e7d7 g5g6;1568;endgame quietMove;0
+KeSHL;r2q1r1k/1pp1n1pp/pb4bQ/4B1N1/1Pp5/P1PP3P/5PP1/R4RK1 b - - 2 20;f8g8 h6h7 g6h7 g5f7;1909;mateIn2 sacrifice smotheredMate;0
+KfEl5;r5k1/pp1N1ppp/4q3/3p4/3Q1Pn1/2P1P3/PPB3Pr/R4RK1 w - - 0 21;d7e5 h2h1 g1h1 e6h6 h1g1 h6h2;1595;attraction mateIn3 sacrifice;0
+KiMRB;5rk1/1pq1bppp/p3pn2/3pR3/1P1B3P/P4NQ1/2r2PP1/R5K1 b - - 6 24;f6e4 g3g7 g8g7 e5g5 g7h6 d4g7;1758;attraction doubleCheck mateIn3 sacrifice;0
+KpEE7;1R6/P4pkp/6p1/2P3b1/8/R5P1/5P1P/4rbK1 w - - 0 32;a7a8q f1h3;1328;discoveredAttack endgame mateIn1;0
+Kr1qG;k4r2/Pp3r2/3n3p/1Nbpq1p1/3N2Q1/2P1P3/1P4PP/R3R1K1 w - - 3 29;d4e6 e5e3 e1e3 c5e3 g1h1 f7f1 a1f1 f8f1;2184;backRankMate sacrifice;0
+KsPrV;7k/7p/p3Q1p1/8/P1B2q2/8/7P/3rRK2 w - - 8 46;f1e2 d1d2;1913;endgame mateIn1;0
+KvvV4;1q4k1/1b2r1pp/1p6/p4Q2/3p1R2/2P1p2P/PP5K/5R2 b - - 1 38;e7e8 f5f7 g8h8 f7e8 b8e8 f4f8 e8f8 f1f8;2340;backRankMate endgame fork sacrifice;0
+LAoTc;r4rk1/4Bppp/pn2p3/1pp5/4n3/P4P1P/1P3P2/1BR1R1K1 b - - 0 21;f8e8 b1e4 e8e7 e4a8;1172;hangingPiece;1
+LBnGm;r5k1/1bq2N2/4pQp1/4P2p/3PP3/8/1pp3PP/5RK1 b - - 0 33;c2c1q f6h8;1924;mateIn1;0
+LFoPB;rn1q3k/p1p3Rp/1p1p3B/3Ppr2/2P5/P1P3Q1/2b2P1P/R3K3 b Q - 3 20;b8d7 g7h7 h8h7 g3g7;1367;attraction mateIn2 sacrifice;0
+LIBm6;7k/p6b/2p4N/1r2p2P/8/2K5/1p4R1/5R2 b - - 0 42;b2b1q h6f7;1978;endgame mateIn1;0
+LLSfE;8/8/1p2Nppk/pB1q2r1/P7/7P/1B2QP2/5K2 w - - 7 34;e2e3 d5d1 e3e1 g5g1 f1g1 d1e1;1568;attraction deflection endgame;1
+LSNxK;rr4k1/5p1p/2p3p1/4Q3/4P2P/2N2P2/p1b3P1/K1R4R w - - 1 35;h4h5 b8b1 c3b1 a2b1q;1125;advancedPawn doubleCheck mateIn2;0
+LVMMI;8/1P3pkp/4p1p1/2q5/6n1/1Q3N2/1P3rPP/5RK1 w - - 0 31;f1f2 c5f2 g1h1 f2f1 f3g1 g4f2;1758;endgame mateIn3 smotheredMate;0
+LatHo;r2q1k1r/pp4pp/1b3n2/6P1/3p1R2/1BP5/PP4p1/RN1Q2K1 w - - 0 17;g5f6 d4c3 g1g2 d8d1 b3d1 c3b2;1630;advancedPawn discoveredAttack;1
+Ldmjg;5rk1/p1R2Rpp/1p6/3B4/8/3r4/P6P/2K5 b - - 0 26;f8f7 c7c8;1236;endgame mateIn1 pin;1
+LgPsQ;8/6p1/5b1p/3p4/2k5/pqP1B2P/1P1Q1PP1/4K3 w - - 0 51;b2a3 f6c3 e1e2 c3d2;1285;endgame pin;1
+LgtRm;8/1b1Q3p/p5rq/1p2k3/4Pp2/P3bP2/1PP1R1PP/3R3K w - - 8 29;d7b7 h6h2 h1h2 g6h6;1313;attraction endgame mateIn2 sacrifice;0
+Lnn3l;r5k1/ppp1Q1pp/4p3/8/8/2q5/P1P3PP/5R1K b - - 1 19;c3c4 e7f7 g8h8 f7f8 a8f8 f1f8;1177;backRankMate endgame mateIn3 sacrifice;0
+LsOy7;r1b2rk1/p5pp/2p2n2/3pp1NQ/3P1N2/3B4/Pq3PPP/5RK1 b - - 1 18;f6h5 d3h7 g8h8 f4g6;1110;mateIn2;0
+LviAj;1r1r2k1/pp3ppb/2p2q1p/8/1Q1P4/6P1/PP3PBP/3RR1K1 b - - 5 20;f6d6 e1e8 d8e8 b4d6;1067;deflection;0
+LwVnX;r1b2knr/pp3ppp/4p3/q1ppP3/3n2Q1/P1N4N/2PB1PPP/2KR1B1R w - - 0 12;c3b1 a5a4 f1d3 d4b3 c2b3 a4g4;1769;discoveredAttack;0
+Lx9FD;6rk/p6p/1p2QN2/3pP3/3q4/6r1/PP3P1P/2R3K1 w - - 0 28;h2g3 g8g3 g1f1 d4d3 f1e1 g3g1;1288;endgame mateIn3 pin;0
+MBhcw;r2q1rk1/p1pb1pp1/2pb1n1p/R7/2B5/8/PPP2PPP/RNBQ2K1 b - - 1 13;d6h2 g1h2 f6g4 h2g3;2169;hangingPiece;0
+ME9Tv;r4rk1/ppp2ppp/2n5/5n1q/4R3/2B2N2/PPQ2PPP/5RK1 b - - 1 14;f8e8 g2g4 h5g6 e4e8 a8e8 c2f5 g6f5 g4f5;1927;discoveredAttack fork;0
+MHeF9;3rr1k1/3R1p1p/ppB3p1/2p5/2Pb1P2/1P2N1PP/P7/4R1K1 b - - 0 24;e8e3 d7d8 e3e8 d8d4 e8e1 g1f2;1645;endgame hangingPiece;0
+MJDME;8/ppk1Q3/8/1q6/8/6KP/8/8 b - - 5 54;c7c6 e7e8 c6b6 e8b5 b6b5 h3h4 a7a5 h4h5;1196;endgame quietMove;0
+MJnUW;rnbq1rk1/pp4bp/2p3p1/3P1p2/2Q1P3/2N5/PP3PPP/2KR1BNR b - - 1 14;f5e4 d5c6 g8h8 d1d8;1275;discoveredAttack pin;0
+MLVNL;5rk1/pb4pp/1p3p2/3Np3/1Pq1n1Q1/1B6/PB4PP/6K1 b - - 1 26;c4d3 d5e7 g8h8 e7g6 h7g6 g4h4;1936;doubleCheck mateIn3 sacrifice;0
+MOsdK;8/7p/8/kp4p1/3PK1P1/7P/8/8 w - - 2 40;d4d5 a5b6 e4d4 h7h6 d4e5 b6c7 e5e6 c7d8;2659;endgame quietMove;0
+MSIF5;3r2k1/5pp1/p3r2p/1q1n4/1p1RN3/5Q1P/PP3PP1/R5K1 b - - 0 29;d8e8 d4d5 b5d5 e4f6 e6f6 f3d5;1596;attraction discoveredAttack sacrifice;0
+MWA6N;1k5r/pp4p1/8/8/2Q5/P5q1/6B1/2R3K1 w - - 2 36;c4f7 g3e3 g1f1 e3c1;1584;endgame fork;0
+MWrpw;8/r7/P5k1/6p1/5p2/R4P1K/8/8 w - - 2 51;h3g4 a7h7 a6a7 h7h4;1527;endgame mateIn2 quietMove;0
+MZjal;6rk/1q3p1p/1b2pPpQ/p2pP3/1p1P4/P1B2R2/1P4PP/7K b - - 3 34;b7a6 h6h7 h8h7 f3h3;1320;attraction endgame mateIn2 sacrifice;0
+MetbJ;5rk1/5ppp/3Q4/3bP3/3BqP2/2P3RP/Pr4P1/R5K1 w - - 1 23;g3g7 g8g7 d6f6 g7g8 f6g5 e4g6;1334;hangingPiece;0
+MiE0B;5rk1/pp4b1/n1pp3p/6pn/2PPB3/PQN1NrPb/1P3q1P/2BRR2K w - - 4 24;b3c2 h3g2 e3g2 f2f1 e1f1 f3f1 d1f1 f8f1;2222;backRankMate sacrifice;0
+MueBO;r1b2rk1/pp4p1/2p4p/3pPpq1/3P2P1/P3P2P/1P2Q3/1BR2RK1 b - - 2 22;f5g4 b1h7 g8h7 f1f8;1935;deflection;0
+MxCVX;5N2/p6p/K4p1P/5Pp1/3bk1P1/8/8/8 b - - 6 52;e4f4 f8h7 f4g4 h7f8 g4f5 h6h7;1920;advancedPawn endgame quietMove;0
+MxHqZ;4RN2/6pk/4p2p/3nP2P/2p3P1/8/r7/2b2K2 b - - 1 39;h7g8 f8g6 g8f7 e8f8;1612;discoveredAttack endgame mateIn2;0
+MzISb;r2q2rk/1ppb2pp/p2p1p2/5P2/4PN2/1B3PQ1/PbP4P/6RK b - - 3 20;b2e5 f4g6 h7g6 g3h3;1179;mateIn2 sacrifice;0
+N1Cc6;6k1/2q2rb1/3p1P2/4p2Q/p1N1P3/Pp2B3/1Pr5/1K5R b - - 0 34;c7c4 h5h7 g8f8 h7h8 g7h8 h1h8;2279;mateIn3 sacrifice;0
+N8MiS;8/ppp1r3/3k3p/3n1Q2/3P4/2P5/P1P3PP/6K1 w - - 2 23;c3c4 e7e1 g1f2 e1f1 f2f1 d5e3 f1e2 e3f5;1332;attraction endgame fork sacrifice;1
+NE6bF;r1b1k1r1/pppp1p2/5B1p/4p3/1bBnP2Q/3P1NP1/P1qN1P1P/1R2K2R w Kq - 3 13;h4h5 c2b1;1922;mateIn1 pin;0
+NETRz;5r1k/1p4p1/p2pb1R1/P1p4p/4P2r/2P1RP2/1P3KP1/8 b - - 1 30;f8f6 g6f6 g7f6 e3e1;2121;endgame trappedPiece;0
+NGSWR;4rr1k/2p1qp1p/p3nn2/1p2R3/8/N4P2/PPQ2P1P/5BRK b - - 5 27;f6d7 c2h7 h8h7 e5h5;1592;attraction mateIn2 sacrifice;1
+NIRKm;4r3/p1R5/1kp1r2Q/1p6/2q5/2N3B1/PPP2PPP/5RK1 w - - 1 25;h6g7 c4f1 g1f1 e6e1;1344;attraction mateIn2 sacrifice;1
+NIUGE;4rbk1/5Rpp/2np4/2pN4/1p6/1r2B1P1/7P/5RK1 b - - 3 40;c6e5 f7f8 e8f8 d5e7 g8h8 f1f8;1727;backRankMate deflection mateIn3 sacrifice;0
+NIisq;r1B2r1k/p5pp/q6N/3Q4/8/1P4P1/5P1P/5RK1 b - - 9 31;a8c8 d5g8 f8g8 h6f7;1467;endgame mateIn2 sacrifice smotheredMate;0
+NOqMn;r1b2rk1/pp1p1ppp/1q6/4p3/3bP1n1/3P4/P1PBBPPP/RN2QRK1 w - - 0 11;c2c3 d4f2 f1f2 g4f2 e1f2 b6b2 c3c4 b2a1;1917;fork pin trappedPiece;0
+NPKQT;r2q1r2/5p1k/3p1bpB/p1p1n3/2P5/P6Q/1P4PP/R4RK1 b - - 0 21;f6g7 h6g5 h7g8 g5d8;1325;discoveredAttack;0
+NbmZA;rnbkQ2r/ppppb2p/3N1n2/8/3Pq3/8/PPP1B2P/RNB1K3 b Q - 5 13;f6e8 d6f7;972;mateIn1 smotheredMate;0
+NjzKk;3r1rk1/1b4p1/p7/8/2pq1P2/P2n2QP/BP4P1/3R1R1K b - - 1 29;d4c5 d1d3 d8d3 g3d3;1374;pin;1
+NrW3L;rnbqkbnr/pp6/2p1p1Qp/3pp1p1/3P4/2P2NP1/PP2PP1P/RN2KB1R b KQkq - 1 8;e8d7 f3e5 d7c7 e5f7 g8e7 g6f6;2119;fork;0
+NugDt;r1bq1rk1/pppp4/2n1pb1P/6N1/3PQ3/2N5/PPP2PP1/R3K2R b KQ - 0 14;f6g5 e4g6 g8h8 g6g7;1416;mateIn2;0
+O0pw4;r2qr3/pppn2bk/3pb1pp/1P2pp2/1NP5/1Q1P2P1/P2NPPBP/1R3RK1 w - - 5 17;g2b7 d7c5 b7a8 c5b3;1226;fork;1
+O49Sq;1k1r4/p1p3pp/Qp2b2b/1N6/4P2p/P2P2q1/1PP1B3/R3KR2 w Q - 6 24;e1d1 d8d3 e2d3 e6g4 d3e2 g4e2 d1e2 g3e3 e2d1 e3d2;1966;attraction sacrifice;0
+O6OPn;rn2k1nr/1bqp1pbp/p3p1p1/8/2NPP3/1QP2P2/PP4PP/R1B1K1NR b KQkq - 0 11;b8c6 b3b7 c7b7 c4d6 e8e7 d6b7;1664;attraction fork sacrifice;0
+O9Z21;2k4r/1pP5/p2b4/P3pqBp/6n1/6P1/5PK1/RN1QR3 w - - 0 25;g5h4 f5f2 g2h3 f2h2;1044;mateIn2;0
+O9iV6;6r1/5Qpk/pq2NRp1/1p5r/2n5/3p3P/P5PK/8 b - - 4 34;h5h6 f7g8 h7g8 f6f8 g8h7 e6g5;2210;attraction mateIn3 sacrifice;0
+OHruZ;r3r2k/ppp2Rpp/2np4/4b3/2B1Q2q/2P3N1/PP1B2PP/5R1K b - - 4 21;e5g3 e4e8 a8e8 f7f8 e8f8 f1f8;1620;backRankMate mateIn3 sacrifice;0
+OOl6b;3r1b1r/p3kppp/1qQNp3/8/4P3/8/PPP3PP/3R1R1K b - - 0 19;b6c6 f1f7;1381;mateIn1;0
+OPaeo;5r2/8/4k1Q1/pp2Pp2/8/P1P2R1K/4q2P/8 b - - 0 41;e6e5 f3f5 f8f5 g6e8 e5f6 e8e2;2238;endgame sacrifice skewer;0
+OSW5F;5Nrk/pp2Q2p/5p2/3P4/5q2/8/PPP4P/1K1N2n1 b - - 0 32;g8g7 e7g7 h8g7 f8e6 g7f7 e6f4;1572;attraction endgame fork sacrifice;1
+OUc5X;2r1r2k/p5pp/2p5/5p2/4p3/2Q2P1P/qPP3P1/2KRR3 w - - 0 22;f3e4 a2a1 c1d2 c8d8 d2e2 e8e4 e2f2 d8d1;1586;deflection endgame;0
+OUuGP;4r1k1/p1b2ppp/1p6/3p1nP1/3PrP1P/P1P5/1P1BNK2/4R2R w - - 6 22;e2g3 f5g3 f2g3 c7f4 d2f4 e4e1;1863;attraction deflection;0
+OVcKS;5rk1/pp2b1pp/1qb1p3/4P3/3pN3/5QP1/PP4KP/1RB4R w - - 1 24;f3d3 b6a6 d3a6 c6e4 g2h3 b7a6;2329;deflection fork sacrifice;0
+OVdJf;8/ppk5/5p2/1P5R/3P1p2/2Pb3P/Pb3KP1/8 b - - 2 33;b2c3 h5c5 c7d6 c5c3;1161;endgame fork;1
+OYNNh;4r1k1/p1pr1ppp/8/6B1/4q1Q1/8/PP3PPP/R4K2 w - - 0 21;g4d7 e4e2 f1g1 e2e1 a1e1 e8e1;1228;backRankMate endgame mateIn3 sacrifice;0
+OcngW;r1b5/pp1p3p/8/8/knQ5/4P3/PqPK1PPP/5B1R b - - 2 26;d7d5 c4b5 a4a3 b5a5;1303;mateIn2;1
+OeAW5;rnb1kb1r/pppn1ppp/4p3/3pP3/3q1B2/3B1PP1/PPP4P/RN1QK1NR b KQkq - 1 7;d7e5 d3b5 e5c6 d1d4;1930;discoveredAttack pin;0
+OgIhh;2r5/1p4p1/7p/7k/p4QPP/P7/1qP2P2/6K1 b - - 0 37;h5g6 f4f5;1069;endgame mateIn1;0
+OoE6w;2r3k1/ppRb1pp1/4p2p/4N3/1n1PQ3/qB2P3/P4PPP/6K1 w - - 4 21;e4b7 a3c1 c7c1 c8c1 b3d1 c1d1;939;backRankMate mateIn3 sacrifice;0
+OpRJB;2r2Qk1/6Pp/p3p3/1p1pq3/6P1/8/PPr4P/5R1K b - - 1 43;c8f8 g7f8q;1656;advancedPawn endgame mateIn1;0
+OpT0L;r4rk1/pp4p1/2p4p/4PR2/1qpP4/4P2Q/PP5P/5RK1 b - - 0 26;b4b2 f5f8 a8f8 h3e6 g8h7 f1f8;1202;deflection endgame;1
+OpXau;r1r2k2/1Q2nppp/p5q1/1p1pP3/8/1PR2N1P/P4PP1/3R2K1 w - - 9 35;c3c7 c8b8 b7b8 a8b8;1901;trappedPiece;0
+OqOeT;r1b1nrk1/3nq2p/2p1p1pQ/1p2N1N1/3P2P1/3B4/PP6/R4RK1 b - - 3 21;d7e5 f1f8 e7f8 h6h7;1346;mateIn2;0
+Ouli4;8/6k1/1p3p2/1Pr1pPp1/P1bpP1P1/8/2R2K2/3B4 b - - 5 42;g7f7 c2c4 c5c4 d1b3 f7e8 b3c4;1240;attraction endgame pin sacrifice;0
+P2p2B;rnbqkb1r/3ppppp/8/1NpP4/1p2n3/8/PP2QPPP/R1B1KBNR b KQkq - 1 8;e4d6 b5d6;980;mateIn1 pin smotheredMate;0
+P6s0r;2kr3r/bpp2pp1/pq1p4/4P2p/1P3Nn1/P5P1/3P2BP/R1BQ1R1K w - - 1 18;e5d6 b6g1 f1g1 g4f2;1692;mateIn2 sacrifice smotheredMate;0
+PBu3R;r4rk1/pp3pb1/7p/4pbP1/qP6/3p1PB1/P2QN1P1/K2R1B1R w - - 0 23;e2c3 e5e4 g5h6 g7c3 d2c3 a4d1;1807;discoveredAttack pin;0
+PCqKt;7k/6p1/P6p/2Q5/4q3/8/5PPP/1rR3K1 w - - 1 32;a6a7 e4e1 c1e1 b1e1;1184;backRankMate endgame mateIn2 sacrifice;0
+PIAW0;r2qr3/p4kp1/1n1B3p/N2bPB2/6P1/2P5/5Q1P/6K1 b - - 6 32;b6d7 f5e6 f7e6 f2f5;2374;attraction doubleCheck mateIn2 sacrifice;0
+PPrqN;3q4/4n1bk/p4pp1/1ppPp2n/1P5N/2P1B2P/4QPB1/6K1 b - - 0 29;c5b4 h4g6 h7g6 e2g4;2008;attraction sacrifice;0
+PRLFh;8/pp3pkp/2b1p1pq/7N/2P5/6Q1/P1Br2PP/4R2K b - - 0 31;h6h5 g3c3 f7f6 c3d2;1409;endgame fork;1
+PTGmX;7k/7p/5K2/1pp5/p3P3/8/P7/8 b - - 0 47;h7h5 f6f7 h5h4 e4e5 h8h7 e5e6 h4h3 e6e7;2186;advancedPawn endgame quietMove;0
+PalnX;5rk1/1pB2npp/p4b2/8/1n2P2P/3B4/PPP5/2K3RR w - - 0 23;a2a3 b4d3 c2d3 f8c8 c1d2 c8c7;1346;pin;0
+PbgIz;3r3k/1p1r1pp1/4pb1p/2P5/2P2Q2/1q1R4/1B3PPP/3R2K1 w - - 0 27;b2f6 b3d1 d3d1 d7d1;1551;backRankMate mateIn2;0
+PdzPy;rn2kb1r/pQN2ppp/4pn2/8/6b1/4q3/PPP1N1PP/R3KB1R b KQkq - 0 10;e8e7 c7d5 e7d6 d5e3;1376;doubleCheck;0
+Pgs4R;2R2r2/1P6/8/8/8/P6p/6p1/1K3k2 b - - 1 51;g2g1q c8f8 f1g2 b1a2;2138;endgame hangingPiece;0
+Pn7Ej;4r1k1/5pbp/1p2r1p1/3R4/4P1P1/2PQ1P1q/3BK3/5R2 w - - 0 30;d5d6 h3h2 f1f2 h2d6 d3d6 e6d6;2005;fork;0
+Py9FR;r2qkbnr/ppp2ppp/8/3pp3/1n6/1PN1P3/PBbPNPPP/2RQKB1R w Kkq - 0 7;c1c2 b4d3;1344;mateIn1 smotheredMate;0
+Q2i91;r3k1r1/ppp3Pp/2n1pq2/b6Q/2pp4/2P5/P4PPP/RNB1R1K1 b q - 1 14;f6g6 e1e6 e8f7 e6g6;1357;pin;1
+Q4J7Y;3k3r/3p1pb1/r1bPq2p/4P3/1p3B2/1P4P1/1KP2Q1P/R3R3 b - - 6 36;a6a1 f2b6 d8e8 b6b8;1452;mateIn2;0
+QI41c;6k1/p4pp1/1p2pb1p/8/2P1Q3/1P4P1/P4PKP/1Bq5 b - - 5 31;f6g5 e4a8 g5d8 a8d8;1561;endgame mateIn2;0
+QK0lF;1rbq1rk1/5ppp/p1p2n2/2bp4/4p2B/1PN1P3/P1P1NPPP/R2Q1RK1 b - - 0 12;d8d6 h4g3 d6e7 g3b8;1597;skewer;1
+QKMbK;5kbQ/2qRb1p1/6P1/p3pp2/4p3/2r5/1rN2N1P/3R3K b - - 5 37;c7c6 d7d8 e7d8 h8g8 f8g8 d1d8 c6e8 d8e8;2456;attraction sacrifice;0
+QKh56;rnb1k2r/ppp1nppp/8/b2pP1q1/2BP2RN/2P5/PP4PP/RNBQ2K1 b kq - 1 11;g5h5 c4e2 c8g4 e2g4 h5h4 g2g3 h4g4 d1g4;2122;quietMove sacrifice trappedPiece;0
+QS4J0;6k1/5ppp/8/qb2N3/4P3/8/1P2QPPP/r2R2K1 w - - 1 25;e2c2 a5e1 d1e1 a1e1;1416;backRankMate endgame mateIn2 sacrifice;0
+QTDZZ;8/pp2pr1k/3pQ1pP/8/b2NP3/2P5/1PK3P1/q6R w - - 4 26;b2b3 f7f2 c2d3 a1h1 e6e7 h7h6;1672;endgame;1
+QTXS7;6k1/p2r2P1/2pPpr2/1p2R3/8/3p4/3K4/6R1 b - - 0 38;d7g7 d6d7 f6f8 e5e6 g7g1 e6e8;2176;advancedPawn endgame pin sacrifice;0
+QV1jm;2kr2nr/pp1q1R2/n7/2b1P3/8/2N2QpP/PP4P1/R1B1N1K1 w - - 1 19;g1h1 h8h3 g2h3 d7h3;1281;mateIn2 sacrifice;1
+QXpca;1k1r3r/ppp1q3/4pp1p/8/2BP1n2/PQN2b2/5PPP/R4RK1 w - - 0 18;g2f3 e7g7 g1h1 g7g2;1509;mateIn2;1
+QbRHL;2r3k1/1p5p/3p2pQ/3Pp3/4n1B1/1q6/6PP/5R1K b - - 1 29;b3c4 g4e6 g8h8 f1f8 c8f8 h6f8;1222;endgame fork mateIn3;0
+QgsVs;6k1/r3rp1p/4R1p1/3Q4/8/p3PR1P/1q1P1P2/4K3 b - - 0 34;f7e6 d5d8 e7e8 d8e8 g8g7 e8f8;1287;endgame mateIn3;1
+QryuI;2r2r1k/pp3Ppp/2p5/3n2P1/P6R/1qN2Q1P/5P2/4R1K1 b - - 2 28;b3c3 h4h7 h8h7 f3h5;1317;attraction mateIn2 sacrifice;0
+QuDHa;2k5/ppp1np2/5rr1/8/3nP3/3P1q1P/PPP2BpR/R3Q1K1 w - - 6 24;f2d4 f3f1 e1f1 g2f1q;1458;advancedPawn doubleCheck mateIn2;0
+QuJtQ;rn4Q1/pp2R3/2p2pkp/8/5bbq/8/PPP2P1P/R6K b - - 5 24;g6f5 g8h7 f5g5 e7g7 g5h5 h7g6;1632;mateIn3;0
+QvBYN;5rk1/1p4pp/4Q3/6N1/P7/8/1qr3PP/4R1K1 b - - 7 32;g8h8 g5f7 h8g8 f7h6 g8h8 e6g8 f8g8 h6f7;1749;doubleCheck endgame sacrifice smotheredMate;0
+R9gcQ;3r1r2/1pp3k1/2q1p3/2P1P1Q1/8/P7/6PP/1R4K1 b - - 0 29;g7f7 b1f1 f7e8 f1f8 e8f8 g5d8;2317;attraction endgame;0
+RC1SX;2r4k/6pp/4Qp2/8/1qr5/7P/2R3P1/2R4K b - - 0 40;c4c2 e6c8 c2c8 c1c8 b4f8 c8f8;1375;backRankMate endgame mateIn3;0
+RFY0g;5r1k/5rp1/p7/1p2Q3/4P2P/5q2/PPP3R1/2K3R1 w - - 1 33;g2g7 f3e3 c1b1 f7f1 g1f1 f8f1;1542;backRankMate endgame mateIn3;0
+RGdf9;r4rk1/ppp3pp/8/2b2p2/3n1q2/1PNB2nP/P1P2RP1/R2Q2K1 w - - 0 17;f2f4 d4f3;1660;doubleCheck mateIn1;0
+ROcGA;5r2/1p1q2kp/2pb1pp1/6r1/2QP4/pP2P2P/P1P3P1/R1B2RK1 w - - 1 27;e3e4 d7h3 c1g5 h3h2 g1f2 f6g5;1909;discoveredAttack pin sacrifice;0
+RQcIU;3r4/pp3p1k/8/4nP2/4N3/P2n2R1/1P5P/1K6 b - - 7 34;e5c4 e4g5 h7g7 g5e6 g7f6 e6d8;2102;doubleCheck endgame;0
+RSrqR;8/p4kp1/8/5r2/2P5/4p3/PP6/1KR5 w - - 0 38;c4c5 e3e2 c1e1 f5f1 b1c1 f1e1;1184;advancedPawn endgame pin;0
+RY3or;rn1Qkb1r/pp2ppp1/2p3qp/4P1N1/4NPn1/8/P2B2PP/3RK2R b Kkq - 3 16;e8d8 d2a5 d8c8 d1d8;1080;doubleCheck mateIn2;0
+RYTYk;r2q1rk1/pb2bppp/1pn5/3p4/6P1/1BP2NQ1/PB3PK1/R6R b - - 3 20;d5d4 h1h7 g8h7 a1h1 h7g8 g3h3 e7h4 f3h4;2527;attraction quietMove sacrifice;0
+RaGgc;3k1Q2/2rq1pp1/pr6/3p3p/2pPN2P/8/P1P2PP1/4R1K1 b - - 1 28;d7e8 f8e8 d8e8 e4f6 e8f8 e1e8;1803;attraction doubleCheck endgame mateIn3;0
+Rfgoq;5qk1/2p4p/1p4p1/3Pp1Q1/4P3/4K3/7P/8 b - - 11 39;g8g7 g5e5 g7h6 e5c7;2342;endgame;0
+RidnI;r4r2/1pQ3kp/p1b5/3p1p2/3P1Pp1/1Pq3P1/P5KR/5R2 b - - 1 26;f8f7 h2h7 g7h7 c7f7 h7h8 f1h1;1361;attraction deflection mateIn3;0
+RvBUj;3R3Q/kpp2p1p/4b3/p7/Pq6/1P2PBK1/2r3PP/8 b - - 1 25;e6b3 d8a8 a7b6 a8a6 b6a6 h8a8 a6b6 a8b7 b6c5 b7c7;2288;attraction deflection endgame sacrifice;0
+S0g1a;B6r/3bn3/p3pk2/2R2pp1/Pp1q4/5N2/1PQ2pP1/2R3K1 w - - 0 26;c2f2 h8h1 g1h1 d4f2;1177;deflection;0
+S2CF4;8/2n1pk2/4p1p1/p3P1P1/1N1r1P2/1K3R2/PP6/8 w - - 0 43;b4c2 a5a4 b3a3 c7b5;1183;endgame mateIn2;1
+S4zRL;r4k2/5r2/2p3RP/ppn5/5q2/2P5/PPQ5/1K2R3 b - - 0 31;a8e8 g6g8 f8g8 e1e8 f7f8 c2g6 g8h8 g6g7;2106;attraction deflection;0
+SBBWk;r4r2/pb4bk/1ppq1npp/4p3/2P1P3/2N2RPB/PP1B3P/R1Q3K1 b - - 0 21;f6e4 c3e4 d6d4 f3e3;1927;hangingPiece;0
+SHlB9;r2qkb1r/1Qpp1ppp/1pn1p3/p3P3/2PP4/2P5/P4PPP/R1B1KBNR w KQkq - 0 9;c4c5 a8a7 b7a7 c6a7;1430;trappedPiece;0
+SJBT2;8/8/p1p5/2P4p/1P6/7k/P7/6K1 b - - 3 46;h3g3 a2a4 g3f4 b4b5 a6b5 a4b5 c6b5 c5c6;2259;endgame quietMove;0
+SLD9J;8/8/7p/7P/2k3P1/1p3PK1/4R3/3r4 w - - 5 51;e2b2 c4c3 b2e2 b3b2 e2b2 c3b2;1961;advancedPawn endgame;0
+SMNs0;5r1k/5rp1/p1q1pRQp/1p1p4/3P4/P1N1P1R1/1P4PP/6K1 b - - 0 26;g7f6 g6h6 f7h7 h6f8;1150;deflection endgame mateIn2;1
+SNdNn;8/pk6/8/4NK2/1P6/P1P2p2/3nr3/3R4 w - - 1 42;d1d2 f3f2 d2e2 f2f1q e2f2 f1f2;1683;advancedPawn endgame fork;0
+SO6GL;5rk1/p3RQpp/1p6/4P3/8/5BPP/P5PK/4q3 b - - 0 26;f8f7 e7e8 f7f8 f3d5 g8h8 e8f8;1429;backRankMate deflection endgame mateIn3;0
+SODYf;4k3/1R5p/8/P2p1P2/3Br1Pp/2Pb1K1P/7r/R7 w - - 3 38;a5a6 d3e2;1613;endgame mateIn1;0
+SSGld;5r2/1kp1Np1p/pp1p4/8/1Pq1r3/7P/PQ4P1/2R4K b - - 0 31;c4b4 c1c7 b7c7 e7d5 c7d7 d5b4;1396;attraction endgame fork sacrifice;0
+SVpiE;5rk1/6pp/p3R3/2p5/2p5/8/PqPr2PP/R2Q3K w - - 0 23;d1d2 b2a1 e6e1 f8f1 e1f1 a1f1;1153;endgame hangingPiece mateIn3;1
+SVteg;6k1/5p2/bP6/P3p3/4P3/3p2PP/5Q2/3qN1K1 w - - 0 43;g1g2 d3d2 e1f3 d1f1 f2f1 a6f1 g2f1 d2d1q;2066;advancedPawn attraction endgame;0
+SZjHl;2krr3/ppp3pp/2n2p2/2b2P2/2B3b1/2B2N2/PPP3PP/3RR2K b - - 1 17;g4f5 e1e8 d8e8 d1d5 f5c2 d5c5;2123;fork pin;0
+SedzJ;8/kp5Q/p3R3/q7/8/2n2P1P/5P2/4K3 w - - 5 36;h7d7 a5a1 e1d2 a1d1 d2c3 d1d7;1957;endgame skewer;0
+Sic3F;r2qk2r/pp1n1p1p/2p3p1/2Pp4/5P2/2P1P3/P5PP/R1BQ1RK1 b kq - 0 14;d7c5 d1d4 e8g8 d4c5;1578;fork;1
+T11jN;3r2k1/ppp2ppp/8/8/Q1P1P3/3K4/PP1N2qP/R6R w - - 0 18;d3c3 g2d2 c3b3 d8d3;1241;endgame mateIn2;1
+TCU9D;2kr4/8/R2p1N2/2pPn1p1/2P1Np1b/5P1P/1P1K4/8 w - - 1 47;e4d6 d8d6 a6d6 e5c4 d2d3 c4d6;1164;attraction endgame fork;0
+TDFTz;4r1k1/pp3pp1/7p/3P3q/1PPBn1n1/5N2/PQ4PP/4R2K w - - 7 25;d4g1 e4g3;2037;mateIn1 pin smotheredMate;0
+TUxr4;3r1rk1/pp3p1p/5Q2/4n2q/3p4/1P4PP/PB3PBK/R4R2 w - - 1 26;a1d1 e5g4 h2g1 g4f6;1174;pin;1
+TzBHO;rnb1kb1r/pp2p2p/1qp2Bp1/8/4B3/8/PPP1QPPP/3RK1NR b Kkq - 0 12;e7f6 e4g6;1374;doubleCheck mateIn1;0
+TzjHa;6r1/pp2kp2/2p4r/3pP1Nq/3P2R1/2P2Q1P/PP6/6RK w - - 1 33;g5f7 h5h3 f3h3 h6h3 h1g2 g8g4 g2h3 g4g1;1635;skewer;0
+U507O;r6r/p2Q1ppp/4p3/2R1k3/7P/8/P2K1P2/7q b - - 7 26;e5f6 d7d4 f6e7 c5c7 e7f8 d4c5 f8g8 c7c8 a8c8 c5c8;2130;backRankMate endgame;0
+U6Y9H;2kr1b1r/pp1n1ppp/B1p1p3/8/1q1PQB2/8/PPP2PPP/2KR3R b - - 3 13;d7f6 e4c6;1329;mateIn1 pin;0
+UG5lO;2r3k1/pp4q1/2n1pr2/3p2Np/3P1n1P/P7/QPB2PP1/2R1R1K1 b - - 0 24;c6d4 c2h7 g8h8 c1c8;1105;discoveredAttack;0
+UUL95;6R1/5p2/6pp/p3Q1k1/4P3/6NP/b4qPK/1r6 b - - 5 39;g5h4 e5h5 g6h5 g3f5 f2f5 g2g3;2271;endgame mateIn3 sacrifice;0
+UXS4H;8/8/7p/6p1/5kP1/4pp1P/1R3Pr1/7K w - - 0 55;f2e3 f4g3 b2g2 f3g2 h1g1 g3h3 e3e4 h3g4;1781;advancedPawn endgame;0
+UbeQj;5rk1/1Q5p/4p1pP/3pn3/2rq4/8/P4PP1/5RK1 b - - 0 22;f8f2 b7g7;1478;endgame mateIn1;0
+Upt76;4r1k1/p7/1p3Q2/3p1B2/8/1q3N1P/5PPK/2r5 b - - 2 32;b3c3 f5h7 g8h7 f3g5 h7g8 f6f7 g8h8 f7h7;2343;attraction endgame fork sacrifice;0
+Us2Ov;8/6p1/2k1p3/p1Pn1p2/2BK3P/1P3P2/8/8 w - - 7 54;c4d5 e6d5 f3f4 g7g6;1448;endgame;1
+Uwvb5;2rqrkn1/1p1b1pbQ/p3p1p1/3pP1N1/3P2P1/1PP2N2/1P3K2/R6R b - - 4 27;d7b5 h7g7 f8g7 h1h7 g7f8 h7f7;1684;attraction mateIn3 sacrifice;1
+UyHDd;r2rn1k1/1q5p/3pp1pP/p5P1/1p1QP3/8/PPP3P1/1K3R1R b - - 0 26;b7a7 d4h8 g8h8 f1f8;1985;attraction mateIn2 sacrifice;0
+V1GdM;2kr3r/pp5p/2p3pB/q3b3/2B1P3/PQ2PPnP/1P2K3/3R2R1 w - - 5 22;e2f2 d8d2 d1d2 a5d2 c4e2 d2e2;1560;mateIn3;0
+VBSwn;3r1rk1/1pq2ppp/pN1b4/P1pp4/3n4/3P4/1PP2PPP/R1BQR1K1 w - - 4 18;b6d5 d6h2 g1f1 d8d5;1145;discoveredAttack;1
+VGOrZ;r3k2r/4qpp1/p1pbb2p/2p4R/N2p4/3P1Q2/PPPB1PPP/R5K1 b kq - 4 17;e6d5 h5d5 c6d5 a1e1;1897;pin sacrifice;0
+VImfM;8/5p2/8/5p2/PPp1pP2/7P/1Pk5/4K3 w - - 4 50;a4a5 c2b2 a5a6 c4c3 e1e2 c3c2 a6a7 c2c1q;1123;advancedPawn endgame;0
+VNKlX;r3k3/pp1q1pbQ/n1ppp3/8/3P1P2/2P4B/PP3P2/RN2K3 b Qq - 1 16;g7f6 h7g8 e8e7 g8a8;1257;skewer;0
+VRIgi;8/1pp3k1/6np/8/1P1pP3/1P1P1p1N/2P5/2K5 b - - 1 38;g6f4 h3f4 f3f2 f4h5 g7f7 h5g3;1658;endgame hangingPiece;1
+VTyxQ;8/5B1p/7R/1P2p1p1/1P2P1k1/2r5/3p4/6K1 w - - 10 44;f7e6 g4g3 h6h3 g3f4 h3c3 d2d1q;2060;advancedPawn endgame;0
+VWBoA;2b3k1/1p3ppp/8/1qB3b1/3Pp3/2Q5/PPPn1PPP/1K1R2NR w - - 7 19;d1d2 b5f1 d2d1 f1d1;1169;mateIn2;1
+VXjlG;8/k3r3/P1B4p/2K4P/5p2/1P6/2P5/8 w - - 1 52;c6b7 e7b7 a6b7 f4f3 c5c6 a7b8 c2c3 f3f2;1927;advancedPawn endgame sacrifice;0
+Vhmcg;r1bq2rk/3nbBpQ/2p2n1p/pp2B1N1/3P1N1P/8/PPP3P1/R4K1R b - - 6 19;f6h7 f4g6;1320;mateIn1 smotheredMate;0
+ViIhs;2qb3k/1b4p1/1P3n1p/8/2p2Q2/2N5/2P3PP/1R4K1 b - - 1 32;d8b6 b1b6 c8c5 f4f2;1677;hangingPiece;0
+VjGVC;r3r2k/1b1nb2p/p2pNNpP/1p4B1/4P3/P4QR1/1Pq2PP1/R3K3 b Q - 0 19;d7f6 g5f6 h8g8 g3g6 h7g6 h6h7 g8h7 f3h3 h7g8 h3h8 g8f7 e6g5;2158;advancedPawn attraction discoveredAttack sacrifice;0
+VlQjU;rq3rk1/1b1n1pb1/pp1N3p/2pPp3/P1P5/2NB3P/1PQ2PPK/R5R1 w - - 1 20;d6b7 e5e4 f2f4 e4d3;1608;discoveredAttack pin;1
+VoQuq;6k1/1b3pp1/1p1R1b1p/5P1P/6P1/4r3/1PP5/1K1B3R w - - 7 33;d6b6 b7h1 b6b8 g8h7;1058;endgame hangingPiece;0
+Vp2YG;2q1n1k1/b3Rpp1/p1rp3p/8/P1P2B2/5N1P/2Q2PP1/6K1 b - - 0 28;c6c4 e7e8 c8e8 c2c4;968;deflection;0
+Vp6wq;7r/pp3k2/2pp1p2/5P2/5p1P/P2P1K2/1PP2P2/6R1 w - - 3 31;f3g4 h8g8 g4f4 g8g1;889;endgame skewer;0
+VpAXA;2r2rk1/1p2pp1p/p1np2p1/2bN2Pn/4P2q/1B1Q1R2/P4P1B/6RK b - - 1 26;c5f2 f3h3 h4h3 d3h3;1686;trappedPiece;0
+W6mkg;3rr3/1k3ppp/p3b3/KpbNP3/1n2P3/5N1P/PP2P1P1/R4B1R w - - 2 18;a1c1 b4c6;1575;mateIn1;1
+W7Jnp;r1kR4/pp3R1p/2n5/4b3/8/2P1B3/PP4PP/7K b - - 0 27;c8d8 f7f8 d8d7 f8a8;1667;endgame skewer;0
+WEN5S;4r3/5p2/3k1P1b/3q2pP/1Q6/1P5R/P7/6K1 b - - 1 37;d6e5 h3e3 e5f5 e3e8;1224;endgame skewer;0
+WGUKl;r3r2k/1p3Qpp/pq1p3P/3P2N1/b7/1PbB4/P4PP1/1K1R3R b - - 0 23;a4b3 h6g7 c3g7 h1h7;1551;advancedPawn discoveredAttack mateIn2;0
+WK8SQ;2R1Q3/kr2p3/p2p4/3P4/1P2q1p1/6P1/5P1K/8 b - - 13 44;b7b4 c8a8 a7b6 e8c6 b6a5 c6a6;1807;endgame mateIn3;0
+WMSwz;8/6k1/Pq4pp/3Q4/1P6/8/5nPP/5R1K w - - 3 37;h1g1 f2h3 g1h1 b6g1 f1g1 h3f2;1301;doubleCheck endgame mateIn3 sacrifice smotheredMate;0
+WTw0D;2rq1k1r/pp3pp1/4p2P/1Bb5/4QP2/8/PPP5/2K3RR b - - 0 21;c5g1 h6g7 f8g7 e4g2 g7f8 h1h8;2096;advancedPawn attraction deflection fork;0
+WU4zX;1n3r1k/p5pp/5pp1/3Q4/3P1N2/4R3/P4PK1/2q5 b - - 3 27;c1c6 f4g6 h7g6 e3h3;1345;endgame mateIn2 sacrifice;0
+WUJz7;6k1/8/P1K5/5p2/1P6/8/5bpB/8 b - - 3 50;g2g1q h2g1 f2g1 b4b5 f5f4 b5b6 f4f3 a6a7;1991;advancedPawn endgame quietMove;0
+WWBK3;3r3k/6p1/p6p/1p1q4/1P3QP1/P1R4P/2p2PK1/8 w - - 0 46;f4f3 d5f3 g2f3 d8d3 c3d3 c2c1q;1493;advancedPawn attraction deflection endgame;0
+WX9UF;r2r2k1/5p1p/p3pp2/1p3b2/3P4/5R2/PP2N1PP/R5K1 b - - 0 19;f5g4 f3g3 h7h5 h2h3;1313;endgame pin;0
+WavyT;r6k/pbqn4/1p2pbQ1/2pP4/2P5/1P6/P4PPP/3R1RK1 b - - 1 20;a8g8 g6h6;977;mateIn1;0
+WctxA;r2q1rnk/pppnbp2/4p2N/7Q/8/2NP4/PPP2PPP/R3R1K1 b - - 4 15;d7f6 h6f7 h8g7 f7d8 f6h5 d8e6;1388;doubleCheck fork;0
+Wdcwr;r3r1k1/pp2b1pp/2pNQ3/2P5/3qpP2/PP6/5R1P/1R4K1 b - - 4 28;g8h8 d6f7 h8g8 f7h6 g8h8 e6g8 e8g8 h6f7;1596;doubleCheck sacrifice smotheredMate;0
+WeNGe;r3r3/ppqk4/2n5/3p1Q2/3P4/1PP3P1/P2N2PP/4R1K1 b - - 2 28;d7d8 f5d5 c7d7 e1e8 d8e8 d5g8 e8e7 g8a8;2018;attraction pin skewer;0
+WhsO7;3B3k/6pp/p5b1/2pBp3/3qPn1P/1Q6/PP6/2K2R2 w - - 3 34;b3b8 d4e3 c1b1 e3d3 b1a1 d3f1;2289;backRankMate fork mateIn3;0
+WiNsM;8/8/6k1/6P1/1P1p1K2/Pr2p3/6R1/8 w - - 0 45;f4e4 d4d3 e4e3 d3d2 e3e2 b3b1 e2d2 b1b2 d2c3 b2g2;2287;advancedPawn discoveredAttack endgame sacrifice skewer;0
+WnsUm;5rk1/pb4pp/3b2q1/P2P4/8/2PP4/P5Bp/R1BQN1K1 w - - 0 26;g1h1 f8f1 g2f1 g6g1;1908;mateIn2 sacrifice;0
+Wq8OW;r3kb1r/pp3ppp/1q1p4/6N1/2pnPBn1/2NP4/PPPQ2PP/R4RK1 w kq - 0 13;c3d5 d4e2 g1h1 b6g1 f1g1 g4f2;2236;doubleCheck mateIn3 sacrifice smotheredMate;0
+WzWFd;8/3R1k1p/R7/8/3K4/2r2r2/8/8 b - - 6 48;f7g8 a6a8 f3f8 a8f8 g8f8 d4c3;1469;endgame;1
+WzgXi;1k2rR2/p2r2p1/Q1p3p1/2N1q1Pp/7P/8/PPPp4/2K2R2 w - - 0 28;c1d1 e5e1 f1e1 d2e1q;1245;advancedPawn doubleCheck mateIn2;1
+X0imf;8/7p/2k5/b2p1p2/3N1P2/3K3P/8/8 b - - 1 46;c6c5 d4b3 c5b6 b3a5 b6a5 d3d4 a5b6 d4d5;1257;endgame fork;1
+X1ckk;3r1k2/6RK/p7/1p2N1p1/5p2/7n/8/8 b - - 0 38;b5b4 e5g6 f8e8 g7e7;1811;endgame mateIn2;0
+XFINM;3R4/2r5/2r2pk1/2N1p3/1P4p1/8/5K2/1R6 w - - 0 52;d8d7 c6c5 d7c7 c5c7;1449;endgame;1
+XFOAE;6R1/4r2k/3K3p/4p1p1/3P4/2P4P/6P1/8 w - - 0 46;g8h8 h7h8 d6e7 e5e4 e7d7 e4e3;1302;endgame quietMove;0
+XOLmd;1n1qk2r/5ppp/2pN1n2/2QPp3/1p2P1b1/5N2/1P1KBPPP/7r b k - 1 15;e8d7 f3e5 d7e7 d6f5 e7e8 f5g7;2320;doubleCheck mateIn3;0
+XRFL6;4rr1k/1p2Rp1P/2n5/qp4N1/5Q2/2N5/PP4P1/2K4R b - - 0 26;e8e7 f4f6;1258;mateIn1;1
+XTq2D;1r4k1/1qr3p1/p2p2p1/3P3p/4n2P/2Q4B/PP6/1KBR2R1 w - - 1 30;c3d3 c7c1 d1c1 b7b2;1588;mateIn2;1
+XZMIw;8/pp4pk/7p/8/2Q1bP2/4q2P/PP4P1/5R1K w - - 5 31;f4f5 e3h3 h1g1 h3g2;1374;endgame mateIn2 pin;0
+XaCbF;8/5pk1/P3p3/4P1p1/2R4p/2P5/1KP2b2/8 w - - 0 43;c4c7 h4h3 a6a7 f2a7 c7a7 h3h2 a7a1 g5g4 c3c4 g4g3;1386;advancedPawn endgame quietMove sacrifice;0
+Xcsan;r1bqkr2/p1pnpp1Q/1p1p2p1/2nP4/8/5N2/PP3PPP/RNB1KB1R w KQq - 0 10;c1h6 d7f6 h7g7 f8g8 g7g8 f6g8;1412;trappedPiece;0
+Xij7L;r4r1k/2pq3p/p1pp1p2/2bNp3/PP2P1b1/2P2N2/5PPP/R2Q1RK1 w - - 0 15;d5f6 f8f6 f3e5 d6e5 d1d7 g4d7;1934;hangingPiece;0
+XmRZR;4r1k1/1p3ppp/b7/2P5/3PN3/2p5/5PPP/4R1K1 b - - 0 30;c3c2 e4f6 g7f6 e1e8 g8g7 e8e1;1280;discoveredAttack endgame;0
+XoSIr;8/8/4k1p1/1r2Pp1p/5K1P/R7/6P1/8 w - - 1 47;a3e3 b5b4 f4f3 b4h4;1425;endgame skewer;0
+XvPBR;B3r1k1/p4ppp/5q2/2bp4/8/8/PPP2PPP/RN3QK1 w - - 0 15;a8d5 f6f2 f1f2 e8e1;1700;mateIn2 pin sacrifice;0
+XyAmI;r4rk1/ppp2pn1/2qb3p/7Q/6R1/5N2/P1P2PPP/R5K1 b - - 5 19;g8h7 f3g5 h7g8 h5h6 d6h2 h6h2;1629;deflection pin;0
+Y0J7p;8/8/4n1P1/8/4N3/1pk5/8/1K6 b - - 12 67;c3d3 e4c5 e6c5 g6g7;1290;advancedPawn endgame sacrifice;0
+Y1pTI;8/pp6/2p3kp/2P1r3/1P2p3/P3R1KP/3r2P1/R7 w - - 2 39;a1f1 e5g5 g3f4 g5f5 f4e4 f5f1;1479;endgame skewer;0
+Y3D9G;3r4/1R1P4/8/7p/4K2P/2k3P1/1p6/8 w - - 0 52;e4d5 d8d7 b7d7 b2b1q;1275;advancedPawn deflection endgame;0
+Y8ZES;5r1k/5Bp1/pq1p3p/1p2p1b1/4P3/P2P3P/1P2QPP1/1R4K1 w - - 1 27;f7h5 f8f2 e2f2 g5e3;1522;endgame pin sacrifice;0
+Y9MsG;5rk1/1pp1QpNp/3p2p1/2rq2B1/5P2/7P/6P1/6KR b - - 0 29;g8g7 e7f6 g7g8 g5h6 d5d4 f6d4;1988;endgame;0
+YENk0;5r2/6Q1/p1k1p2P/qrpp1pp1/3P4/1Pb5/P1P2PP1/1K1R3R w - - 3 32;g7f8 a5a2 b1a2 b5a5 a2b1 a5a1;1953;attraction endgame mateIn3 sacrifice;0
+YHC59;6k1/pb2b1p1/1p2p2p/4q3/1P1p1pP1/P2QB1KP/8/2R3R1 w - - 0 29;e3f4 e5f4 g3f4 e7d6;2222;attraction mateIn2 sacrifice;0
+YKJqY;rn1qk2r/pppb1npp/3bp3/3pNp2/3P1B1P/2P2P2/PP1NP1P1/R2QKB1R w KQkq - 1 10;e5f7 d6f4 e1f2 e8f7;1997;hangingPiece;0
+YKcVB;rn1qk2r/ppp2ppp/8/2bn1b2/2B1pPP1/2N4P/PPPP4/R1BQK1NR w KQkq - 0 8;g4f5 d8h4 e1f1 h4f2;1425;mateIn2;1
+YRnK1;8/5k2/7p/6p1/P2r2PP/BP1Bb2K/2P5/8 w - - 0 57;a3c5 d4d3 c2d3 e3c5;1302;discoveredAttack endgame;0
+YWU9n;2R5/p6p/6pk/4qr2/P7/5Q1P/2P3P1/6K1 w - - 9 44;f3d3 e5e1 g1h2 f5f1 d3f1 e1f1;1679;endgame quietMove;0
+YkulC;4r2r/ppp2kp1/6p1/3bPp2/3B1n1q/5Q1P/PP1N2P1/2R2R1K w - - 2 26;f3f4 h4h3 h1g1 h3g2;1441;mateIn2 pin;1
+YoYPI;4n3/qp1k1rp1/2p1Nn1p/p1Pp4/Pb1P2PP/5P2/1PQN1K2/R6R w - - 1 26;c2f5 f6e4 f3e4 f7f5;1524;discoveredAttack;0
+YvD20;8/3b1kpp/p2p1p2/2pP3q/n1P5/PR2B2P/3N1PP1/R5K1 w - - 1 33;g1h2 h5e5 h2g1 e5a1;1140;fork;0
+YxzM3;r4rk1/bb1p1pp1/pqnNp3/1p2P2p/5Pn1/PN1B4/1PP3PP/R1B1QR1K w - - 7 16;e1e4 b6g1 f1g1 g4f2;1686;mateIn2 sacrifice smotheredMate;0
+YyaPx;2kr3r/pp2n1pp/2nq1p2/3pp2b/8/1BNPPNQP/PPP3P1/R4RK1 w - - 5 14;g3g7 e7f5 c3b5 f5g7 b5d6 d8d6;2176;trappedPiece;0
+Z2QX9;8/pp6/3k1p2/2p1pPp1/1P2P1P1/2P1K3/P7/8 w - - 0 32;a2a4 c5b4 c3b4 a7a5 e3d3 a5b4 d3c4 b4b3 c4b3 d6c5 b3c3 b7b6 c3b3 c5d4;2387;endgame quietMove;0
+Z5f0D;8/6k1/P1R5/6Kp/6p1/6r1/8/8 b - - 1 44;g3a3 c6c7 g7f8 a6a7;1570;advancedPawn endgame;0
+Z7srO;r2qk1nr/pp2bpp1/4p2p/2ppP2P/3n1PP1/2N5/PPPP4/R1BQKB1R w KQkq - 3 13;c3b5 e7h4 h1h4 d8h4;1314;mateIn2;1
+Z81hg;5rk1/pb2q1pp/1pp5/2bnnpP1/3p3P/1Q1P2N1/PP1BPPB1/R3K2R w KQ - 0 18;d2f4 e5d3 b3d3 d5f4;1712;pin;0
+Z8Gfn;r5k1/ppp3pp/4p3/3pP1q1/4n3/2P1PQ2/PP1N2PP/5RK1 b - - 2 16;e4d2 f3f7 g8h8 f7f8 a8f8 f1f8;1153;backRankMate endgame mateIn3 sacrifice;0
+ZB4A1;4k2r/q2pnpp1/3Qp3/1pp1P2p/3nP2P/6P1/1PP2PB1/3RN1K1 w k - 1 20;c2c3 e7c8 c3d4 c8d6;1786;trappedPiece;0
+ZBriv;r3k2r/pp1n1pp1/1qp1pn1p/5b2/2B5/P1NP1NP1/1PP2RPP/R2Q2K1 b kq - 2 14;b6b2 c3a4 b2a1 d1a1;1399;trappedPiece;0
+ZEdiw;5r1k/8/6Qp/p4p2/P2bp1n1/4q1P1/6BP/1R3R1K w - - 3 37;b1b7 e3g1 f1g1 g4f2;1508;mateIn2 sacrifice smotheredMate;0
+ZL1LK;2rq3k/pp2b1p1/7p/2P3n1/8/1PN1Q3/P1P3PP/2R2NK1 w - - 1 23;c1d1 d8d1 c3d1 e7c5 e3c5 c8c5;1656;pin sacrifice;1
+ZNQbR;r2q1br1/pp1kpQ2/2np3p/2pN2p1/5N2/P7/1PbP1PPP/R1B1K2R b KQ - 1 13;g8g7 f7e6 d7e8 d5f6;1556;mateIn2 pin;0
+ZOLhk;rn1q3r/1pk3pp/1bp5/4N3/P1BPn1b1/B1p5/6PP/RN1Q1RK1 w - - 1 18;d1g4 d8d4 g1h1 d4g1 f1g1 e4f2;2179;mateIn3 sacrifice smotheredMate;0
+ZZMwL;1k6/1P1n1pq1/1p1P3p/p1p5/3Pr3/5p2/P4PrP/1RQ1R2K w - - 0 31;e1e4 g2h2 h1h2 g7g2;1468;attraction endgame mateIn2 sacrifice;1
+Zr1on;1r3k2/3QNpp1/8/pP5p/Pb1pP3/3P2P1/5P1q/4RK2 w - - 4 33;e7c6 h2h1 f1e2 h1e1;1122;endgame skewer;0
+Zsrgf;8/2b2pk1/5N1p/4PK2/6R1/6P1/4r3/8 b - - 5 50;g7f8 g4g8 f8e7 g8e8;1665;endgame mateIn2;1
+ZuF6W;5rk1/1p4pR/p4pP1/2p5/5R2/r7/6PK/8 b - - 3 31;f8e8 f4h4 g8f8 h7h8 f8e7 h4e4;1622;endgame quietMove;1
+Zux8D;8/6k1/p4p2/4r1p1/7P/prNp4/6Q1/2K3R1 w - - 0 35;c3a4 e5e2 g2e2 d3e2;1618;advancedPawn endgame;0
+ZyNh4;7r/2R1p1k1/3P1p1r/4p2q/4P1p1/P5P1/1P3PQ1/2R3K1 w - - 1 34;c7e7 g7g6 g1f1 h5h1 g2h1 h6h1 f1e2 h1c1;1287;endgame skewer;0
+a5DUX;8/1R4p1/PK3pk1/3rp3/P6p/8/8/8 b - - 3 51;d5d8 a6a7 h4h3 b7b8 h3h2 b8d8 h2h1q a7a8q;2206;advancedPawn endgame;0
+a9DIm;5k2/p4p1p/1p4p1/4Q3/2P1B3/3PK1P1/7P/4q3 w - - 7 31;e3d4 e1g1 d4c3 g1a1 c3b3 a1e5;2103;endgame skewer;0
+aEnkm;r3k1nr/ppp2ppp/2np2q1/4p1B1/P1B1P3/2P2Q1P/1PP2PP1/R4RK1 b kq - 0 10;g6g5 f3f7 e8d8 f7f8 d8d7 f8a8;1266;skewer;0
+aFnAa;3r2k1/4q1p1/p1pr1p1p/2R1pP2/1P6/P2P1Q1P/6P1/3R3K w - - 1 30;c5c6 e5e4 f3e4 e7e4 d3e4 d6d1;1683;endgame;1
+aH2Lv;6k1/p4pp1/1p6/2p1p1b1/4q2p/P1P1P1BP/1P1Q1PP1/6K1 w - - 0 29;g3h2 e4b1 d2c1 b1c1;852;backRankMate endgame mateIn2;0
+aPrIA;3r4/p2PB1kp/5rp1/4N3/8/8/PP3PPP/n5K1 b - - 1 26;d8d7 e7f6 g7f6 e5d7;1326;attraction endgame;0
+aWMUZ;4kb1r/1Qp1pppp/1p2q3/4n3/3r4/5N2/PPPP1PPP/R1B1K2R w KQk - 2 12;f3d4 e5d3 e1d1 d3f2;1983;deflection doubleCheck mateIn2;0
+aaX2C;3r1r1k/7p/p2b4/1p1P1p2/5P1q/2P1BN2/PP2K2P/R3R3 b - - 0 28;h4h3 e3d4 h8g8 e1g1 h3g4 h2h3;2362;pin;0
+ajOBC;5rk1/1pp2ppp/pb1r1q2/8/4P1Q1/2N5/PPP2PPP/R1B2RK1 w - - 3 13;f1e1 f6f2 g1h1 f2e1;1032;backRankMate fork mateIn2;0
+akCH3;5rk1/1p2qppN/p2pp3/8/P2PPn2/7P/1P1Q1P2/2R3K1 w - - 0 24;h7f8 e7g5 g1f1 g5g2 f1e1 g2g1;1392;endgame mateIn3;0
+axfTB;8/5pk1/4p1p1/3pP1Pp/7r/8/3QK3/8 w - - 0 72;d2e3 h4e4 e3e4 d5e4;1290;endgame pin;1
+b49Ox;8/p7/kp4p1/2p1N3/P2b1PK1/1P6/8/8 b - - 0 50;d4e5 f4e5 a6b7 g4g5;1391;endgame;1
+b5Jpe;2r3k1/2q2pp1/1p6/p2pN2r/8/5QPp/PP3P1P/1K2R3 w - - 2 26;f3h5 c7c2 b1a1 c2c1 e1c1 c8c1;1130;backRankMate endgame mateIn3 sacrifice;0
+b9Wdi;8/7p/1N4pB/8/7P/1k1p1P2/1P2bKP1/8 w - - 10 43;h6g7 d3d2 f2e2 b3c2 b6c4 d2d1q;1969;advancedPawn endgame sacrifice;0
+bCorK;4r3/1p1knR2/p7/2RpB1pp/P2P4/2P5/1q4PK/8 b - - 3 32;d7e6 f7f6 e6d7 f6d6;1926;endgame mateIn2;0
+bDK3R;1R5N/1p1krp2/1b6/pP6/2R5/6PK/5r1P/8 b - - 3 38;d7e6 c4e4 e6d6 e4e7 d6e7 b8b7;1574;attraction endgame;1
+bEuRZ;2QR4/5pk1/3p2p1/1P2p3/4Pr2/2PP4/8/3K1q2 w - - 2 40;d1c2 f4f2 c2b3 f1b1 b3c4 b1a2 c4b4 f2b2;1380;endgame;1
+bFVi5;2r2rk1/3bbpp1/p2p1n1p/qp1Np3/4P3/P2P3P/BP1Q1PPB/3R1RK1 b - - 4 18;a5d2 d5e7 g8h7 d1d2;1620;fork hangingPiece;1
+bMMQT;2r3k1/pRr2p1p/2p1p1p1/2p1q3/8/PQ1PP1P1/5P1P/1R4K1 b - - 5 25;e5d5 b7c7 c8c7 b3b8 g8g7 b8c7;1404;attraction endgame fork;0
+bQga1;2bqkb1r/r2n1p1p/p1Q3p1/1p1p4/3PnP2/BP2PN2/4B1PP/RN3RK1 w k - 6 16;c6d5 c8b7 d5e4 b7e4;1509;trappedPiece;0
+bW8H7;8/8/2p5/1p1p1p1k/1P1P1Ppp/2P4P/3nNKP1/8 w - - 0 48;e2g1 d2e4 f2e1 e4c3;1548;endgame;1
+bWckh;1r1r2k1/p2n1p1p/b1p1p1p1/4q3/4N1PQ/P2B1P1P/1PP5/2KR3R w - - 5 23;b2b3 a6d3 d1d3 e5a1 c1d2 a1h1;1870;skewer;0
+bWyPE;4r1k1/2pRbppp/p1p5/8/8/1B5P/PPP2PK1/8 b - - 1 22;e7d6 b3f7 g8f8 f7e8 f8e8 d7g7;1285;discoveredAttack endgame fork;0
+bXVH5;r4rk1/ppp3pp/2pq4/4N3/8/3P1R1b/PPP1K2P/RNQ5 w - - 3 18;f3h3 d6e5 c1e3 e5b2;1532;deflection hangingPiece pin;0
+bakdz;rr4k1/3bpp2/2p3p1/3p2Q1/4P3/qPN5/P1P3PP/R4RK1 w - - 0 23;e4d5 a3c5 g1h1 c5c3;1189;fork;1
+beDSY;r2q1rk1/ppp1ppbp/5np1/3Pp3/2P5/3BPQ2/PP3PPP/RN2K2R w KQ - 0 11;e1g1 e5e4 d3e4 f6e4 f3e4 g7b2;1161;fork;1
+bewdO;2r2Bk1/pp4bp/nq4p1/3p1b2/3P1N1Q/2P1p3/PP3PPP/2KR1B1R w - - 0 19;f8g7 c8c3 b2c3 b6b1;1206;mateIn2 sacrifice;1
+bkM3n;r2r2k1/3R1ppp/p3pbq1/1p6/8/P1P1BQ2/1P3PPP/3R2K1 b - - 2 21;d8d7 f3a8 f6d8 a8d8 d7d8 d1d8;1719;backRankMate hangingPiece mateIn3;0
+boNWI;r1bq1rk1/pppp2pp/1nn5/2b1Pp2/4Q3/2NB1N2/PPP2PPP/R1B1K2R w KQ f6 0 10;e5f6 f8e8 e1g1 e8e4;1396;pin;0
+briGJ;5r2/p5k1/1p4p1/2bP4/2P4Q/P3P2P/5rP1/4R2K w - - 5 39;e3e4 f2f1 e1f1 f8f1 h1h2 c5g1 h2g3 g1f2 g3g4 f2h4;1998;endgame skewer;0
+bt3ec;8/8/8/pK3k2/P7/8/8/8 b - - 5 65;f5e5 b5a5 e5d6 a5b6 d6d7 b6b7;1333;endgame;1
+buqQl;8/4qrk1/p2R4/5pp1/3Qp3/7P/P5P1/7K b - - 8 42;f7f6 d6d7 e7d7 d4d7;1376;endgame pin;1
+bx9uy;2b2r1k/2p3p1/2p1Pp1p/p1qp1P2/6RQ/2N4R/PrP3PP/7K b - - 3 23;c5c3 h4h6 g7h6 h3h6;1329;mateIn2 sacrifice;1
+bz84D;r3r1k1/1p3pp1/2p2n2/3p1Q1p/7P/qp1PP2B/P1PN4/1K1R2R1 w - - 0 21;f5f6 a3a2 b1c1 a2c2;1563;mateIn2;1
+bzCJe;8/p7/1p1kp1N1/2pp4/5P2/1BP5/PP5q/1K4R1 w - - 1 38;g1e1 h2g3 e1d1 g3g6;1930;endgame fork;0
+c0UUP;r1b2rk1/3p1ppp/p7/1p2n3/1Q2P3/1B1P4/PqP3PP/R4R1K b - - 1 20;e5c6 b3f7 f8f7 b4b2;1145;discoveredAttack;0
+c4VAm;r1b1qk2/p1p2ppp/2N5/8/4n3/8/PPP2PPP/R2QKB1R w KQ - 1 13;c6d4 e4c3 f1e2 c3d1;1150;discoveredAttack pin;1
+cDh9j;8/8/4k3/2p1n1K1/2P1P3/6Bp/8/8 w - - 2 57;g5h4 h3h2 g3h2 e5f3 h4g3 f3h2 g3h2 e6e5;1935;advancedPawn endgame fork;0
+cFAgO;2r2r1k/1p1b1p2/pq2pP2/3p4/1b1P2p1/2N1B3/PP2QP1P/2R2RK1 w - - 0 21;e2g4 f8g8 e3g5 g8g5 g4g5 c8g8;1529;pin sacrifice;1
+cRJ72;8/4b3/1p3p1B/1Pk1pP2/2P5/2K5/8/8 b - - 2 53;e7d8 h6f8 d8e7 f8e7;1399;endgame mateIn2;1
+cWyz0;r5k1/5ppp/8/8/2RpP3/1r3P2/6PP/4K2R w K - 0 24;c4d4 b3b1 e1f2 b1h1;1931;endgame skewer;0
+cdZLE;8/pb6/1p1k3p/6b1/2P5/1P1K4/PB2B3/8 w - - 7 40;d3d4 g5f6 d4d3 f6b2;905;endgame skewer;0
+cfVmD;rnbq1r1k/pp2b1pp/8/4Np2/2BPp3/1Q6/PP3PPP/R1B1K2R b KQ - 3 13;d8d4 e5g6 h7g6 b3h3 e7h4 h3h4;1839;mateIn3 sacrifice;0
+cnBkJ;8/8/8/2p5/5p2/1Pk1bK1N/7P/8 w - - 1 61;h3f4 e3f4 f3f4 c3b3 h2h4 c5c4 h4h5 c4c3 h5h6 c3c2 f4f5 c2c1q;1201;advancedPawn endgame quietMove;0
+cqrlv;r2qk1nr/ppp2p1p/2nbb1p1/3Np3/2P1P3/5Q2/PPP1NPPP/R1B1K2R b KQkq - 4 9;g8e7 d5f6 e8f8 c1h6;1258;mateIn2;1
+ctql8;2krr3/ppp4p/6p1/2b1Qp2/6bq/1BP4N/PPK3PP/RNB2R2 w - - 1 18;e5c5 g4d1 f1d1 h4e4 d1d3 e4d3;2220;mateIn3 sacrifice;0
+cvVBK;1k3r2/1ppRN3/p3P1pp/8/6Pn/7P/PPr5/4R1K1 w - - 0 26;e1f1 c2g2 g1h1 f8f1;1188;deflection endgame mateIn2;0
+cwSKB;r1b1kb1r/pp2pp1p/nqp2np1/3p4/3P1B2/P1N1P3/1PP2PPP/R2QKBNR b KQkq - 0 7;b6b2 c3a4 b2a1 d1a1;1349;trappedPiece;0
+d4daW;r2q2kr/1p3p1p/5nRQ/p3p3/1bBpP3/3P1P2/PPP1N2P/2K4R b - - 0 17;h7g6 h6g6 g8f8 g6f7;1446;mateIn2 pin;0
+d9T0M;r1r2b2/5p1k/7p/p3pP2/2qNN1Q1/7P/5PP1/3R2K1 b - - 3 31;a8a6 d4e6 a6e6 f5e6 c4e6 e4f6 e6f6 g4c8;2183;deflection skewer;0
+dEkZw;6k1/p1P2p1p/1p4p1/1P6/3b1P2/B5Pb/3r1P1P/1R4KB w - - 1 28;b1f1 d4f2 f1f2 d2d1 f2f1 d1f1;1626;endgame mateIn3 sacrifice;0
+dKfM9;8/5k1b/2P2p2/2P4P/1b5R/p1n3N1/P4PP1/R1K1r3 w - - 0 31;c1d2 c3b1;2064;doubleCheck mateIn1;0
+dRh4b;1k1r3r/pp1qb1pp/2p2n2/3Pp3/N7/3QB3/PPP2PPP/2KR3R b - - 0 16;d7d5 e3a7 b8a7 d3e3 a7b8 d1d5;1504;attraction discoveredAttack sacrifice;0
+dSctZ;4q1k1/pQ4pp/4pn2/3pNp2/3P4/4PP2/5KPP/8 b - - 7 38;e8a4 b7f7 g8h8 f7f8 f6g8 e5f7;1395;endgame mateIn3 smotheredMate;0
+dX04a;r5k1/6p1/4Nn2/rRp5/p1P1p2p/4P2P/PP2B1P1/2K5 w - - 6 43;e6c5 a5b5 c4b5 a8c8;1316;endgame pin;0
+dY6XP;3r3k/1R1P3p/5qp1/2p5/2Qbpp2/6P1/5P1P/3R2K1 w - - 0 36;c4d5 f4g3 h2g3 f6f2;1619;discoveredAttack endgame pin;0
+dgSuJ;8/8/4Nkp1/5p1p/1R2nP1P/6PK/2r5/8 w - - 4 53;e6g5 e4f2 h3g2 f2d3 g2f3 d3b4;1381;discoveredAttack endgame;1
+doKru;1R6/8/7P/3r4/2k3K1/1p6/8/8 b - - 4 53;d5b5 b8b5 c4b5 h6h7 b5a4 h7h8q;1159;advancedPawn endgame;0
+dvJ7L;r1b1k2r/pppp1ppp/4q3/4n3/1bP5/2N5/PP1BPPPP/R2QKB1R w KQkq - 0 10;c3d5 e5d3;1523;mateIn1 pin smotheredMate;0
+dzSFQ;r1bq1r1k/pp1p1pp1/1b2pN1p/4nnB1/2B4N/7Q/PP3PPP/R4RK1 b - - 1 14;g7f6 h4f5 e6f5 h3h6;1686;discoveredAttack pin;0
+e6A3E;r4rk1/6p1/p1pb3p/3p4/P6q/2PQ1p1b/1P3P1P/R1BBRNK1 w - - 2 22;f1g3 d6g3 h2g3 h4g3 f2g3 f3f2 g1h2 f2e1q;2106;advancedPawn fork sacrifice;0
+e6lzp;1k5r/pp6/2np1n2/8/3PpN2/2P1B3/qP3PQ1/2KR4 w - - 0 27;g2g7 a2a1 c1c2 c6b4 c3b4 h8c8 c2d2 a1b2 d2e1 c8g8 g7g8 f6g8;2308;deflection sacrifice;0
+e76XI;2r3k1/5ppp/4p3/3p2q1/1B3R2/4P1nP/P5B1/3Q2K1 w - - 3 27;a2a3 c8c1 d1c1 g3e2 g1h1 e2c1;1445;attraction fork pin sacrifice;0
+e9O1p;r4rk1/1pp3pp/p2p4/3Pp3/1PP5/P2P2pP/3QBq1N/2R1R2K w - - 0 21;h2g4 g3g2 h1h2 g2g1q;1368;advancedPawn doubleCheck mateIn2;0
+eE4ky;5r2/pp1b1kp1/1n1Qp3/3p4/4pN2/2B3q1/PPP5/1K3R2 b - - 1 25;f7g8 d6f8 g8f8 f4g6 f8g8 g6e7 g8h8 f1h1 g3h2 h1h2;2215;attraction doubleCheck sacrifice;0
+eHlCc;r4rk1/p2n1pp1/1pb1p2p/2pn2PP/P2pN2q/3P4/1PPBQPB1/R3R1K1 b - - 0 26;h6g5 d2g5 d5f4 g5h4 f4e2 e1e2;1443;trappedPiece;0
+eI4vf;r4rk1/p1p2pp1/2Qb1q1p/8/2P5/2P1B2P/PP3PP1/R4RK1 w - - 3 19;e3d4 d6h2 g1h2 f6c6;1136;discoveredAttack;1
+eMEdu;r1b2rk1/p3nppp/2p1p3/4q1N1/3p2Q1/3B4/PPP3PP/R4R1K b - - 1 16;h7h6 d3h7 g8h8 g5f7 f8f7 f1f7 h8h7 f7e7;2020;deflection fork;0
+eONQR;r1b2rk1/pp2q1b1/2p1p1B1/3pN1P1/3P1n2/2N1Q3/PPP2PP1/2K4R b - - 0 19;e7g5 g6h7 g8h8 e5g6 g5g6 h7g6;1975;discoveredAttack fork;0
+eY5mW;2rq3r/1p1b1k2/p3p1pp/b2pPP2/1NnP4/2PB1Q2/P2B1P1P/2R2RK1 b - - 0 20;c4d2 f5g6 f7g8 f3f7;1497;doubleCheck mateIn2;0
+eY89i;8/5ppk/4nq1p/pR2p1rP/4P1P1/1PP2P2/P5Q1/4R1K1 w - - 1 38;b5a5 e6f4 g2d2 f6b6 g1h1 b6a5;1825;endgame fork;0
+egvxj;r6k/ppp3pp/8/3P4/2B3rP/2P1R2b/P6P/4R1K1 w - - 3 26;g1h1 h3g2 h1g1 g2d5;1317;discoveredAttack endgame;0
+ek19e;8/5Rp1/7p/r7/k1K5/8/8/8 b - - 0 57;g7g5 f7f1 a4a3 f1a1 a3b2 a1a5;1671;endgame quietMove skewer;0
+elOvW;8/4kppp/8/QP6/2P1b1P1/1rr5/2K2P1P/4R3 w - - 3 28;c2d2 c3c2 d2d1 b3b1;1375;endgame mateIn2;1
+eoS49;7k/2Q3p1/7p/p7/3b2n1/P3q1B1/1PP3PP/3R3K w - - 2 33;c7f4 e3f4 g3f4 g4f2 h1g1 f2d1;1567;discoveredAttack endgame fork;0
+es37A;8/4R3/1P6/3p4/P7/3k3P/2r1p1PK/8 w - - 1 37;b6b7 c2b2 a4a5 b2b7 e7b7 e2e1q;1629;advancedPawn deflection endgame;0
+f6v4H;Q7/1K3p2/2q2P1p/2k3p1/6P1/2P4P/8/8 w - - 7 58;b7a7 c6b6;1424;endgame mateIn1;0
+f80pY;r1b1k2r/pp1p1ppp/3P4/q1pn2B1/1n6/2N5/P1P1PPPP/1R1QKB1R w Kkq - 3 13;c3d5 b4d3;1249;doubleCheck mateIn1;0
+fBLMs;6r1/8/p7/1p2kp1p/7P/3R3K/P1pP2r1/4R3 b - - 1 43;e5f4 d3d4 f4f3 e1e3 f3f2 d4f4 f2g1 e3e1;1645;endgame;1
+fPmVW;4R3/1r5p/1p2p1p1/p1p1k3/P1PbP1B1/1P5P/6P1/5K2 b - - 9 33;e5e4 g4f3 e4d3 f3b7;1674;endgame skewer;0
+fRQ41;r6r/ppRbk1b1/3p2n1/1N1Pp3/1P2Pp1q/3N1PnP/P4BBK/R2Q4 w - - 6 29;d1a4 h4h3 g2h3 h8h3 h2g1 h3h1 g1g2 g6h4;1727;sacrifice;0
+fWC97;8/2k2ppp/2P5/1K6/6P1/8/8/8 b - - 0 45;g7g6 g4g5 c7d6 b5b6;1442;endgame quietMove;0
+fgm8P;8/6kp/2p3p1/2Ppp3/P5P1/1p3P1P/1Rb5/7K w - - 2 44;a4a5 d5d4 a5a6 d4d3 a6a7 d3d2;1606;advancedPawn endgame quietMove;0
+fgzDB;8/1k6/4p1p1/1PKpP3/6P1/8/8/8 w - - 1 62;b5b6 g6g5 c5d6 d5d4 d6e6 d4d3 e6f6 d3d2 e5e6 d2d1q;1925;advancedPawn endgame quietMove;0
+fhQjg;6R1/8/7P/8/8/5k2/r5p1/6K1 w - - 0 71;h6h7 a2a1 g1h2 a1h1;1319;endgame mateIn2;0
+fsyWX;5rk1/p4pp1/2p5/3bQN2/3P4/1P6/P1P2q2/2K1R3 b - - 1 32;f7f6 f5e7 g8f7 e5h5 g7g6 h5g6;2004;endgame mateIn3;0
+fvrtL;8/1q5k/2b1p1r1/4Qp1p/1p1Pp2R/2p1P1B1/PP4PP/6K1 b - - 1 33;c3b2 h4h5 g6h6 h5h6 h7h6 e5e6;2176;attraction endgame;0
+fvyPs;r3k2r/ppp2ppp/2n2q2/1Bb5/4Q3/8/PPPP1PPP/RNB3K1 b kq - 0 10;f6e7 b5c6 b7c6 e4c6 e8d8 c6a8 d8d7 a8d5;1851;fork;0
+fwpDc;rn4qk/pp2p1b1/2p4p/3pPrPQ/3P1p2/2NP4/PP3PP1/R1B2RK1 w - - 1 19;h5g6 f5g5 g6g5 h6g5;1155;trappedPiece;0
+g0Z7V;r2qr1k1/5p2/1p1bpn1Q/1b1p2N1/p2P4/2P5/PPB2PPP/R3K2R b KQ - 2 19;e6e5 c2h7 f6h7 h6h7 g8f8 h7f7;1332;mateIn3;1
+g0cwA;r4k1r/p5pp/4p3/7q/6n1/2P1B3/P2NQPPb/R3R2K w - - 2 24;e3c5 h2d6 h1g1 h5h2 g1f1 h2h1;1706;discoveredAttack mateIn3;0
+gEd9O;3r2k1/p2r1pp1/3q3p/R7/3P4/P2Q4/6PP/3R2K1 w - - 2 32;d4d5 d6b6 g1h1 b6a5;1224;endgame fork;0
+gFsNq;r1bq1rk1/1pp2pp1/2np3B/2p4Q/2B5/8/PPP2PPP/R3R1K1 b - - 0 14;g7h6 h5g6 g8h8 g6h6;1930;pin;0
+gHOKd;5k2/6p1/6p1/3RP3/pr3q2/8/QP3KP1/7R w - - 0 33;f2g1 f4e3 g1f1 b4f4;1955;endgame mateIn2;0
+gN4io;5rk1/p5p1/1pn1b1np/2p1Pp2/2P5/PP2BNbP/6R1/1N3B1K b - - 1 22;g3f4 g2g6 f4e3 g6e6 c6d4 f3d4;1351;hangingPiece;0
+gNeiU;8/6pk/1p6/2p3Pp/4bPq1/P1Q1P3/1P2KR2/8 w - - 12 40;e2f1 g4d1 c3e1 e4d3 f2e2 d3e2;1554;endgame;1
+gRzrw;4q2k/6r1/p7/1p2n3/2pQ4/2P5/PP5P/5R1K b - - 14 45;e8g6 f1f8 h8h7 d4h4 g6h6 f8h8 h7h8 h4h6;1585;attraction deflection endgame;0
+gSvJ5;r1bq3r/ppp2kpp/3p4/2bPp3/2P1P3/2N1BNn1/PP3QP1/R3KB2 b Q - 3 13;c5e3 f3e5 f7g8 f2f7;1847;doubleCheck mateIn2;0
+gTIu8;7r/7P/R4p2/4k3/2K1P3/3P4/1r6/7R w - - 2 51;h1h6 h8c8 a6c6 c8c6;1159;endgame mateIn2;0
+gU9c1;8/4B3/p7/8/kP3p1p/P5p1/6K1/8 w - - 2 55;g2f3 h4h3 e7g5 h3h2 f3g2 f4f3;1539;advancedPawn endgame;1
+gXq4x;5r1k/1p3rb1/2p1Q2q/8/2P1p3/1P3p1R/7P/6RK b - - 1 41;f3f2 h3h6 g7h6 e6h6 f7h7 h6f8;1425;deflection mateIn3;1
+gYgH6;r7/2q2pk1/ppb1pNpp/4P3/2PQB3/bP5P/5PP1/4R1K1 b - - 3 25;a8d8 e4c6 d8d4 f6e8 g7g8 e8c7;1768;fork sacrifice;0
+gbrFa;8/p4p2/4k1pp/1P6/P2RKP2/r5P1/7P/8 w - - 7 40;g3g4 f7f5 g4f5 g6f5;986;endgame mateIn2;0
+gfowI;2b1k3/8/p3p1p1/5p2/3B2n1/1P1P2q1/2P3Br/R2QR1K1 w - - 0 29;d1f3 h2h1 g1h1 g3h2;1539;attraction mateIn2 pin sacrifice;0
+ghoGP;3r2k1/1q3p2/p1Rp1np1/3Pp3/4PbP1/1P1B1P2/P4Q2/3R2K1 w - - 3 27;f2b6 b7b6 c6b6 f4e3 g1f1 e3b6;1300;attraction fork;0
+hABxV;8/8/8/2PK1pk1/5R2/3r4/8/8 w - - 0 84;d5e5 d3e3 e5d4 g5f4;1370;deflection endgame;0
+hDooC;r4rk1/pp3pbp/2ppbqp1/8/2P1P1nn/1PN2N2/PB1QBPPP/1R1R2K1 w - - 1 15;f3h4 f6f2 g1h1 f2h4;1218;fork;0
+hWFw0;2kr4/pp3Q2/3p4/3pp2p/3PP2q/3P1P2/PP6/R5K1 b - - 0 27;d5e4 a1c1 c8b8 f7c7 b8a8 c7c8 d8c8 c1c8;1435;backRankMate endgame sacrifice;0
+hZXcG;2r3k1/1b4b1/p3PnBB/1p1q4/7Q/P7/1P4RP/6RK w - - 1 32;h6g7 d5g2 g1g2 c8c1 h4e1 c1e1;1354;mateIn3 pin sacrifice;0
+hbB5w;q7/5kp1/2r2p1p/1R2b3/3p2P1/P2Q3P/8/4R2K w - - 1 44;e1b1 c6c1;1942;doubleCheck endgame mateIn1;0
+hcI46;3rr1k1/1pq3p1/2p1n1RP/p7/3p4/1Q2P3/PPP2P2/2K4R b - - 1 24;c7f7 g6g7 f7g7 h6g7;1985;advancedPawn pin;0
+hhROT;8/1p1r1k2/1R4p1/1P2n2p/8/4B1PP/5PK1/8 w - - 1 38;e3f4 e5c4 b6c6 b7c6;1446;endgame trappedPiece;1
+hmLgc;7k/1p3p1p/5p2/q7/8/4P3/2rrQPPP/3RK2R w K - 0 24;d1d2 c2c1 e2d1 c1d1 e1d1 a5a1 d1e2 a1h1;1437;attraction endgame pin skewer;0
+hpCKF;5k2/p1p2p1p/2p5/P5p1/1P1n1rP1/4N2P/3R2K1/8 b - - 0 33;f8e7 d2d4 f4d4 e3f5 e7e6 f5d4;1421;attraction endgame fork sacrifice;1
+hr5se;r1b2rk1/pp5p/4pBR1/3q4/7Q/2P5/PP3P1P/RN2K3 b Q - 0 21;h7g6 h4h8 g8f7 h8g7 f7e8 g7e7;991;mateIn3;0
+hz7b0;r3kb1r/2p1pppp/p4n2/1p1Nq3/P1p1P3/1P3Q2/5PPP/3RKB1R b Kkq - 0 12;c7c6 f3f5 e5d6 d5f6 e7f6 d1d6;2511;discoveredAttack;0
+hzkoE;6k1/pp4pp/2p5/3bN3/1q1P2PP/4PQ2/7K/4R3 w - - 3 33;f3f5 b4d2 h2g3 d2e1;2044;endgame fork;0
+i1US2;8/8/8/8/pP2k1pP/P1P3P1/b1K5/8 b - b3 0 40;a4b3 c2b2 e4f3 h4h5 f3g3 h5h6;1340;endgame quietMove;0
+i9fCO;8/7p/8/4p2P/1pk1Pp2/5P2/1PK5/8 w - - 0 46;b2b3 c4d4 c2d2 h7h6 d2e2 d4c3;1293;endgame quietMove;0
+iAmYo;8/p7/2P2k2/3Rp3/4P1p1/3p3r/3K4/8 b - - 0 44;g4g3 c6c7 h3h8 d5d8;1587;advancedPawn endgame;0
+iF6qV;6k1/1bp2p1p/1p1p2p1/1N6/1NP1r3/2b3P1/5P2/1R3QKq w - - 2 27;g1h1 e4h4 h1g1 h4h1;1477;doubleCheck mateIn2;0
+iK0TV;8/8/2r1p1R1/PkB2p2/1P3PbP/4K3/8/8 w - - 1 44;e3d4 e6e5 d4e5 c6g6;1283;discoveredAttack endgame;0
+iKlh3;8/8/4p3/3p4/6k1/1B6/PPP4p/1K1R2r1 w - - 0 43;d1g1 h2g1q;967;advancedPawn backRankMate endgame mateIn1;0
+iLKmw;r4r1b/5p1k/3p1P1N/n3p1PQ/pp2q3/4B2P/PP6/1K1R3R w - - 0 28;b1a1 a5b3 a2b3 a4b3 e3a7 a8a7;1376;discoveredAttack mateIn3 sacrifice;0
+iQJEL;r1bq4/p1pp1k2/1bp3p1/4Qp2/3Pn3/8/PPP2PPP/RNB1R1K1 w - - 3 13;f2f3 d7d6 e5f4 b6d4 c1e3 g6g5 f4e4 f5e4;2294;trappedPiece;0
+iS9Kd;2bR1rk1/4rppp/p1B1p3/1pp1P3/5P2/8/PP3P1P/3R2K1 b - - 1 22;e7c7 d8f8 g8f8 d1d8 f8e7 d8e8;1176;attraction endgame mateIn3;0
+iWzpo;8/4b2p/1p1kP3/3P1p2/p1KN3P/8/8/8 b - - 1 39;f5f4 d4f5 d6c7 f5e7 f4f3 e7f5 f3f2 f5e3;2012;deflection endgame quietMove;0
+igTvP;8/8/3k3p/4p2P/2K1P3/8/1p1N4/b7 b - - 0 49;d6e6 d2b1 e6d6 c4b5 d6c7 b5c5;2168;endgame quietMove;0
+ikDls;r1bq1rk1/pp1p2pp/4n3/2bQPp2/2P5/P1NB4/5PPP/R1B1K2R w KQ - 2 15;c3a4 d8a5 c1d2 a5a4;1293;fork;1
+iolWP;8/5k2/R7/3K3r/P7/8/8/8 w - - 3 83;d5d6 h5h6 d6c5 h6a6 c5b5 a6a8;1388;endgame skewer;0
+ivFFh;r5r1/pppn3p/3p4/6P1/3b1N1k/7R/PPb3K1/5R2 b - - 1 30;h4g5 f4e6 g5g6 h3g3 g6h6 f1h1;2065;mateIn3;0
+ivMlD;8/7k/6p1/b1B5/b7/1p1B4/1P1pKP2/8 b - - 5 61;a5c3 b2c3 d2d1q e2d1;1262;endgame hangingPiece;0
+iwIwW;r1bqkb1r/pp2np1p/2npp1p1/1Bp1P3/4NP2/5N2/PPPP2PP/R1BQK2R b KQkq - 1 7;d6e5 e4f6;1136;mateIn1;0
+ixrh3;r4rk1/pp2ppbp/6p1/2PPn3/4PB2/Q1N5/PP1KBq1P/2R4R w - - 0 17;h1f1 e5c4 d2d1 f2d4 d1e1 c4a3;2160;pin;0
+j1XNT;8/p3rk2/5Qp1/4P3/2pq4/P5P1/6KP/8 b - - 1 37;f7e8 f6h8 e8f7 e5e6 f7e6 h8d4;1810;discoveredAttack endgame;0
+jF4r7;8/bP3p2/1p6/8/2N5/4kP2/8/3K4 b - - 2 52;e3f3 c4e5 f3e4 e5c6 a7b8 c6b8;2071;endgame trappedPiece;0
+jGP9z;5rk1/6p1/1p2p1Bp/4P3/2p2qP1/8/P5QK/7R w - - 0 33;h2h3 f4e3 g2g3 f8f3;1307;endgame pin;0
+jJROX;8/6pk/p4p2/3N1Pq1/P3Q2p/4PR1P/1r1r2PK/6R1 w - - 6 40;f3f4 g5g3 h2h1 g3h3 g2h3 d2h2;1753;deflection mateIn3 sacrifice;0
+jPY2Y;4q3/4P3/8/2pk3P/8/1p6/1P2R1P1/4K3 b - - 0 50;d5d6 h5h6 c5c4 h6h7 c4c3 h7h8q e8h8 e7e8q;2176;advancedPawn endgame;0
+jSE3d;r5k1/pQ4pp/1n4q1/2p5/2Pp4/3P4/1B4PP/5RK1 b - - 7 30;g6d3 b7f7 g8h8 f7f8 a8f8 f1f8;1184;backRankMate endgame mateIn3 sacrifice;1
+jUSK4;3r1r2/4q3/1p1p3k/p1pQpp2/P1P2bB1/1P3R1P/4KPP1/7R b - - 1 33;f5g4 h3g4 h6g7 d5e4 f8h8 h1h8 d8h8 f3f4;2318;discoveredAttack;0
+jZ1Qw;8/1bq4k/8/1p1p1N2/2pP2P1/2P1Pp1P/r7/4R1QK w - - 0 38;e1f1 a2g2 g1g2 f3g2;1660;advancedPawn endgame trappedPiece;0
+jajla;r5k1/ppp2ppp/1q3n2/3P4/2n2r2/2Q3N1/PP2NPPP/2KR3R b - - 7 19;f6e4 c3c4 e4g3 e2f4;2087;hangingPiece;0
+jbwsR;4B3/pK6/P4kp1/2p5/2P5/7p/5b2/8 b - - 1 48;h3h2 e8c6 f6e5 b7a7;1352;endgame quietMove;0
+jnQjs;4Qrk1/pp4p1/8/3r4/4p1P1/8/PPP1Bq2/R1K4R w - - 2 28;e8g6 f2f4 c1b1 f4f1 h1f1 f8f1 e2d1 f1d1;2370;backRankMate sacrifice;0
+jpcne;r6k/p1R3bp/6p1/4p1r1/8/1QP2qB1/P4P1P/5RK1 b - - 0 22;e5e4 c7g7 h8g7 b3b7 g7h6 b7a8;1929;attraction fork sacrifice;0
+jsmMm;4b3/6p1/1p1k3p/pP1p1PP1/3K3P/8/1PB5/8 b - - 4 39;e8b5 f5f6 g7f6 g5h6;1757;deflection endgame;0
+jtLJ0;7k/7p/7B/P4p1Q/1P3b2/7P/2Br2K1/4r3 w - - 5 45;g2f3 e1f1;1396;endgame mateIn1;0
+jxz1g;2r1k2r/1p3ppp/p1nq4/3p4/6n1/P4N2/P2BB1PP/R2QK2R w KQk - 2 16;h2h3 d6g3 e1f1 g3f2;998;mateIn2;0
+kFHXb;r4r2/p3bpk1/4p1p1/2p1q3/4B3/7R/PPP1Q1PP/5R1K b - - 0 24;f8h8 f1f7 g7f7 e4g6 f7g6 e2e5;1779;attraction discoveredAttack sacrifice;0
+kMaS0;2R4k/p5b1/3pB2p/1p1Pq2P/6P1/8/P7/1K6 b - - 3 39;h8h7 e6f5 e5f5 g4f5;1319;endgame;0
+kTrJr;5R2/3P1ppk/Q6p/8/P3N2q/7n/1r3PP1/3R3K w - - 1 30;d7d8q h3f2 h1g1 h4h1;1374;doubleCheck fork mateIn2;0
+kU1pb;8/p2Q4/6pp/1P1p2p1/3rq1k1/6P1/5P1P/6K1 b - - 9 43;g4h5 d7h3 e4h4 g3h4;1356;endgame;1
+kYWqE;6rk/1b2Q1pp/5N2/5P2/p2p4/7n/P4qPP/5RRK w - - 5 40;e7b7 f2g1 f1g1 h3f2;1244;mateIn2 sacrifice smotheredMate;0
+kYcSk;2r3k1/5ppp/8/1q1p4/3P4/1PQ5/2P2PPP/R3R1K1 b - - 0 22;c8c3 a1a8 c3c8 a8c8 b5e8 e1e8;1197;backRankMate endgame mateIn3;0
+kdC3D;1k5r/ppB1qp2/4b2p/3r2p1/Q3R3/8/P4PPP/2R3K1 b - - 0 22;b8a8 a4a7 a8a7 e4a4 d5a5 a4a5;1448;attraction mateIn3 sacrifice;0
+kgRe6;7k/pRR3p1/5pbp/8/1P5P/5NB1/5PPK/1r1r4 w - - 5 30;h2h3 g6f5 h3h2 d1h1;1344;mateIn2;1
+kheWB;1q4k1/1r4Pp/p2p3B/3P4/3p3P/PPp5/2P5/1K1R2R1 w - - 1 33;g1f1 b7b3 b1a2 b3b2 a2a1 b2a2 a1a2 b8b2;1401;attraction endgame sacrifice;0
+klX33;4r3/1p2q2k/6p1/3Q3p/1P2p2P/4R1P1/6K1/8 b - - 3 35;e7b4 d5f7 h7h6 f7e8;1376;endgame fork;0
+kqp4o;8/8/2p5/R1P4p/5Pk1/P3Pp2/2r2P2/6K1 w - - 1 51;a5a8 g4h3 a8d8 c2c1 d8d1 c1d1;1573;endgame mateIn3;1
+kurFK;r1b2qk1/pp2n1p1/2n1pr1p/3pN3/NP1P4/P2B4/2Q2PPP/3R1RK1 b - - 3 18;c6d4 d3h7 g8h8 d1d4;1638;discoveredAttack;0
+kyCFc;5k2/3rp2p/2p5/5PKP/8/3PR3/8/8 b - - 0 46;f8g7 e3e7 d7e7 f5f6 g7f8 f6e7 f8e7 g5h6;1768;advancedPawn attraction endgame fork sacrifice;0
+l0Vnj;2r3k1/pp3pb1/1q4p1/4P2p/1P1n1Pn1/P1N5/1Q4BP/4RRK1 w - - 1 26;c3d5 d4e2 g1h1 b6g1 f1g1 g4f2;2024;doubleCheck mateIn3 sacrifice smotheredMate;0
+l7ENG;3r4/p2r4/2p3p1/1p3k2/4RPnP/1P2b1P1/P1P3K1/2B1R3 w - - 0 33;c1e3 f5e4 e3b6 e4f5;2067;endgame hangingPiece;0
+l7Lqd;8/7p/2r2pp1/1p6/pK1P1PP1/4P3/4R2P/1k6 b - - 2 42;c6c2 e2c2 b1c2 d4d5 a4a3 b4a3;1694;endgame quietMove;0
+lGR4m;5r1k/pp3Npp/4Q1n1/1P3p1b/5P2/q6P/6PK/5R2 b - - 4 30;h8g8 f7h6 g8h8 e6g8 f8g8 h6f7;1305;doubleCheck mateIn3 sacrifice smotheredMate;0
+lP1EM;rn3rk1/pp3p2/3pP2p/2p3p1/2P5/3BQ1B1/P3K1PP/q5NR b - - 0 17;f8e8 e6f7 g8f7 d3g6 f7g6 e3e8;1170;advancedPawn attraction deflection;0
+lXui4;r4qk1/1R5p/3p2p1/p1pP2Q1/2PnnN2/1P6/P5PP/5NK1 w - - 1 27;g5e7 d4e2 f4e2 f8f2 g1h1 f2f1 e2g1 e4f2;1643;deflection fork sacrifice smotheredMate;0
+lbs6i;1r1q1rk1/6pp/pp1NpPn1/7n/P3Q3/6R1/BP3PP1/4R1K1 b - - 0 28;h5g3 e4e6 g8h8 e6g8 f8g8 d6f7;2036;mateIn3 sacrifice smotheredMate;0
+leRvd;r3r1k1/5ppp/p5b1/1p6/6P1/1B1NR2P/PP1n1P2/R5K1 w - - 1 26;d3e5 e8e5 e3e5 d2f3 g1g2 f3e5;1276;attraction fork sacrifice;0
+lhnRJ;r2R3k/1p3Qbp/2p3pq/p4r2/P1B5/2P4P/1P3PP1/3R2K1 b - - 8 22;a8d8 d1d8 g7f8 f7g8;1517;mateIn2;1
+ljLPs;5rk1/p1q2p1p/1p2N1p1/2p5/2Qr4/1PR4P/P4PP1/4R1K1 b - - 0 26;f7e6 c4d4 c5d4 c3c7;2083;discoveredAttack endgame;0
+lnT17;r1b1kbnr/2Np1ppp/1p1q4/p3p3/1nB1P3/3PBQ2/PPP2PPP/R3K1NR b KQkq - 0 8;d6c7 f3f7 e8d8 f7f8;933;deflection mateIn2;0
+lsIy0;r3r1k1/p1p2p2/1pn2b2/3b2Bp/3Pq2P/1N3N2/PP1Q2P1/3R1RK1 b - - 0 22;f6g5 d2g5 e4g6 g5d5;1455;deflection;0
+lspBZ;6k1/5b1p/1p4p1/pPpP4/Pqn1N3/3Q1P2/2B3PP/2K5 w - - 6 34;e4c3 b4a3 c1d1 c4b2 d1d2 b2d3;1816;endgame fork;0
+ltdCU;2k3r1/ppp4p/2n5/1N5r/3P4/3Q2pP/PP3qP1/3RR2K w - - 3 24;e1e2 h5h3 g2h3 g3g2 h1h2 g2g1q;1424;advancedPawn doubleCheck mateIn3 sacrifice;0
+m1Lcu;8/8/8/k5rp/1R6/P7/1K6/8 w - - 10 53;b4b8 g5b5 b8b5 a5b5 b2c3 h5h4 c3d4 h4h3 d4e3 h3h2;1354;advancedPawn endgame quietMove;0
+m1kaz;8/8/6k1/r6p/P4R1K/8/8/8 b - - 0 39;a5f5 f4f5 g6f5 a4a5 f5e4 a5a6;1322;endgame quietMove;0
+m8YrX;1k6/1pp5/8/1q6/3P2p1/p3P1Pp/P1P2Q1P/2KRB2r w - - 0 37;e1c3 b5b1 c1b1 h1d1;1873;attraction deflection endgame mateIn2 sacrifice;0
+mJSpA;3k1r2/Q1p4p/1p1p4/6p1/3n2P1/2Nq3P/PP3PR1/4RK2 w - - 2 24;f1g1 d4f3 g1h1 f3e1;1008;fork;0
+mMg8G;1k2r3/1bp5/1p2BQ2/2qP3p/2P5/8/5PPP/R5K1 w - - 1 29;f6f7 e8f8 f7f8 c5f8;1398;endgame;1
+mQwI1;2r3kQ/pp1q1rb1/3ppnN1/2p5/3PB3/8/PPPB1P2/2K4R b - - 1 24;g7h8 h1h8 g8g7 d2h6;1189;mateIn2;1
+mVTWR;6k1/6pp/3N4/2B5/1P1p4/P3p3/3rr1PP/6RK w - - 0 32;d6c4 e2g2 g1g2 d2d1 g2g1 e3e2 c5d4 d1g1 d4g1 e2e1q;2141;advancedPawn endgame sacrifice;0
+mVpHt;6k1/p1Np1pp1/7p/2b2r2/2P5/5N1P/P5r1/R2K1R2 w - - 0 29;c7d5 f5f3 f1f3 g2g1 d1c2 g1a1;1463;sacrifice skewer;0
+mXHhX;r1bq1rk1/1pp2ppp/p3pb1B/4p3/1PPnN1Q1/P2B4/5PPP/R4RK1 b - - 3 14;b7b6 e4f6 d8f6 h6g5 f6f5 d3f5;1653;pin trappedPiece;0
+me5uJ;r4r2/ppp2p1k/3p2pp/5P2/4PR2/3P4/Pq4PQ/5RK1 b - - 1 24;h6h5 f5g6 f7g6 f4f8 a8f8 f1f8;1178;discoveredAttack endgame;1
+meEX4;2k1r3/ppp2Np1/6qp/2b1p3/7n/1QPP1P2/PP3P1P/RNB1RK2 w - - 8 18;f7e5 g6g2 f1e2 e8e5 e2d1 g2f3;2138;deflection;0
+mfdKo;r1b2rk1/ppp2pp1/3p3p/2bNn3/3qP3/1B4Q1/PPP2PPP/R4RK1 b - - 3 14;d4e4 d5f6 g8h8 f6e4;1589;pin;0
+moQvl;1Q6/4q3/3kpp1p/2pp3B/4b3/4P2P/6P1/6K1 b - - 11 43;d6c6 h5e8 e7e8 b8e8;1144;endgame;0
+mpmmR;8/8/k7/8/2N1p3/6p1/4K3/8 w - - 2 66;c4d2 g3g2 e2f2 e4e3 f2e3 g2g1q;1182;advancedPawn attraction deflection endgame;0
+mqzFu;r1r3k1/1Q3pp1/4p1p1/p1q5/1b6/6BP/5PP1/R2R2K1 b - - 2 26;c5c6 d1d8 c8d8 b7c6;1151;deflection;0
+mwgPZ;2r2rk1/2q1p3/3p2pp/1p1Pb3/3Q2b1/pP6/P1P5/BKR2BNR w - - 0 24;d4g4 c7c2 c1c2 f8f1 g4d1 f1d1 c2c1 d1c1;2088;deflection sacrifice;0
+n2SUq;r5k1/ppp2ppp/3p4/1P6/P2N4/4rBqP/8/RN1Q1K1R w - - 6 23;d4f5 e3f3 d1f3 g3f3;1101;fork;0
+nEjeY;8/pp3p2/4p2p/2P3p1/kP4P1/P2K3P/5P2/8 b - - 2 28;a4a3 b4b5 a3b4 c5c6 b7c6 b5c6 b4c5 c6c7;1735;advancedPawn endgame quietMove;0
+nFlic;rnbq1r2/pp3pbk/3p2p1/2P1p2p/4PP2/2N1Q2P/PPP1B1P1/2KR2NR w - - 0 12;f4e5 g7h6 e3h6 h7h6;1361;pin;0
+nMnTP;4r1k1/2p2ppp/b4n2/2B1P3/8/8/PqP2PPP/3QR1K1 b - - 0 20;e8e5 d1d8 f6e8 d8e8 e5e8 e1e8;1427;backRankMate mateIn3;0
+nNqSD;3r2k1/1bB3pp/p3Rp2/1pq5/8/P2B4/1P3PPP/4Q1K1 b - - 0 23;c5c7 e6e8 g8f7 e1e6;1269;endgame mateIn2;1
+nNwud;5rk1/R3Qppp/4p3/4P1r1/2Bq4/3n1P2/1P3P1P/5R1K b - - 2 24;d4f2 e7f7 f8f7 a7a8 f7f8 c4e6 g8h8 a8f8;1996;backRankMate deflection sacrifice;0
+nOfD4;5r1k/pQ4pp/8/8/8/1P6/r4qPP/2R3RK w - - 0 27;c1c8 f2g1 h1g1 a2a1 c8c1 a1c1;1460;attraction endgame mateIn3 sacrifice;0
+nQ5Ra;8/p7/5K2/7p/Pk6/7P/6P1/8 b - - 0 41;b4a4 g2g4 h5g4 h3g4 a7a5 g4g5 a4a3 g5g6 a3b2 g6g7 a5a4 g7g8q;1572;advancedPawn endgame quietMove;1
+nQUJ4;r4rk1/pp2bppp/4pn2/3pqb2/8/2PPB2P/PPBQ1PP1/RN3RK1 b - - 1 13;e7d6 f2f4 e5e3 d2e3;1750;trappedPiece;0
+nZoN9;8/4k3/R2b4/1Pp3pp/P6P/6N1/5PPK/2r5 w - - 2 39;h2h3 c1h1 g3h1 g5g4;1989;endgame mateIn2 sacrifice;0
+nZqzd;6k1/6q1/3R2p1/4n1Q1/2PpP2P/6N1/1r4PK/8 w - - 3 30;h4h5 e5f3 h2h3 f3g5;1216;endgame pin;1
+naCVK;8/8/1p1k3p/p4p1P/3K1P2/P7/1P6/8 b - - 0 44;b6b5 b2b3 d6c6 d4e5 c6c5 e5f5 b5b4 a3a4;1987;endgame quietMove;0
+nerJC;4r3/1p2Np1k/3P2pp/2Q5/1P2q3/7n/6RP/6RK w - - 0 35;c5d5 h3f2;1088;mateIn1 pin smotheredMate;0
+nfGiX;6k1/6qp/6p1/pB1bPp2/2pP1P1R/2P1K1PQ/r7/8 b - - 16 52;d5g2 b5c4 g8f8 h4h7 g2h3 h7g7;2210;deflection endgame fork trappedPiece;0
+ngAie;2k3rr/pppqb3/5n2/3pRb2/6pp/2NP1B1P/PPPN1PP1/R2Q2K1 w - - 0 17;e5f5 d7f5 c3d5 f6d5 f3g4 g8g4;1959;hangingPiece;0
+nn0JC;Qn3rk1/p1p2ppp/3b4/3p1B2/3P3q/2P2K1n/PP3P2/RNB2R2 w - - 0 15;f5h3 h4e4;2181;mateIn1;0
+nqhDd;8/7P/8/R1r2K2/1p4P1/1k6/p7/8 w - - 2 57;f5e4 c5a5 h7h8q a2a1q;1076;advancedPawn endgame hangingPiece;0
+nqsWT;7R/8/8/4p3/P1P3k1/1r5p/4K3/8 w - - 2 53;a4a5 h3h2 h8h2 b3b2 e2d3 b2h2;1950;advancedPawn endgame skewer;0
+nuKpN;r1bqkb1r/pp2nppp/3p1n2/1N1P4/1p6/5N2/P1P1QPPP/R1B1KB1R b KQkq - 1 9;c8d7 b5d6;935;mateIn1 pin smotheredMate;0
+nxjZq;6k1/p5p1/5p2/5b2/4P1K1/P2P1P1Q/1P3q2/8 w - - 0 40;g4f5 f2c5 f5e6 c5c8 e6d5 c8h3;1831;endgame skewer;0
+o5uwj;8/pp5p/2pp2pk/4p3/4P2N/1P4PQ/Pr3q1P/5N1K b - - 8 32;b2b1 h4f5 h6g5 h3h4;1153;doubleCheck endgame mateIn2;1
+o6Rfr;r2q1rk1/1p2bpp1/p2p3p/n4N2/3NP3/8/PPQ2PPP/R4RK1 b - - 0 18;a8c8 c2c8 d8c8 f5e7 g8h8 e7c8;1448;attraction fork;1
+o7YOe;r2q1rk1/pp1bbp1p/2n1p1pQ/4P3/3NBP2/5R2/PPP3PP/R5K1 b - - 3 15;c6d4 f3h3 e7h4 h3h4 d8h4 h6h4;1543;quietMove;0
+o87AV;2r3k1/p2Q3p/1p2p1p1/4Pp2/1P3P2/r5P1/4n2P/2R3K1 w - - 2 38;g1f1 c8c1 f1e2 a3a2 e2e3 c1c3 e3d4 a2d2 d4c3 d2d7;2108;endgame skewer;0
+oC5AD;5rk1/5p2/4p1pQ/1p6/1N2P3/P4PP1/1q2n1KP/R4R2 w - - 0 32;b4d3 e2f4 g2g1 b2g2;1187;doubleCheck mateIn2;0
+oCNnB;2kr2r1/p1q1bp2/1pp1pn2/3P3p/2P3p1/1P6/PBQ1BPPP/R4RK1 b - - 2 17;e6d5 b2f6 e7f6 c2f5 c8b8 f5f6;2006;fork;0
+oYIbh;4r1k1/5pp1/p1b5/P6p/2Qp3P/1B2q1P1/2P1p1P1/4R2K b - - 5 32;e3g3 c4f7 g8h8 f7h5;1552;endgame mateIn2;1
+oc41o;3qk3/1p1nbpr1/p2pQ3/3P3B/3NP3/7p/PP4PP/2R3K1 w - - 0 28;d4f5 d8b6 g1f1 h3g2 f1e2 b6b2;1906;advancedPawn pin;0
+ociPO;1rr3k1/4b1pp/2p2p2/4p3/p1R5/P3P2P/1P1N1PP1/1R4K1 b - - 0 22;e7a3 b2a3 b8b1 d2b1;1111;endgame hangingPiece;0
+of1Pq;r3k2r/1b2ppbp/pp4p1/8/6Q1/2N5/PPPq1PPP/R2R2K1 b kq - 1 16;d2h6 g4d7 e8f8 d7d8 a8d8 d1d8;1232;backRankMate fork mateIn3 sacrifice;0
+ojrid;3k3r/4b1Q1/p1pp1N2/2p1p3/4P3/2NP1p1q/PPPB2R1/6K1 w - - 0 34;g2g3 h3h1 g1f2 h8h2 f2e3 f3f2 g7g8 d8c7;2151;advancedPawn;0
+orm9M;2r4k/4q2p/p3P1p1/2N1Qb2/1p6/1P6/P1P5/1K1R4 b - - 2 37;h8g8 d1d7 c8c5 e5b8 e7f8 d7d8;1821;endgame pin sacrifice;0
+otXGK;r5k1/5p1p/p2P2p1/1p2B3/2p4q/5P2/PP1Q1P1P/6K1 b - - 0 23;a8e8 d6d7 e8d8 e5c7 h4e7 c7d8;1654;advancedPawn endgame;0
+otvGw;6r1/1R1P1Qpk/p1P4p/4p3/8/5P2/P2q1BPP/6K1 w - - 1 41;d7d8q d2c1 d8d1 c1d1 f2e1 d1e1;1470;endgame mateIn3;1
+p4CfN;5rk1/3bQp1p/3P2p1/1p2R3/8/1q4PP/6PK/8 b - - 1 28;f8e8 e7e8 d7e8 e5e8 g8g7 d6d7 b3d1 d7d8q d1d8 e8d8;1423;advancedPawn endgame;0
+p6xLD;1k1r1b1r/ppp2ppp/2n1p3/2P1P3/Q2P3q/1R2B3/PP4B1/6K1 b - - 3 19;c6d4 b3b7 b8c8 b7c7 c8c7 a4a7 c7c8 a7b7;2367;attraction sacrifice;0
+p6z5m;8/p7/3p1kp1/B6p/P2n1P2/1P2R1P1/2r4P/6K1 w - - 3 33;a5c3 c2c3 e3c3 d4e2 g1f2 e2c3;1377;attraction endgame fork sacrifice;0
+p7Tme;8/8/K7/P3k3/3R4/8/1r6/8 w - - 1 60;d4d2 b2d2 a6b7 d2b2;2083;endgame hangingPiece;0
+p7hOR;r1b1kb1r/1p1pnppp/4p3/qN6/1P2P3/4B3/2P2PPP/R2QKB1R b KQkq - 0 11;a5a1 b5d6 e8d8 e3b6;1962;mateIn2;0
+pHgOk;8/5p2/2p1p3/3bP1B1/P1k3R1/8/2r3PK/8 b - - 14 46;c4c5 g5e3;1743;endgame mateIn1;0
+pKL7N;r1b1k2r/1p2nppp/pbn1pq2/3p4/1P1P4/P3BN2/2P1NPPP/R2QKB1R b KQkq - 6 12;e7f5 e3g5 f6g6 e2f4 g6g5 f3g5;1264;trappedPiece;0
+pT6FD;3r2k1/5r1p/4Q1p1/2p3q1/2P1B2n/1P2PP2/P4P1P/1N3R1K w - - 1 22;f1g1 g5g1 h1g1 d8d1;1824;attraction mateIn2 sacrifice;0
+pY6gy;4R1k1/ppp4p/2np2p1/6N1/5q2/3P4/PPP4P/6K1 b - - 0 22;g8g7 g5e6 g7f7 e8f8 f7e6 f8f4;1700;endgame fork skewer;0
+pcQ1W;r1bqr2k/pp4pp/2np1p2/1N6/P1B5/2B5/5PPP/Q2R2K1 b - - 3 19;a7a6 b5d6 e8f8 d6f7 f8f7 d1d8;1918;discoveredAttack fork;0
+pj77y;4r1k1/ppN2pp1/5b2/4q2Q/8/7P/PP1r1PP1/2R2RK1 w - - 7 28;c7e8 e5h5 e8f6 g7f6;1144;hangingPiece;0
+prd7K;8/1PR5/2K1pk2/3p1p2/3P4/1r6/8/8 b - - 2 54;f5f4 c7c8 b3b7 c6b7;1370;endgame quietMove;0
+pvgEh;3rr3/p4kpp/8/5p2/1b4b1/4N3/PP3PPP/R1B2K1R w - - 5 19;a2a3 d8d1 e3d1 e8e1;1395;mateIn2 sacrifice;0
+q58p6;3r3k/pQ2R1bp/6p1/3PNp2/8/1Pq3P1/P4P1P/6K1 b - - 4 30;g7e5 e7h7 h8g8 b7f7;1134;endgame mateIn2;1
+q6H6l;8/7K/7p/2p5/6P1/3k4/7P/8 w - - 0 53;h7h6 c5c4 g4g5 c4c3 g5g6 c3c2 g6g7 c2c1q h6h7 c1c7;1221;advancedPawn endgame quietMove;0
+qCsam;r1br3k/pp3Qp1/2pq2Pp/5p2/3Pp3/2N1P3/PP3PP1/R3K2R b KQ - 0 21;d6d7 h1h6 g7h6 g6g7 h8h7 g7g8q;1450;advancedPawn doubleCheck mateIn3 sacrifice;0
+qORBI;2r1r1k1/1R3ppp/p1p4q/3p4/3B4/5Q2/P5PP/2R3K1 w - - 2 28;b7f7 h6c1 f3f1 c1f1;2097;hangingPiece;0
+qPY4b;4kb1r/p4ppp/2p5/8/Q2P4/2r1q3/P1P3PP/R2K3R b k - 1 21;f8c5 h1e1 e8g8 e1e3;1786;pin;0
+qVbWh;r1b1r1k1/pp3Nbp/6p1/3p4/8/4PB2/PPP3PP/R4RK1 b - - 0 16;g8f7 f3d5 f7e7 f1f7 e7d6 a1d1 c8g4 d5f3 d6e6 f7g7 g4f3 g2f3 e8e7 g7e7;2014;discoveredAttack doubleCheck fork quietMove;0
+qW2K3;r1b1nN1k/1pq1N1pQ/p1p2n1p/3p3P/3Pp1P1/1P2P3/PBP3Bb/R6K b - - 15 28;f6h7 f8g6;1165;mateIn1;0
+qW9x8;5r1k/ppQ4p/8/1Pn5/4n3/2N5/1PPP2PP/R1B1b2K w - - 2 25;c3e2 f8f1 e2g1 e4f2;1517;mateIn2 smotheredMate;0
+qgXAI;8/R5p1/5p1p/5N1k/2n5/B5K1/P1p3PP/1r6 w - - 8 56;f5g7 h5g6 g7e6 c4a3 e6f4 g6f5;1598;endgame;0
+qm05n;r4rk1/p4pbp/2p1bqp1/3p4/8/2PB2QP/PP3PP1/R1B1R1K1 b - - 4 18;f8e8 c1g5 f6g5 g3g5;1250;trappedPiece;0
+qnJfh;6k1/1b2b1pp/p2pN3/1p6/2q1n3/2N1B2Q/PPP3PP/R4r1K w - - 1 21;a1f1 c4f1 e3g1 e4f2;1109;mateIn2 smotheredMate;0
+qpSXV;8/8/8/4p3/8/3k2KP/8/8 w - - 5 64;h3h4 e5e4 g3f2 d3d2 h4h5 e4e3 f2f3 e3e2 h5h6 e2e1q;1529;endgame;1
+qyskv;2kr3r/Rpp1ppb1/2n4p/6p1/2P5/3bBQP1/2qN1PBP/5RK1 b - - 0 17;d3f1 a7a8 c8d7 f3d5 d7e8 d5c6 b7c6 g2c6 e8f8 a8d8;2426;backRankMate deflection sacrifice;0
+r2gXu;r4rk1/pp2bppp/1np1p3/8/P1Nq4/1P1B3P/2P2PP1/R2Q1RK1 b - - 1 17;b6c4 d3h7 g8h7 d1d4;1178;discoveredAttack;1
+r5QVz;r1bqk2r/pp2bppp/3ppn2/4n3/2PN4/2N1P1P1/PP3PBP/R1BQ1RK1 b kq - 2 9;e5c4 d1a4 c8d7 a4c4;1341;fork;1
+r8Cwe;r1b3r1/pp3p1k/3Pp2p/2q2p2/3n4/P2B1N2/1PPQ1PPP/4RRK1 w - - 1 18;f3e5 c5e5 e1e5 d4f3 g1h1 f3d2 f1d1 d2e4 d3e4 f5e4;1757;pin sacrifice;0
+rEqfd;8/1p5p/1p1k2p1/3p2P1/P1pp1K1P/1P1P4/2P5/8 w - - 0 37;d3c4 d5c4 b3c4 d6c5;1149;endgame;1
+rFIuh;5rk1/4q2p/p1r2pRQ/1pp1p3/8/P2P3R/bPP3PP/6K1 b - - 0 26;g8f7 g6g7 f7e8 g7e7;1542;skewer;1
+rP0Uo;8/5pk1/6p1/8/3p4/1P3Q2/P1q2KP1/8 w - - 4 40;f3e2 d4d3 e2c2 d3c2;1408;advancedPawn endgame;0
+rPiJB;2R3Q1/6p1/p5kp/5b1q/P2p4/3P4/1P1B1PPb/5R1K w - - 3 28;c8c6 h2d6 h1g1 h5h2;1370;discoveredAttack mateIn2;0
+rTbub;R5k1/5rp1/3p2Np/6nP/1PPp2q1/3P1p2/2Q2P1K/8 b - - 1 33;f7f8 a8f8 g8h7 f8h8;1168;endgame mateIn2;1
+reMSX;r5k1/2Q3pp/pn3qp1/8/5r2/5P2/P1P3PP/1R2R2K b - - 2 24;b6d5 b1b8 a8b8 c7b8 f6f8 e1e8;1262;pin;0
+rflIE;2n3k1/1p2P1pp/p1b5/P1Qp4/1P1P4/4p1B1/6PP/3q1BK1 b - - 0 36;e3e2 c5d5 g8h8 d5d8 c6e8 d8e8;2013;backRankMate endgame fork mateIn3;0
+rrK7G;8/6p1/4pk2/PK3p1p/2R5/2P5/5r1P/8 b - - 3 32;f2h2 a5a6 h2b2 c4b4 b2a2 b4a4;1329;endgame;0
+rsNQ2;r3kb1r/pp1q2p1/3ppn1p/1Np5/Q3P3/7P/PPP2PP1/R1B2RK1 b kq - 3 12;a7a6 b5c7 e8d8 a4d7 d8d7 c7a8;1426;discoveredAttack pin;0
+runUd;1k6/npq4p/4p3/2P1b2r/p1P5/P3BP1P/1P1Q1P2/R4RK1 w - - 1 23;f3f4 c7g7 g1h2 g7g4;2146;pin;0
+ryHr3;3r4/2k2p1p/p5q1/1pp5/2Nb1Qp1/1P6/P2P2PP/4R2K b - - 1 28;c7b7 e1e7 b7a8 e7a7 a8a7 f4c7;2188;attraction endgame sacrifice;0
+s0Glb;r4r2/1pq2pkp/pn1pbnp1/4pN2/4P1PP/2N2P2/PPPQ4/R3KB1R b KQ - 2 15;g6f5 d2g5 g7h8 g5f6;1609;deflection;1
+s0V6s;8/8/1B5P/6p1/4ppP1/5n1K/5P2/6k1 w - - 1 61;h6h7 g1h1 h7h8q f3g1;1903;endgame mateIn2;0
+s3NBf;8/5k2/1p3p1p/1P6/3R4/2q1PB2/5PPP/r2Q2K1 w - - 4 34;d4d3 c3e1 d1e1 a1e1;2109;backRankMate endgame mateIn2;0
+sBUpw;8/8/2p5/1p3p2/pP1PbPk1/2P2r2/1K6/2B1R3 b - - 9 53;f3f4 e1g1 g4f3 g1f1 f3e2 f1f4;1913;deflection endgame skewer;0
+sHh1o;3N2k1/p6p/8/6P1/1p4r1/4b3/PP6/1K3R2 b - - 0 32;g8g7 d8e6 g7g6 f1f6 g6h5 f6h6;1676;endgame mateIn3;0
+sKi20;5rk1/pp3qpp/2pQ4/7n/4P3/2N5/PPP3PP/3R2K1 w - - 1 18;d6d7 f7f2 g1h1 f2f1 d1f1 f8f1;1272;backRankMate endgame mateIn3 sacrifice;0
+sNG52;5b1r/5p2/p2p2k1/7p/2PQpP2/NP2Pb2/P2KB1q1/R1B5 w - - 2 27;d4h8 g2e2 d2c3 f8g7 h8g7 g6g7;1626;fork;0
+sSInT;2rq1rk1/1b2bppp/p3pn2/3p4/N2Q1B2/2P2B2/PP3PPP/3RR1K1 b - - 0 16;c8c4 d4c4 d5c4 d1d8 f8d8 f3b7;1374;discoveredAttack;0
+sTItH;r7/5pk1/r2p1np1/1Q5p/P1N1q3/7P/5PP1/R2R2K1 w - - 2 31;d1d6 a6d6 c4d6 e4d4 d6f5 g6f5;1576;fork;1
+sZDQA;3k3r/p2P1ppp/1pP1p1b1/1P1nB3/Pb6/4K3/5PPP/5BNR w - - 3 23;e3d4 b4c3 d4c4 c3e5;1474;deflection skewer;0
+sbWyq;5rk1/1pp2p2/p1n2np1/2P2r2/8/PP6/1B4KR/7R b - - 3 31;f8e8 h2h8 g8g7 h1h7;1833;mateIn2 pin;0
+scjg3;r2q1rk1/ppp2ppp/2pb1n2/4p3/3PP1b1/2N2N1P/PPP2PP1/R1BQ1RK1 b - - 0 8;e5d4 h3g4 d4c3 e4e5 f6g4 e5d6 c3b2 c1b2;1900;fork;0
+slgve;7r/1p3k2/pQ2R3/3p2p1/5q2/P6P/5P2/1R5K w - - 1 36;b1e1 h8h3 h1g1 f4g4 g1f1 h3h1;1800;endgame mateIn3;0
+smivI;8/8/7p/3nPN2/k2P4/1p1K2P1/7P/8 w - - 2 43;e5e6 b3b2 d3c2 a4a3 e6e7 d5e7 f5e7 a3a2 e7d5 b2b1q;2445;advancedPawn endgame sacrifice;0
+sn8MM;5rrk/pp3ppp/3q4/3NpPRQ/4P3/7P/PP5P/7K b - - 0 25;f7f6 h5h7 h8h7 g5h5;1290;attraction endgame mateIn2 sacrifice;0
+spirh;1b2r1k1/7p/pp1PP1pQ/P1p5/1P2N3/B3P2P/6PK/5q2 b - - 0 33;f1f5 a3b2 f5f8 e4f6 f8f6 b2f6;1945;endgame fork quietMove;0
+sv37N;r1b2k1r/pppp1Np1/7p/2q1p3/3nn3/1B6/PPP3PP/RNBQ1RK1 w - - 0 12;f7d6 d4f3 g1h1 c5g1 f1g1 e4f2;2139;doubleCheck mateIn3 sacrifice smotheredMate;0
+t1WqW;8/2K5/8/2P5/5kpp/7P/8/8 w - - 0 54;h3g4 h4h3 c5c6 h3h2 c7b8 h2h1q c6c7 h1b1;1622;advancedPawn endgame;0
+t5tak;5k2/3nbP2/8/1N3K2/8/p7/B7/8 b - - 6 60;f8g7 f5e6 e7c5 e6d7;1422;endgame fork;1
+t9K66;5r2/p2k3p/QpnPp3/2ppn1q1/8/6NB/PPP2P2/1K1R4 b - - 1 26;d7d6 g3e4 d6c7 e4g5;1159;pin;0
+tJiOB;4q1k1/1p3ppp/p4n2/6N1/2Q5/2N2K2/PP5r/4R3 b - - 1 25;e8e1 c4f7 g8h8 f7f8 f6g8 g5f7;1714;endgame mateIn3 smotheredMate;0
+tKSIz;2k4r/1p2bpp1/3pp3/7q/p2nPP1r/4N3/1BPP2QN/R4RK1 w - - 3 24;f1f2 h4h2 g2h2 d4f3 f2f3 h5h2;2077;attraction deflection fork sacrifice;0
+tcUZI;4kb1r/p4ppp/1qp1p3/4P3/1PP2P2/1Q6/P2r1nPP/R1B2RK1 w k - 0 23;c1d2 f2h3 g1h1 b6g1 f1g1 h3f2;1366;doubleCheck mateIn3 sacrifice smotheredMate;0
+tctEm;8/8/7p/2k3p1/1pP2P1P/1K3P2/8/8 b - - 0 57;g5f4 h4h5 c5d4 b3b4 d4e3 c4c5 e3f3 c5c6 f3g2 c6c7;1347;advancedPawn endgame quietMove;0
+tlKes;5k2/p4pbp/6p1/q4b2/8/4BP2/PPPR2PP/2K1R3 b - - 3 19;a5a2 d2d8 f8e7 e3g5;2331;doubleCheck endgame mateIn2;0
+tqDag;3Q4/6p1/p5kp/3Qp3/2Pp4/3K2q1/P7/8 w - - 4 59;d3e4 g3e3;1663;endgame mateIn1;0
+tuqMX;3q2kr/p4pp1/2Q2n2/2B1b3/4p3/2N5/P4PPP/Rr2K2R w KQ - 0 23;a1b1 e5c3 e1f1 d8d3 f1g1 d3b1;1036;fork hangingPiece mateIn3;0
+tvtoJ;r2k4/pp4pp/1q1p1n2/2N2Q2/8/8/P1R3PP/5K2 b - - 0 22;a8c8 c5e6 d8e7 c2c8;1356;deflection discoveredAttack endgame;1
+twOvM;r1b1r1k1/p2n1pbp/1q4p1/1B1P2B1/4p3/2N5/PP1N1nPP/R2Q1RK1 w - - 0 17;d2c4 f2h3 g1h1 b6g1 f1g1 h3f2;1502;doubleCheck mateIn3 sacrifice smotheredMate;0
+txyik;3r1r1k/p1p3pp/8/1ppBnP2/4P2Q/2P1R3/Pq4PP/3R3K b - - 1 26;b2c2 h4h7 h8h7 e3h3;1188;attraction mateIn2 sacrifice;0
+ty8BW;6k1/1q3ppp/4Pn2/1p6/8/1r6/4QP1P/3R2K1 b - - 0 28;f7e6 e2e6 b7f7 d1d8 f6e8 d8e8;1501;endgame fork mateIn3;0
+tyuig;r3k2r/2p2p2/p1ppb3/2b1P1p1/3q2n1/2NB2B1/PPPQ2PP/R4R1K w kq - 2 17;d2g5 d4g1 f1g1 h8h2 g3h2 g4f2;2252;mateIn3 sacrifice smotheredMate;0
+u1Q8M;1r3r2/p6R/Bk3p2/1Pp5/4p1b1/P3P1B1/3b1PP1/1K6 b - - 0 25;b8e8 g3c7;2023;mateIn1;0
+u4pZA;5r2/pp3pk1/3b2qp/3p4/2rP3Q/4B3/PP4PP/R4RK1 b - - 1 27;f8e8 e3h6 g6h6 f1f7 g7f7 h4h6;1605;deflection;0
+u5sf4;6Q1/Np1k2P1/2p1p3/4Bp2/1b1P2q1/1P6/P1P1K3/8 w - - 7 36;e2d3 g4f3 d3c4 f3c3;2140;endgame mateIn2;0
+uIRfI;2b1r2k/p1p2pR1/1p1p3p/3P4/P1P5/1P5P/5PP1/q1BQ2K1 b - - 0 27;h8g7 c1h6 g7h6 d1a1;1455;discoveredAttack endgame;1
+uJgXH;1r6/7P/8/8/1p3pk1/1Kp5/8/5R2 b - - 0 61;f4f3 f1g1 g4h3 g1g8 b8g8 h7g8q;1672;advancedPawn endgame;1
+uLolY;1r2k2r/3nppbp/p2p1np1/2p5/2P1P3/1qQPBN2/1PN2PPP/2R1K2R w Kk - 2 16;e1d2 f6e4 d3e4 g7c3;1173;discoveredAttack;1
+uPuk3;2kr2r1/ppp4p/2bpN1p1/8/1qn2PP1/2NQ4/PPP4P/2K1RR2 w - - 4 22;b2b3 b4a3 c1d1 c4b2 d1d2 b2d3;1065;fork;0
+uWoIt;rbQ2k1r/1R3ppp/p3pn2/6q1/2BP4/3K3P/P1P2P2/R7 b - - 6 25;f6e8 b7f7 f8f7 c8e6 f7f8 e6f7;2050;attraction mateIn3 sacrifice;0
+uguXL;2r3kb/p6p/4q1pP/5rB1/3p2nR/1P6/P2Q4/1K1R1BN1 w - - 0 24;d1e1 f5f1 e1f1 e6e4;1884;pin sacrifice;0
+utcxy;3r3k/pp3p1P/4p1pQ/2P5/5P2/2P1q3/PP1r4/1K4RR w - - 3 34;h6g5 e3d3 b1a1 d2d1 g1d1 d3d1 h1d1 d8d1;1449;backRankMate endgame sacrifice;0
+uupqc;r7/1k5R/8/1K6/8/8/8/8 b - - 7 67;b7b8 b5b6 b8c8 h7h8 c8d7 h8a8;1428;endgame skewer;0
+v6ygd;2r4k/pp1R2pp/2q1rb2/8/8/3N4/PPP1Q1PP/1K2R3 w - - 0 22;e2e6 c6c2 b1a1 f6b2 d3b2 c2c1 e1c1 c8c1;1583;backRankMate sacrifice;0
+vCfni;5r2/2P3pk/2Q4p/p7/7K/P3pN2/5nPP/4R3 w - - 2 31;c6c5 f8f4 g2g4 f4g4 h4h5 g7g6;1785;endgame mateIn3;0
+vG0pd;5r1k/6p1/2R1P2p/3p4/5r2/3p1P2/5PKP/3R4 b - - 3 46;f4f3 e6e7 f3f2 g2g1;1602;advancedPawn endgame;1
+vGivj;2r3rk/pp1n1p1p/1q3PpQ/3pp1B1/3P4/4PR2/PP4PP/5RK1 b - - 3 26;e5d4 h6h7 h8h7 f3h3;1520;attraction mateIn2 sacrifice;0
+vVtCr;5r1k/1pp3pp/p1np4/3R4/1bQ5/3BBqP1/PPP4P/2K4R w - - 0 21;h1f1 f3e3 c1b1 f8f1 d3f1 e3e1 d5d1 e1d1;1374;discoveredAttack hangingPiece;1
+vq8Lk;8/8/6pk/4Q3/3p1Pq1/8/5K2/8 b - - 3 52;d4d3 e5h8;1303;endgame mateIn1;0
+vvCE1;5k2/6P1/7P/2b4K/3p4/1p6/8/8 b - - 0 53;f8g8 h5g6 b3b2 h6h7;1141;advancedPawn endgame mateIn2;1
+w59Qo;1r1qk3/1pp2p2/2np1p1Q/1Nb2N2/P1P4P/6P1/4rP2/1R3RK1 w - - 0 26;f1e1 c5f2 g1f1 e2e1 b1e1 f2e1;1278;fork;0
+w5ixW;r4r1k/1pp1bpRp/p5bB/3nP1N1/2N4P/8/PK3P2/6R1 b - - 0 20;f8g8 g7h7 g6h7 g5f7;1964;deflection mateIn2 sacrifice;0
+w9pAo;7r/1kp2ppp/p4n2/1p6/5Q2/2NrBN2/Pq3PPP/2R3K1 w - - 2 21;c3b5 b2c1 e3c1 d3d1 f3e1 d1e1;1359;backRankMate mateIn3 sacrifice;0
+wDhCz;6k1/4qp1p/1P1p2p1/3Pb3/1QP3P1/4rBNK/r6P/3R1R2 w - - 1 29;b6b7 e7h4 h3h4 a2h2 h4g5 f7f6;2266;attraction deflection mateIn3 sacrifice;0
+wI2Ah;1R6/p3q1pk/4p2p/2pnNp2/Q4P2/P1r1P3/6PP/6K1 b - - 1 29;d5e3 b8h8 h7h8 e5g6 h8h7 g6e7;1560;attraction endgame fork sacrifice;0
+wJNIQ;r2q3r/1b3k2/3bpnQ1/pp1p4/2pP4/2P1P1P1/PP1N1PP1/1BR1K3 b - - 1 19;f7e7 g6g7 e7e8 b1g6;2025;mateIn2;0
+wKslC;8/8/1n6/1P1p4/3Pppkp/8/4KPP1/6N1 w - - 4 42;f2f3 g4g3 f3e4 d5e4;1937;endgame;0
+wLYQb;8/8/1p5p/6pk/3Q4/1q6/7P/3R3K w - - 1 45;d4g1 b3f3 g1g2 f3d1;973;deflection endgame;0
+wMo3A;r3r2k/5p1p/p4R2/1p1P4/3p2Q1/3B4/PP4PP/1Nq3K1 w - - 1 25;f6f1 c1e3 g1h1 e3d3;1612;fork;0
+wOFAW;3r4/1b2npkp/1q2pNp1/4P3/1P3P1Q/P2p3P/B1r2RP1/1R5K b - - 1 31;b6f2 h4h7 g7f8 h7h6;2190;mateIn2;0
+wUjAi;8/8/4p3/4k1K1/8/8/7P/8 b - - 1 43;e5d4 h2h4 e6e5 h4h5 e5e4 h5h6 e4e3 h6h7 e3e2 h7h8q;1507;advancedPawn endgame quietMove;0
+wZwVk;r7/4pQ2/1k1p4/2pP4/P3P2P/KPq5/5P2/6R1 w - - 5 38;f7e7 a8a4 a3a4 c3b4;1583;attraction endgame mateIn2 pin sacrifice;0
+we1jy;7k/8/8/5np1/4B2p/2K2P2/8/8 b - - 5 55;h8g7 e4f5 g7f6 f5g4;1529;endgame hangingPiece;0
+weLzu;8/1p6/p1k3p1/2Pp2Pp/PP1K3P/8/8/8 w - - 0 37;d4e5 a6a5 b4a5 c6c5 e5f6 d5d4 f6g6 d4d3 a5a6 b7a6 g6h7 d3d2;1763;advancedPawn deflection endgame quietMove;0
+wfk09;2b2rk1/3r1pbp/p2p2PB/q2B4/P7/6QP/5PP1/3R1RK1 b - - 0 24;g7h6 g6f7 g8h8 g3g8 f8g8 f7g8q;1524;advancedPawn doubleCheck mateIn3;1
+wl6fq;6k1/6bp/pQR1bqp1/4pp2/8/3rBP2/PP4PP/6K1 w - - 0 25;c6e6 d3d1 g1f2 f6h4 g2g3 h4h2;1114;endgame mateIn3;0
+wo9Ab;2b1kbnr/p1p1p1p1/1pq5/5p2/8/1Q3p2/PP1PP2P/RNB1K1NR w KQk - 0 10;b3c3 f3f2 e1f2 c6h1;1371;advancedPawn discoveredAttack;0
+wurWw;r1bq1rk1/2p1bppp/p2p1n2/1p6/3QP3/1B6/PPP2PPP/RNB1R1K1 w - - 5 11;b1c3 c7c5 d4d3 c5c4 b3c4 b5c4;1261;fork trappedPiece;0
+ww28H;r4rk1/p4pb1/2pR1n1p/5bp1/4q3/1NB1PN2/PP2QPPP/2K4R w - - 2 22;f3d4 e4b1 c1d2 f6e4;1671;mateIn2;0
+x5e27;4k3/pp2n3/3b1p1r/P7/1q1P2r1/5KP1/QP2RP2/2R5 b - - 0 36;b4d4 c1c8 e8d7 a2e6;1645;mateIn2 pin;1
+xGdt0;8/7p/8/4p2P/3kP1P1/pK6/8/8 w - - 4 47;b3a3 d4e4 g4g5 e4f5 g5g6 h7g6;1103;endgame;1
+xIebG;3q1rk1/p4ppp/5p2/Q2p4/3P1bP1/1rPb1N1P/P2N1P2/2KR3R w - - 0 18;a5d8 b3b1;1622;mateIn1 pin;0
+xQsRC;8/p7/1p2k3/1Pp2p1p/P1P2K2/5P1P/8/8 b - - 0 39;e6f6 h3h4 f6e6 f4g5;1254;endgame quietMove;0
+xS4Y5;4r3/7p/1Q4pk/5n2/2P5/2P3P1/r4PKP/3R4 w - - 0 27;c4c5 f5e3 g2h3 e3d1;1020;endgame pin;0
+xYSJj;8/7k/PKP5/4p3/4bb2/8/7p/4R3 b - - 0 44;h2h1q e1h1 e4h1 c6c7;1306;advancedPawn endgame;1
+xf5gu;4r1k1/p1p3p1/1pbr1p1p/4pR2/4P1Pq/3PP2P/PP1Q2BK/5R2 b - - 1 27;c6d7 f5h5 h4h5 g4h5;1072;trappedPiece;0
+xmoLL;3r3k/p1p3pp/2p2q2/5p2/N1Q1n3/1P6/P1P2PPP/5RK1 w - - 0 22;a4c5 e4d2 c4e6 d2f1 e6f6 g7f6;1767;endgame fork;0
+xnyYj;8/1p3pkp/p5p1/4r3/8/PPbQ1P2/R1P1n1PP/5RqK w - - 6 30;f1g1 e2g3 h2g3 e5h5;1214;endgame mateIn2 sacrifice;0
+xp04Z;2k5/ppp4p/5b2/P7/1n4p1/1QPp1P2/3BrqPP/R3N2K w - - 4 24;b3b4 f2f1;1152;mateIn1;0
+xptA3;R7/5p2/2p2pkp/2qp3N/6KP/5P2/6P1/8 b - - 4 36;d5d4 a8g8 g6h7 h5f6;1254;deflection endgame mateIn2;0
+xqDIv;8/k7/2p5/8/p4KRP/1r6/5PP1/8 w - - 0 41;h4h5 b3b4 f4f5 b4g4 f5g4 a4a3;1135;endgame;1
+xt6Q1;1r4k1/pppQ2bp/4r1p1/3N1pq1/8/8/PP3P1P/1K1R3R b - - 4 21;e6d6 d7c7 b8d8 d5e7 g8f8 d1d6;2208;discoveredAttack fork;0
+xt7me;3r1rk1/5pbp/p5p1/1p1n2B1/2p1p1P1/2PB1P1q/PP1N1K2/R1QR4 b - - 1 25;e4d3 d1h1 h3h1 c1h1;1312;trappedPiece;0
+xvdDr;6k1/5pp1/p4q1p/4p3/Q2b4/2r5/P4PPP/1R3RK1 w - - 4 31;b1b3 f6f2 f1f2 c3c1;1760;endgame mateIn2 pin sacrifice;0
+xxJKd;rrR2bk1/1P3p1p/6p1/8/8/8/P4PPP/1R4K1 w - - 5 29;b7a8q b8b1 c8c1 b1c1;1078;backRankMate endgame hangingPiece mateIn2;0
+xxcLe;8/4bp2/3kb3/1pppN1PQ/3p4/1P1P4/r1q1N3/2B1K3 b - - 0 34;d6e5 c1f4 e5f5 g5g6 e7g5 h5g5;2057;discoveredAttack mateIn3;0
+y2Fgb;r3k2r/2p1b1pp/p2p1pn1/3Pp3/2P1P3/1P3N1q/PB2NP2/R2Q1RK1 w kq - 0 17;f3d2 g6h4 e2f4 e5f4;1695;quietMove;1
+y7aG5;2b2rk1/4r2p/4p1p1/p2pR1Q1/B1pP1q2/2P5/P5PP/4R1K1 w - - 0 32;g5e7 f4f2 g1h1 f2f1 e1f1 f8f1;1182;backRankMate mateIn3 sacrifice;0
+y8DYq;2kn1qr1/pp1b1p1Q/4p1n1/4P3/3p4/1R3N2/PPP3P1/1K3B1R w - - 0 22;f3d4 g8h8 h7h8 g6h8;1550;trappedPiece;0
+yA7yL;6Q1/2knq3/pp1Npp2/2pbn3/8/8/PPB1K1P1/3R4 w - - 6 32;c2e4 e7d6 e4d5 e6d5;1629;hangingPiece;0
+yFfBn;r4q1k/1b4bp/4Q2N/p7/Pp6/3Pp3/1PP3PP/5RK1 b - - 5 28;e3e2 f1f8 a8f8 e6g8 f8g8 h6f7;2107;mateIn3 sacrifice smotheredMate;0
+yJaYV;8/pp3p2/2pr1k1p/5P2/PP2p1PP/2P2R2/4KP2/8 w - - 0 35;f3f4 f6e5 f4e4 e5e4;1333;endgame trappedPiece;0
+yMBVW;8/3kbppp/p7/1p2p3/1PbNP3/P3KP2/6PP/2B5 w - - 0 26;d4f5 e7g5 e3f2 g5c1;1148;endgame skewer;0
+yMXWw;8/1k1rQppp/1p6/2p2P2/5P2/2P3P1/2Pq3P/1R4K1 w - - 2 33;e7c5 d2d1 b1d1 d7d1 g1g2 b6c5;1473;endgame sacrifice;1
+yNOrE;6rk/1pQ2p2/p2p3p/n2Bp2r/P3P2q/3PP3/1PP2RP1/5RK1 w - - 0 28;f2f7 g8g2 g1g2 h4g4 g2f2 h5h2 f2e1 g4e2;2474;attraction sacrifice;0
+yTFSc;r4rk1/5p1p/p1n1B1pb/1pNpP1q1/3P4/1Q2P2P/PP4P1/3R1RK1 w - - 1 21;d1e1 f7e6 c5e6 f8f1 g1f1 g5f5;1530;attraction discoveredAttack;0
+yVOF4;r2qkb1r/pp1b1ppp/2np1n2/4pN2/4P3/2N3P1/PPP2PBP/R1BQK2R b KQkq - 1 8;c6e7 f5d6;1143;mateIn1 smotheredMate;0
+yY8Ke;6k1/4n1pp/p7/5pN1/2Q5/4P3/PP5q/2K5 b - - 4 30;g8h8 g5f7 h8g8 f7h6 g8h8 c4g8 e7g8 h6f7;1601;doubleCheck endgame sacrifice smotheredMate;0
+yfihN;8/6p1/1n2p1k1/p5r1/5R2/B1P1K3/6PP/8 w - - 3 35;f4f2 b6c4 e3d3 c4a3;1403;endgame fork;0
+yg0w8;1r2k2r/pp3pp1/2p1p3/2q1P3/4B3/1QP3p1/PP3PP1/R3R1K1 w k - 0 19;b3c2 g3f2 c2f2 h8h1 g1h1 c5f2;1452;advancedPawn deflection fork;0
+yg5gR;8/7R/1q4p1/2pPp1bk/4P1N1/3P2P1/4KP1P/2B5 b - - 0 37;h5g4 f2f3;1142;endgame mateIn1;0
+ylCo7;7k/2pP1p1p/2r2p2/8/1p2P3/qn4Q1/b1K1B2P/3R2NR w - - 1 29;c2d3 c6c3;1923;mateIn1;0
+ynGbl;5b2/2BP3p/4kp2/2p5/4rppP/8/6P1/3nN1K1 w - - 0 40;d7d8q e4e1 g1h2 g4g3 h2h3 d1f2;1865;endgame hangingPiece mateIn3;0
+yqQAo;3k4/2p5/1p1p1p2/1P1B1bp1/1PP5/4KP2/7r/R7 b - - 2 32;h2h8 a1a8 f5c8 d5e6;1801;endgame pin;0
+yymac;4r1k1/p1p2pp1/1bp3p1/3q4/4n3/1PP4P/PB2NPP1/3RQ1K1 b - - 4 21;e4f2 d1d5 f2d3 g1f1 d3e1 d5d2 b6e3 f1e1 e3d2 e1d2;2247;quietMove trappedPiece;0
+z0HfU;2r2rk1/4bpp1/p3p2B/4qP2/1p1Np1Q1/2P3P1/PP5P/5RK1 b - - 0 27;e7f6 h6g7 f6g7 f5f6 e5f6 f1f6;2106;pin sacrifice;0
+z5AEv;7k/pp1b3q/2p1P2p/3p1P1n/3P4/2P2P2/4Q2P/1B4K1 b - - 0 27;h5f4 e2e5 h7g7 e5g7 h8g7 e6d7;1573;advancedPawn endgame fork;0
+z5Xax;8/6k1/2p2p2/pp1p1Pp1/2nPn1P1/P1B1PK2/1P5R/8 w - - 2 38;b2b4 e4c3 b4a5 c4a5;1720;endgame hangingPiece;0
+z5aBt;r1bq1rk1/1p2b3/2pp3Q/p2Pp1N1/6pP/P2P4/1PP2P2/R3K2R b KQ - 1 17;e7g5 h6g6 g8h8 h4g5;2181;discoveredAttack mateIn2;0
+zBuif;4r2k/p1p3p1/3b3p/4p3/2Q5/5qPb/PPP4P/R1B1R1K1 w - - 0 21;c4e2 d6c5 c1e3 c5e3 e2e3 f3g2;1382;mateIn3;0
+ziCkd;3r4/pp1bkpQ1/4p2p/1P1pN3/Pq1P4/2R1PP2/1nB3PP/6K1 b - - 0 29;b4c3 e5g6 e7d6 g7e5;2051;mateIn2 pin;0
+zj3q1;2R5/2P2kp1/8/2r4p/8/8/3K2P1/8 b - - 6 36;g7g5 c8h8 c5c7 h8h7 f7f6 h7c7;1730;endgame skewer;0
+zkf5S;r1b4q/4k3/pp1pP1p1/2pP1p2/P1P2Pn1/6N1/1P1Q2Br/R4RK1 w - - 2 27;d2c3 h2h1 g3h1 h8h2;1346;mateIn2 sacrifice;1
+zpOIh;r6k/1b3p2/pn3b1N/1pq5/2p3Q1/PP5P/2B3P1/3R3K b - - 3 30;a8f8 h6f5 b7g2 g4g2;2503;quietMove;0
+zueKr;2r4k/3R2p1/q2pQ2p/p3p3/P7/1P3pPP/5P2/5RK1 w - - 3 29;d7d6 a6f1 g1f1 c8c1 d6d1 c1d1;970;attraction endgame mateIn3 sacrifice;0
+zynWc;r6r/ppp3p1/2b2q2/3p1NkR/4PnP1/2P2P2/P1P5/1K4Q1 b - - 5 23;f4h5 g4h5 g5f4 g1g3;1948;discoveredAttack mateIn2;0

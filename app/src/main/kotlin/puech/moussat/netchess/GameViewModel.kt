@@ -21,6 +21,8 @@ import chess.engine.PieceType
 import chess.engine.Pgn
 import chess.engine.Position
 import chess.engine.Puzzle
+import chess.engine.PuzzleLevel
+import chess.engine.PuzzleThemes
 import chess.engine.Searcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,7 +36,14 @@ import java.util.Locale
 
 enum class Mode(val label: String) { TWO_PLAYER("Two players"), VS_COMPUTER("Vs computer"), PUZZLE("Puzzles") }
 
-enum class PuzzleKind(val label: String) { DAILY("Daily puzzle"), MATE1("Mate in 1"), MATE2("Mate in 2") }
+enum class PuzzleKind(val label: String) {
+    DAILY("Daily puzzle"), THEMED("By theme");
+
+    companion object {
+        /** Old saves stored "MATE1"/"MATE2"; they open as the daily puzzle now. */
+        fun parse(s: String): PuzzleKind = entries.firstOrNull { it.name == s } ?: DAILY
+    }
+}
 
 enum class TimeControl(val label: String, val baseSec: Int, val incSec: Int) {
     NONE("No clock", 0, 0),
@@ -54,6 +63,8 @@ data class GameSettings(
     val level: Level = Level.CASUAL,
     val timeControl: TimeControl = TimeControl.NONE,
     val puzzleKind: PuzzleKind = PuzzleKind.DAILY,
+    val puzzleTheme: String = "mateIn1",
+    val puzzleLevel: PuzzleLevel = PuzzleLevel.ANY,
 )
 
 data class GameResult(val winner: Color?, val reason: String) {
@@ -85,7 +96,7 @@ data class SavedGame(
     val humanColor: Color,
     val timeControl: TimeControl,
     val puzzleKind: PuzzleKind,
-    val puzzleId: Int,
+    val puzzleId: String,
     val startFen: String,
     val moves: String,
     val whiteMs: Long,
@@ -115,7 +126,7 @@ data class SavedGame(
             val f = line.split('\t')
             SavedGame(
                 f[0].toLong(), Mode.valueOf(f[1]), f[2].takeIf { it.isNotEmpty() }?.let { Level.valueOf(it) }, Color.valueOf(f[3]),
-                TimeControl.valueOf(f[4]), PuzzleKind.valueOf(f[5]), f[6].toInt(), f[7], f.getOrElse(8) { "" }, f[9].toLong(), f[10].toLong(), f[11].toLong(),
+                TimeControl.valueOf(f[4]), PuzzleKind.parse(f[5]), f[6], f[7], f.getOrElse(8) { "" }, f[9].toLong(), f[10].toLong(), f[11].toLong(),
             )
         }.getOrNull()
     }
@@ -180,7 +191,7 @@ data class UiState(
     val evalCp: Int?,
     val opening: String?,
     val notice: String?,
-    val puzzleMateIn: Int?,
+    val puzzle: Puzzle?,
     val drawOfferPending: Boolean,
     val puzzleSolvedCount: Int,
     /** A draw the side to move can claim now (threefold repetition or fifty-move rule), or null. */
@@ -194,7 +205,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val historyFile = File(app.filesDir, "history.tsv")
     private val libraryFile = File(app.filesDir, "library.tsv")
     private val puzzles: List<Puzzle> by lazy {
-        runCatching { Puzzle.parseAll(app.assets.open("puzzles.txt").bufferedReader().readText()) }.getOrDefault(emptyList())
+        runCatching { Puzzle.parseAll(app.assets.open("puzzles.tsv").bufferedReader().readText()) }.getOrDefault(emptyList())
     }
 
     private var game = Game()
@@ -423,10 +434,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The game on the board right now, if it is worth continuing (moves played, not finished). */
     fun currentSnapshot(): SavedGame? {
-        if (override != null || game.moves.isEmpty() || game.status().isOver) return null
+        if (override != null || game.moves.size <= (if (settings.mode == Mode.PUZZLE) 1 else 0) || game.status().isOver) return null
         return SavedGame(
             currentId, settings.mode, if (settings.mode == Mode.VS_COMPUTER) settings.level else null, settings.humanColor,
-            settings.timeControl, settings.puzzleKind, puzzle?.id ?: -1, game.startPosition.toFen(), game.serializeMoves(),
+            settings.timeControl, settings.puzzleKind, puzzle?.id ?: "-", game.startPosition.toFen(), game.serializeMoves(),
             whiteMs, blackMs, System.currentTimeMillis(),
         )
     }
@@ -443,9 +454,12 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         library = library.filter { it.id != id }
         saveLibrary()
         val start = runCatching { Position.fromFen(sg.startFen) }.getOrDefault(Position.initial())
-        resetSession(GameSettings(sg.mode, sg.humanColor, sg.level ?: settings.level, sg.timeControl, sg.puzzleKind), Game.fromMoves(sg.moves, start))
+        val saved = if (sg.mode == Mode.PUZZLE) puzzles.firstOrNull { it.id == sg.puzzleId } else null
+        // a puzzle that is no longer in the set (an old save) carries on as a free game
+        val mode = if (sg.mode == Mode.PUZZLE && saved == null) Mode.TWO_PLAYER else sg.mode
+        resetSession(GameSettings(mode, sg.humanColor, sg.level ?: settings.level, sg.timeControl, sg.puzzleKind), Game.fromMoves(sg.moves, start))
         currentId = sg.id
-        puzzle = if (sg.mode == Mode.PUZZLE) puzzles.firstOrNull { it.id == sg.puzzleId } else null
+        puzzle = saved
         whiteMs = sg.whiteMs
         blackMs = sg.blackMs
         save()
@@ -581,30 +595,29 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun nextPuzzle() = startPuzzle(settings.copy(mode = Mode.PUZZLE), forceRandom = true)
 
     private fun startPuzzle(s: GameSettings, forceRandom: Boolean = false) {
-        val pool = when (s.puzzleKind) {
-            PuzzleKind.DAILY -> puzzles
-            PuzzleKind.MATE1 -> puzzles.filter { it.mateIn == 1 }
-            PuzzleKind.MATE2 -> puzzles.filter { it.mateIn == 2 }
-        }
-        if (pool.isEmpty()) {
+        if (puzzles.isEmpty()) {
             showNotice("No puzzles available")
             return
         }
-        val solved = solvedIds()
         puzzleDaily = s.puzzleKind == PuzzleKind.DAILY && !forceRandom
         val p = if (puzzleDaily) {
-            pool[(today() % pool.size)]
+            Daily.puzzleOfDay(puzzles, today())!!
         } else {
-            (pool.filter { it.id !in solved }.ifEmpty { pool }).random()
+            val pool = if (s.puzzleKind == PuzzleKind.THEMED) {
+                val byTheme = puzzles.filter { s.puzzleTheme in it.themes }
+                byTheme.filter { it.rating in s.puzzleLevel }.ifEmpty { byTheme }
+            } else puzzles
+            val solved = solvedIds()
+            (pool.filter { it.id !in solved }.ifEmpty { pool }.ifEmpty { puzzles }).random()
         }
         loadPuzzle(p, s)
     }
 
     private fun loadPuzzle(p: Puzzle, s: GameSettings) {
         puzzle = p
-        val pos = p.position
-        val ns = s.copy(mode = Mode.PUZZLE, humanColor = pos.turn, timeControl = TimeControl.NONE)
-        resetSession(ns, Game(pos))
+        // the opponent's move that sets the puzzle up is already on the board, so it shows as the last move
+        val ns = s.copy(mode = Mode.PUZZLE, humanColor = p.userColor, timeControl = TimeControl.NONE)
+        resetSession(ns, Game.fromMoves(p.moves[0].uci, Position.fromFen(p.fen)))
         save()
         refresh()
     }
@@ -641,7 +654,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun undo() {
-        if (game.moves.isEmpty()) return
+        if (game.moves.size <= (if (settings.mode == Mode.PUZZLE) 1 else 0)) return
         cancelJobs()
         viewPly = null
         override = null
@@ -658,7 +671,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         game.undo()
         val oneSided = settings.mode != Mode.TWO_PLAYER
-        if (oneSided && game.moves.isNotEmpty() && game.turn != settings.humanColor) game.undo()
+        if (oneSided && game.moves.size > (if (settings.mode == Mode.PUZZLE) 1 else 0) && game.turn != settings.humanColor) game.undo()
         event = null
         save()
         refresh()
@@ -755,9 +768,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val pos = game.position
         if (settings.mode == Mode.PUZZLE) {
             val p = puzzle ?: return
-            val remaining = p.mateIn - game.moves.size / 2
-            val m = MateSolver.mateMoves(pos, remaining).firstOrNull()
-            hint = m
+            hint = p.solution.getOrNull(game.moves.size - 1)
             hintAtPly = game.moves.size
             refresh()
             return
@@ -981,19 +992,23 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun puzzleMove(move: Move) {
         val p = puzzle ?: return
-        val remaining = p.mateIn - game.moves.size / 2
-        val good = MateSolver.mateMoves(game.position, remaining)
-        if (move !in good) {
+        val index = game.moves.size - 1 // the opponent's set-up move is already played
+        val expected = p.solution.getOrNull(index) ?: return
+        val after = game.position.makeMove(move)
+        val mates = after.inCheck() && after.legalMoves().isEmpty()
+        if (move != expected && !mates) {
             event = MoveEvent(++serial, EventKind.WRONG, null, false)
             showNotice("Not the right move – try again")
             refresh()
             return
         }
         commit(move)
-        if (game.status() == GameStatus.CHECKMATE) {
+        if (game.status() == GameStatus.CHECKMATE || index + 1 >= p.solution.size) {
             markSolved(p.id)
             recordStat("puzzles.solved", 1, increment = true)
-            recordStat("puzzles.m${p.mateIn}", 1, increment = true)
+            for (t in p.themes) recordStat("puzzles.theme.$t", 1, increment = true)
+            for (n in 1..3) if ("mateIn$n" in p.themes) recordStat("puzzles.m$n", 1, increment = true)
+            if (p.level == PuzzleLevel.HARD) recordStat("puzzles.hard", 1, increment = true)
             if (puzzleDaily) markDailySolved()
             override = GameResult(settings.humanColor, "puzzle solved")
             resultDismissed = false
@@ -1001,15 +1016,13 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             refresh()
             return
         }
-        val left = remaining - 1
         val plies = game.moves.size
         puzzleJob?.cancel()
         puzzleJob = viewModelScope.launch {
             delay(450)
             puzzleJob = null
             if (game.moves.size != plies) return@launch
-            val reply = MateSolver.bestDefense(game.position, left)
-            if (reply != null) commit(reply)
+            p.solution.getOrNull(index + 1)?.let { commit(it) }
         }
     }
 
@@ -1091,7 +1104,6 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val live = viewing == null
         val targets = if (live) selected?.let { s -> game.legalMovesFrom(s).map { it.to }.toSet() } ?: emptySet() else emptySet()
         val lastMove = if (viewing != null) (if (viewing > 0) game.moves[viewing - 1] else null) else game.lastMove
-        val puzzleLeft = puzzle?.let { it.mateIn - game.moves.size / 2 }
         return UiState(
             position = pos,
             lastMove = lastMove,
@@ -1109,7 +1121,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             capturedByWhite = game.capturedBy(Color.WHITE),
             capturedByBlack = game.capturedBy(Color.BLACK),
             balance = game.materialBalance() / 100,
-            canUndo = game.moves.isNotEmpty(),
+            canUndo = game.moves.size > (if (settings.mode == Mode.PUZZLE) 1 else 0),
             settings = settings,
             viewPly = viewing,
             totalPlies = game.moves.size,
@@ -1117,7 +1129,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             evalCp = if (look.evalBar) evalCp else null,
             opening = game.openingName(),
             notice = notice,
-            puzzleMateIn = if (settings.mode == Mode.PUZZLE) puzzleLeft else null,
+            puzzle = if (settings.mode == Mode.PUZZLE) puzzle else null,
             drawOfferPending = drawOffer,
             puzzleSolvedCount = solvedIds().size,
             claim = if (live && result == null) game.claimableDraw()?.label else null,
@@ -1126,10 +1138,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- persistence ----------
 
-    private fun solvedIds(): Set<Int> = (prefs.getString("solved", "") ?: "").split(',').mapNotNull { it.toIntOrNull() }.toSet()
+    private fun solvedIds(): Set<String> = (prefs.getString("solvedP", "") ?: "").split(',').filter { it.isNotEmpty() }.toSet()
 
-    private fun markSolved(id: Int) {
-        prefs.edit().putString("solved", (solvedIds() + id).joinToString(",")).apply()
+    private fun markSolved(id: String) {
+        prefs.edit().putString("solvedP", (solvedIds() + id).joinToString(",")).apply()
     }
 
     private fun save() {
@@ -1142,7 +1154,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             .putString("level", settings.level.name)
             .putString("tc", settings.timeControl.name)
             .putString("pk", settings.puzzleKind.name)
-            .putInt("puzzleId", puzzle?.id ?: -1)
+            .putString("pt", settings.puzzleTheme)
+            .putString("pl", settings.puzzleLevel.name)
+            .putString("puzzleId2", puzzle?.id ?: "")
             .putBoolean("puzzleDaily", puzzleDaily)
             .putLong("whiteMs", whiteMs)
             .putLong("blackMs", blackMs)
@@ -1159,13 +1173,18 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             humanColor = parse("color") { Color.valueOf(it) } ?: Color.WHITE,
             level = parse("level") { Level.valueOf(it) } ?: Level.CASUAL,
             timeControl = parse("tc") { TimeControl.valueOf(it) } ?: TimeControl.NONE,
-            puzzleKind = parse("pk") { PuzzleKind.valueOf(it) } ?: PuzzleKind.DAILY,
+            puzzleKind = parse("pk") { PuzzleKind.parse(it) } ?: PuzzleKind.DAILY,
+            puzzleTheme = prefs.getString("pt", null) ?: "mateIn1",
+            puzzleLevel = parse("pl") { PuzzleLevel.valueOf(it) } ?: PuzzleLevel.ANY,
         )
         val start = parse("startFen") { Position.fromFen(it) } ?: Position.initial()
         game = Game.fromMoves(prefs.getString("moves", "") ?: "", start)
-        val pid = prefs.getInt("puzzleId", -1)
+        val pid = prefs.getString("puzzleId2", "") ?: ""
         puzzleDaily = prefs.getBoolean("puzzleDaily", false)
-        if (settings.mode == Mode.PUZZLE) puzzle = puzzles.firstOrNull { it.id == pid }
+        if (settings.mode == Mode.PUZZLE) {
+            puzzle = puzzles.firstOrNull { it.id == pid }
+            if (puzzle == null) settings = settings.copy(mode = Mode.TWO_PLAYER) // saved with the old puzzle set
+        }
         whiteMs = prefs.getLong("whiteMs", settings.timeControl.baseSec * 1000L)
         blackMs = prefs.getLong("blackMs", settings.timeControl.baseSec * 1000L)
         manualFlip = prefs.getBoolean("manualFlip", false)
@@ -1185,7 +1204,7 @@ fun previewState(pos: Position, last: Move?): UiState = UiState(
     position = pos, lastMove = last, status = GameStatus.ONGOING, selected = null, targets = emptySet(), checkSquare = null,
     san = emptyList(), thinking = false, flipped = false, promotion = null, result = null, showResult = false,
     capturedByWhite = emptyList(), capturedByBlack = emptyList(), balance = 0, canUndo = false, settings = GameSettings(),
-    viewPly = null, totalPlies = 0, hint = null, evalCp = null, opening = null, notice = null, puzzleMateIn = null,
+    viewPly = null, totalPlies = 0, hint = null, evalCp = null, opening = null, notice = null, puzzle = null,
     drawOfferPending = false, puzzleSolvedCount = 0, claim = null,
 )
 

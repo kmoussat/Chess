@@ -93,7 +93,7 @@ fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () ->
 enum class Tone { WIN, LOSS, DRAW }
 
 @Composable
-fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, onNew: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
+fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, solvedPuzzle: chess.engine.Puzzle?, onNew: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().clickable(onClick = onClose), contentAlignment = Alignment.Center) {
             if (tone == Tone.WIN) Confetti(Modifier.fillMaxSize())
@@ -116,13 +116,17 @@ fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, o
                     ) { ChessIcon(icon, accent, 56.dp) }
                     Text(headline, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
                     Text(
-                        if (puzzle) "Nicely found." else when (tone) {
+                        if (puzzle) "Nicely found. Rating ${solvedPuzzle?.rating ?: ""}" else when (tone) {
                             Tone.WIN -> "${r.title} by ${r.reason}"
                             Tone.LOSS -> "${r.title} by ${r.reason}. Every loss teaches something."
                             Tone.DRAW -> "Drawn by ${r.reason}"
                         },
                         fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    solvedPuzzle?.themes?.mapNotNull { chess.engine.PuzzleThemes.byId(it) }?.take(3)?.forEach { t ->
+                        Text(t.label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = accent)
+                        Text(t.blurb, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Spacer(Modifier.height(8.dp))
                     androidx.compose.material3.Button(onNew, Modifier.fillMaxWidth()) { Text(if (puzzle) "Next puzzle" else "New game", fontWeight = FontWeight.Bold) }
                     if (!puzzle) androidx.compose.material3.FilledTonalButton(onReview, Modifier.fillMaxWidth()) { Text("Review the game") }
@@ -184,6 +188,8 @@ fun NewGameDialog(initial: GameSettings, onDismiss: () -> Unit, onStart: (GameSe
     var level by remember { mutableStateOf(initial.level) }
     var tc by remember { mutableStateOf(initial.timeControl) }
     var pk by remember { mutableStateOf(initial.puzzleKind) }
+    var theme by remember { mutableStateOf(initial.puzzleTheme) }
+    var plevel by remember { mutableStateOf(initial.puzzleLevel) }
     var random by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -203,14 +209,21 @@ fun NewGameDialog(initial: GameSettings, onDismiss: () -> Unit, onStart: (GameSe
                         Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
                     }
                     Mode.TWO_PLAYER -> Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
-                    Mode.PUZZLE -> Chips("Puzzle", PuzzleKind.entries, pk, { it.label }) { pk = it }
+                    Mode.PUZZLE -> {
+                        Chips("Puzzle", PuzzleKind.entries, pk, { it.label }) { pk = it }
+                        if (pk == PuzzleKind.THEMED) {
+                            Chips("Theme", chess.engine.PuzzleThemes.all.map { it.id }, theme, { chess.engine.PuzzleThemes.label(it) }) { theme = it }
+                            Text(chess.engine.PuzzleThemes.byId(theme)?.blurb ?: "", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Chips("Level", chess.engine.PuzzleLevel.entries, plevel, { it.label }) { plevel = it }
+                        }
+                    }
                 }
             }
         },
         confirmButton = {
             TextButton({
                 val human = if (random) (if (kotlin.random.Random.nextBoolean()) Color.WHITE else Color.BLACK) else color
-                onStart(GameSettings(mode, human, level, tc, pk))
+                onStart(GameSettings(mode, human, level, tc, pk, theme, plevel))
             }) { Text("Start") }
         },
         dismissButton = { TextButton(onDismiss) { Text("Cancel") } },

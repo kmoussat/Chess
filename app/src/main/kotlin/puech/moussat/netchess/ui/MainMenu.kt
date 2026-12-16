@@ -398,7 +398,7 @@ private fun SavedCard(g: SavedGame, theme: BoardTheme, painters: PiecePainters, 
     val label = when (g.mode) {
         Mode.VS_COMPUTER -> "vs ${g.level?.label ?: "computer"} · you play ${if (g.humanColor == Color.WHITE) "White" else "Black"}"
         Mode.TWO_PLAYER -> "Two players"
-        Mode.PUZZLE -> "${g.puzzleKind.label} puzzle"
+        Mode.PUZZLE -> if (g.puzzleKind == PuzzleKind.DAILY) "Daily puzzle" else "Themed puzzle"
     }
     val ago = if (System.currentTimeMillis() - g.savedAt < 60_000) "just now"
     else DateUtils.getRelativeTimeSpanString(g.savedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()

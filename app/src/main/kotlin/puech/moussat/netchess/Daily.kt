@@ -20,8 +20,11 @@ object Daily {
     }
 
     fun loadPuzzles(ctx: Context): List<Puzzle> =
-        runCatching { Puzzle.parseAll(ctx.assets.open("puzzles.txt").bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
+        runCatching { Puzzle.parseAll(ctx.assets.open("puzzles.tsv").bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
 
-    fun puzzleOfDay(puzzles: List<Puzzle>, today: Int = today()): Puzzle? =
-        if (puzzles.isEmpty()) null else puzzles[today % puzzles.size]
+    /** The same puzzle for everyone on a given day, drawn from the set marked as daily-friendly. */
+    fun puzzleOfDay(puzzles: List<Puzzle>, today: Int = today()): Puzzle? {
+        val pool = puzzles.filter { it.daily }.ifEmpty { puzzles }
+        return if (pool.isEmpty()) null else pool[today % pool.size]
+    }
 }

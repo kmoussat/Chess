@@ -96,3 +96,18 @@
   light/dark squares are forced to differ in luminance, highlights change per mode, king-in-check gets a ring and
   legal-move dots get a white outline so colour is never the only cue.
 - Also fixed: board coordinate letters no longer grow with the font scale (drawn with toSp).
+
+## 2026-12-16 - v2.9.0 (themed puzzles)
+- Replaced the self-play mate puzzles with 916 curated puzzles from the Lichess puzzle database (CC0):
+  `tools/make_puzzles.py` filters by rating deviation, popularity and plays, samples per theme and level,
+  and flags 160 puzzles as daily-friendly. Output: `app/src/main/assets/puzzles.tsv` (id;fen;moves;rating;themes;daily).
+- Engine: `Puzzle` now follows the Lichess format (first move is the opponent's set-up move, the rest alternates
+  solver/opponent), `PuzzleThemes` (18, each with a one-line explanation) and `PuzzleLevel`. `PuzzleDataTest` checks
+  every line parses, ids are unique, every move is legal in sequence, every theme has puzzles at every level.
+- App: New game > Puzzles > By theme with theme and level chips; the set-up move is already on the board (shown as
+  the last move); any checkmating move is accepted besides the book move; the result card names the themes.
+  Hint draws the book move. Undo cannot remove the set-up move. Old saves with the previous puzzle ids resume as
+  free games; old `MATE1`/`MATE2` settings open as the daily puzzle.
+- Five new achievements (fork, pin, back-rank, hard puzzle, eight themes). Widget text now shows side and rating.
+- Emulator: wrong move rejected, full fork puzzle solved with the opponent replies, result card with themes.
+

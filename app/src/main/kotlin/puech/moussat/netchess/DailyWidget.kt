@@ -131,7 +131,7 @@ object WidgetRenderer {
         val bx = if (landscape) pad else (w - boardSize) / 2f
         val by = pad
 
-        if (puzzle != null) drawBoard(ctx, c, puzzle.position, theme, bx, by, boardSize)
+        if (puzzle != null) drawBoard(ctx, c, puzzle.start, theme, bx, by, boardSize)
 
         val face = ResourcesCompat.getFont(ctx, R.font.nunito) ?: Typeface.DEFAULT
         val base = face
@@ -155,8 +155,8 @@ object WidgetRenderer {
         var y = ty
         y += text("Daily puzzle", unit * 1.15f, fg, bold, y) + unit * 0.3f
         if (puzzle != null) {
-            val side = if (puzzle.position.turn == Color.WHITE) "White" else "Black"
-            val line = if (landscape) "Mate in ${puzzle.mateIn} · $side to move" else "Mate in ${puzzle.mateIn} · $side"
+            val side = if (puzzle.userColor == Color.WHITE) "White" else "Black"
+            val line = if (landscape) "$side to move · rating ${puzzle.rating}" else "$side · ${puzzle.rating}"
             y += text(line, unit * 0.85f, muted, base, y, if (landscape) 2 else 1) + unit * 0.45f
         } else y += text("No puzzle available", unit * 0.85f, muted, base, y) + unit * 0.45f
 
@@ -195,7 +195,7 @@ object WidgetRenderer {
 
         val desc = buildString {
             append("Daily puzzle")
-            puzzle?.let { append(", mate in ${it.mateIn}, ${if (it.position.turn == Color.WHITE) "white" else "black"} to move") }
+            puzzle?.let { append(", ${if (it.userColor == Color.WHITE) "white" else "black"} to move, rating ${it.rating}") }
             append(". ").append(label)
         }
         return WidgetImage(bmp, desc)

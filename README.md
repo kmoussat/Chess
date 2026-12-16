@@ -21,7 +21,7 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
   automatic; flag fall is a draw when the opponent cannot mate; draw offers
 - Computer opponent (Beginner, Casual, Club, Strong, Master): alpha-beta search with a transposition table
 - Hint button, optional evaluation bar, and a post-game review that flags blunders, mistakes and inaccuracies
-- Mate-in-1 and mate-in-2 puzzles plus a daily puzzle with a day streak and a last-14-days strip
+- Themed tactics puzzles (916 real puzzles across 18 themes: mate in 1/2/3, forks, pins, skewers, back-rank and smothered mates, deflection and more) in Easy, Medium and Hard, plus a daily puzzle with a day streak and a last-14-days strip
 - 26 achievements with progress bars and an unlock banner (learning, games, puzzles, streaks, trainers); progress
   made before they existed is counted quietly
 - Drag and drop or tap to move, spring-animated pieces with capture effects, sound effects and haptics
@@ -63,3 +63,8 @@ Semantic versions, tagged `vX.Y.Z`; each GitHub release carries the signed APK a
 Bump `versionName` and `versionCode` in `app/build.gradle.kts` before running the release script.
 
 Font: Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org).
+
+## Credits
+
+- Puzzles come from the open Lichess puzzle database (https://database.lichess.org/#puzzles), released under CC0. `tools/make_puzzles.py` rebuilds the curated set in `app/src/main/assets/puzzles.tsv`.
+- Nunito typeface by Vernon Adams and contributors, SIL Open Font License.

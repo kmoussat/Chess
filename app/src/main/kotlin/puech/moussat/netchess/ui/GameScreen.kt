@@ -214,7 +214,7 @@ fun GameScreen(vm: GameViewModel) {
             else -> "You lost"
         }
         ResultDialog(
-            r, puzzle, tone, headline,
+            r, puzzle, tone, headline, s.puzzle,
             onNew = { vm.dismissResult(); if (puzzle) vm.nextPuzzle() else showNew = true },
             onClose = vm::dismissResult,
             onReview = { vm.dismissResult(); vm.startReview() },
@@ -316,7 +316,7 @@ private fun InfoLine(s: UiState, modifier: Modifier = Modifier.fillMaxWidth()) {
         s.notice != null -> s.notice
         s.viewing -> "Move ${s.viewPly} of ${s.totalPlies} – replay"
         s.result != null -> "${s.result.title} – ${s.result.reason}"
-        s.puzzleMateIn != null -> "Find the mate in ${s.puzzleMateIn} · $side to move"
+        s.puzzle != null -> "$side to move · find the best move · rating ${s.puzzle.rating}"
         s.claim != null && s.status != GameStatus.CHECK -> "Draw can be claimed (${s.claim})"
         else -> null
     }

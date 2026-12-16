@@ -8,6 +8,7 @@ import puech.moussat.netchess.ui.IconKind
 class StatsView(val map: Map<String, Int>, val lessonsDone: Int, val bestStreak: Int) {
     fun get(key: String) = map[key] ?: 0
     fun sumEndingWith(prefix: String, suffix: String) = map.filterKeys { it.startsWith(prefix) && it.endsWith(suffix) }.values.sum()
+    fun countKeys(prefix: String, min: Int = 1) = map.filterKeys { it.startsWith(prefix) }.values.count { it >= min }
     fun countWhere(prefix: String, predicate: (Int) -> Boolean) =
         map.filterKeys { it.startsWith(prefix) && it.count { c -> c == '.' } == 1 }.values.count(predicate)
 }
@@ -45,6 +46,11 @@ object Achievements {
         Achievement("puzzle10", "Puzzle fan", "Solve ten puzzles.", IconKind.PUZZLE, 10, "Puzzles") { it.get("puzzles.solved") },
         Achievement("puzzle50", "Puzzle master", "Solve fifty puzzles.", IconKind.PUZZLE, 50, "Puzzles") { it.get("puzzles.solved") },
         Achievement("mate2", "Two-move mate", "Solve a mate in 2 puzzle.", IconKind.PUZZLE, 1, "Puzzles") { it.get("puzzles.m2") },
+        Achievement("fork5", "Fork finder", "Solve five fork puzzles.", IconKind.PUZZLE, 5, "Puzzles") { it.get("puzzles.theme.fork") },
+        Achievement("pin5", "Pin pro", "Solve five pin puzzles.", IconKind.PUZZLE, 5, "Puzzles") { it.get("puzzles.theme.pin") },
+        Achievement("backrank3", "Back-rank hunter", "Solve three back-rank mate puzzles.", IconKind.CHECK, 3, "Puzzles") { it.get("puzzles.theme.backRankMate") },
+        Achievement("hard1", "Hard nut", "Solve a Hard puzzle.", IconKind.STAR, 1, "Puzzles") { it.get("puzzles.hard") },
+        Achievement("tactician", "Tactician", "Solve puzzles from eight different themes.", IconKind.SPARK, 8, "Puzzles") { it.countKeys("puzzles.theme.") },
         Achievement("streak3", "On a roll", "Solve the daily puzzle three days in a row.", IconKind.FLAME, 3, "Puzzles") { it.bestStreak },
         Achievement("streak7", "Week streak", "Solve the daily puzzle seven days in a row.", IconKind.FLAME, 7, "Puzzles") { it.bestStreak },
         Achievement("streak30", "Month streak", "Solve the daily puzzle thirty days in a row.", IconKind.FLAME, 30, "Puzzles") { it.bestStreak },
