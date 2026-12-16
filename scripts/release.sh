@@ -3,15 +3,17 @@
 #   scripts/release.sh            -> releases/Chess-v<version>.apk (+ .sha256)
 #   scripts/release.sh --publish  -> also create a GitHub release v<version> with the APK (needs `gh auth login`)
 #
-# The signing keystore lives outside the repository (~/Documents/Development/Chess-signing) and its
-# password in the macOS Keychain (service "chess-release-keystore"). Neither is ever printed.
+# Signing settings are read from scripts/release.local.env (git-ignored, see scripts/release.local.env.example).
+# The keystore password is never printed or stored in the repository.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
-export CHESS_KEYSTORE="${CHESS_KEYSTORE:-$HOME/Documents/Development/Chess-signing/chess-release.jks}"
-export CHESS_KEY_ALIAS=chess
-export CHESS_KEYSTORE_PASSWORD="$(security find-generic-password -s chess-release-keystore -w)"
+[[ -f scripts/release.local.env ]] && source scripts/release.local.env
+: "${CHESS_KEYSTORE:?set CHESS_KEYSTORE in scripts/release.local.env}"
+: "${KEYCHAIN_SERVICE:?set KEYCHAIN_SERVICE in scripts/release.local.env}"
+export CHESS_KEYSTORE CHESS_KEY_ALIAS="${CHESS_KEY_ALIAS:-chess}"
+export CHESS_KEYSTORE_PASSWORD="$(security find-generic-password -s "$KEYCHAIN_SERVICE" -w)"
 
 ./gradlew --console=plain :engine:test :app:assembleRelease
 

@@ -12,3 +12,5 @@ build/
 keystore.properties
 releases/*.apk
 releases/*.sha256
+scripts/release.local.env
+docs/local/

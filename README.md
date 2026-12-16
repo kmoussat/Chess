@@ -1,8 +1,7 @@
 # Chess
 
-A complete chess game for Android: play a friend on one phone, or play the computer at four levels.
-Originally a 2017 class project by Ken Moussat and Paul Puech (the original is preserved in the
-`master` history up to tag `legacy-2017`); version 2 is a ground-up rewrite.
+A complete chess game for Android: play a friend on one phone, or play the computer.
+Originally a 2017 class project (preserved in the history up to tag `legacy-2017`); version 2 is a ground-up rewrite.
 
 ## Features
 - Full rules: legal-move checking, castling, en passant, promotion, check, checkmate, stalemate,
@@ -31,9 +30,6 @@ scripts/release.sh              # signed release APK -> releases/Chess-v<version
 scripts/release.sh --publish    # ... and create the GitHub release (needs `gh auth login`)
 ```
 
-Release signing uses a keystore kept outside the repository; its password is read from the macOS
-Keychain (service `chess-release-keystore`). Back the keystore up: without it, installed copies
-cannot be updated.
 
 ## Versioning
 Semantic versions, tagged `vX.Y.Z`; each GitHub release carries the signed APK and its SHA-256.
