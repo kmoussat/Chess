@@ -178,6 +178,7 @@ fun BoardView(
     onDrop: (Int, Int) -> Unit,
     modifier: Modifier = Modifier,
     interactive: Boolean = true,
+    onLongPress: ((Int) -> Unit)? = null,
 ) {
     val flipped = state.flipped
     val progress = remember { Animatable(1f) }
@@ -207,7 +208,14 @@ fun BoardView(
                 .fillMaxSize()
                 .pointerInput(flipped, interactive) {
                     if (!interactive) return@pointerInput
-                    detectTapGestures { off ->
+                    detectTapGestures(
+                        onLongPress = { off ->
+                            val cell = size.width / 8f
+                            val col = (off.x / cell).toInt().coerceIn(0, 7)
+                            val row = (off.y / cell).toInt().coerceIn(0, 7)
+                            onLongPress?.invoke(Sq.make(if (flipped) 7 - col else col, if (flipped) row else 7 - row))
+                        },
+                    ) { off ->
                         val cell = size.width / 8f
                         val col = (off.x / cell).toInt().coerceIn(0, 7)
                         val row = (off.y / cell).toInt().coerceIn(0, 7)

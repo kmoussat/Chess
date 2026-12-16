@@ -41,3 +41,12 @@
 - Lesson: sharing one VectorPainter between different draw sizes in the same frame ghosts; use separate painters
   or non-painter thumbnails.
 - Global rule recorded: no emoji icons in development projects.
+
+## 2026-12-16 – v2.3.0 (learning and cinema)
+- engine: GreatGames (11 games, move text and commentary), Lessons (13 lessons, 40+ steps), PieceGuide. All validated
+  by tests: every game plays legally and mate claims end in checkmate, every lesson exercise is a legal move and
+  mate exercises really mate, every guide demo has real moves.
+- app: Great games player (autoplay, speed, scrubber, play on from here), Learn mode (interactive exercises with
+  hints and progress), Piece guide (looping move demo), long-press piece info in games, menu rework.
+- Content note: game scores and the commentary were written from memory and checked for legality only, not against
+  a published database. Treat annotations as teaching aids.

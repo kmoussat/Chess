@@ -6,6 +6,12 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
 ## Features
 - Animated main menu: continue, new game, daily puzzle, history, and a list of paused games grouped by
   difficulty (sort by difficulty, recent or most moves); every unfinished game is kept so it can be resumed
+- Learn mode: 13 interactive lessons (board, each piece, check and mate, castling and en passant, piece values,
+  opening principles, basic mates, first tactics) with exercises that check your move and give hints
+- Great games: a cinematic player that replays 11 famous games (Opera Game, Immortal, Evergreen, Game of the
+  Century, Kasparov's Immortal, Fischer vs Spassky game 6, Deep Blue vs Kasparov game 6 and classic traps) with
+  commentary, autoplay, speed control and "play on from here"
+- Piece guide with animated move demos; long-press a piece in a game for its rules
 - Rules per the FIDE Laws of Chess: legal moves, castling, en passant, promotion, check, checkmate, stalemate;
   threefold repetition and the fifty-move rule are claims, fivefold repetition and the 75-move rule are
   automatic; flag fall is a draw when the opponent cannot mate; draw offers

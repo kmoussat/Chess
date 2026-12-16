@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -91,6 +92,9 @@ fun ChessApp(vm: GameViewModel) {
         when (screen) {
             Screen.MENU -> MainMenu(vm)
             Screen.GAME -> GameScreen(vm)
+            Screen.GAMES -> GamesScreen(vm)
+            Screen.LEARN -> LearnScreen(vm)
+            Screen.GUIDE -> GuideScreen(vm)
         }
     }
 }
@@ -141,14 +145,23 @@ fun MainMenu(vm: GameViewModel) {
                         MenuButton(IconKind.PLUS, "New game", "Play the computer or a friend", strong = true) { showNew = true }
                     }
                     Staggered(2, appeared) {
-                        MenuButton(IconKind.PUZZLE, "Daily puzzle", "Find the mate", strong = false) {
-                            vm.startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, vm.currentSettings().level, vm.currentSettings().timeControl, PuzzleKind.DAILY))
+                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MenuButton(IconKind.PUZZLE, "Daily puzzle", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) {
+                                vm.startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, vm.currentSettings().level, vm.currentSettings().timeControl, PuzzleKind.DAILY))
+                            }
+                            MenuButton(IconKind.BOOK, "Learn", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.LEARN) }
                         }
                     }
                     Staggered(3, appeared) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.PALETTE, "Look", null, strong = false, modifier = Modifier.weight(1f)) { showSettings = true }
-                            MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = Modifier.weight(1f)) { showHistory = true }
+                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MenuButton(IconKind.FILM, "Great games", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.GAMES) }
+                            MenuButton(IconKind.INFO, "Piece guide", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.GUIDE) }
+                        }
+                    }
+                    Staggered(4, appeared) {
+                        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showHistory = true }
+                            MenuButton(IconKind.PALETTE, "Look", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showSettings = true }
                         }
                     }
                 }
@@ -156,7 +169,7 @@ fun MainMenu(vm: GameViewModel) {
 
             // paused games
             item {
-                Staggered(4, appeared) {
+                Staggered(5, appeared) {
                     Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Paused games", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
                         if (vm.library.isEmpty()) {

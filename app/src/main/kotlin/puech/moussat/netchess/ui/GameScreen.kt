@@ -93,6 +93,7 @@ fun GameScreen(vm: GameViewModel) {
     var showImport by remember { mutableStateOf(false) }
     var confirmResign by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
+    var infoType by remember { mutableStateOf<chess.engine.PieceType?>(null) }
 
     // sound and haptics for live moves
     val sounds = remember { SoundPlayer(ctx) }
@@ -117,7 +118,7 @@ fun GameScreen(vm: GameViewModel) {
         val landscape = maxW > maxH
         val board: @Composable (Modifier) -> Unit = { m ->
             FramedBoard(theme, look, m) {
-                BoardView(s, painters, theme, look, ev, vm::onSquareTapped, vm::onDragStart, vm::onDrop, Modifier.fillMaxWidth())
+                BoardView(s, painters, theme, look, ev, vm::onSquareTapped, vm::onDragStart, vm::onDrop, Modifier.fillMaxWidth(), onLongPress = { sq -> s.position[sq]?.let { infoType = it.type } })
             }
         }
         val controls: @Composable () -> Unit = {
@@ -165,6 +166,7 @@ fun GameScreen(vm: GameViewModel) {
     }
     }
 
+    infoType?.let { PieceInfoDialog(it) { infoType = null } }
     if (showNew) NewGameDialog(vm.currentSettings(), onDismiss = { showNew = false }) {
         showNew = false
         vm.newGame(it)
@@ -351,7 +353,7 @@ private fun Header(theme: BoardTheme, s: UiState, onMenu: () -> Unit, modifier: 
 
 /** The board with a rounded frame, drop shadow and, optionally, a perspective tilt. */
 @Composable
-private fun FramedBoard(theme: BoardTheme, look: AppSettings, modifier: Modifier, content: @Composable () -> Unit) {
+internal fun FramedBoard(theme: BoardTheme, look: AppSettings, modifier: Modifier, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     val tilt = if (look.tilt3d) Modifier.graphicsLayer {
         rotationX = 18f

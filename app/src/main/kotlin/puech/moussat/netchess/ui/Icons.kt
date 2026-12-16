@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 enum class IconKind {
     PLUS, UNDO, FLIP, PALETTE, BULB, EQUALS, CHECK, FLAG, MENU, HOME, PLAY, TRASH, CLOCK, PUZZLE,
     SKIP_BACK, STEP_BACK, STEP_FWD, SKIP_FWD, TROPHY, FACE_SAD, USERS, STAR,
-    SNOW, BAT, CLOVER, LEAF, SPARK,
+    SNOW, BAT, CLOVER, LEAF, SPARK, BOOK, FILM, INFO, BACK, PAUSE,
 }
 
 @Composable
@@ -131,6 +131,14 @@ fun DrawScope.drawChessIcon(kind: IconKind, color: Color, o: Offset, s: Float, a
             }
             p.close(); drawPath(p, c, style = Fill)
         }
+        IconKind.BOOK -> {
+            poly(0.5f, 0.3f, 0.12f, 0.22f, 0.12f, 0.76f, 0.5f, 0.84f, 0.88f, 0.76f, 0.88f, 0.22f, close = true)
+            seg(0.5f, 0.3f, 0.5f, 0.84f)
+        }
+        IconKind.FILM -> { circle(0.5f, 0.5f, 0.38f); poly(0.4f, 0.32f, 0.68f, 0.5f, 0.4f, 0.68f, fill = true) }
+        IconKind.INFO -> { circle(0.5f, 0.5f, 0.38f); seg(0.5f, 0.46f, 0.5f, 0.7f); circle(0.5f, 0.32f, 0.045f, true) }
+        IconKind.BACK -> { seg(0.22f, 0.5f, 0.8f, 0.5f); poly(0.45f, 0.25f, 0.2f, 0.5f, 0.45f, 0.75f) }
+        IconKind.PAUSE -> { seg(0.36f, 0.24f, 0.36f, 0.76f, w * 1.6f); seg(0.64f, 0.24f, 0.64f, 0.76f, w * 1.6f) }
         IconKind.SNOW -> {
             val sw = Stroke(s * 0.07f, cap = StrokeCap.Round)
             for (k in 0 until 3) {

@@ -65,7 +65,7 @@ data class GameResult(val winner: Color?, val reason: String) {
     val pgn: String get() = when (winner) { Color.WHITE -> "1-0"; Color.BLACK -> "0-1"; null -> "1/2-1/2" }
 }
 
-enum class Screen { MENU, GAME }
+enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE }
 
 enum class MenuSort(val label: String) { DIFFICULTY("Difficulty"), RECENT("Recent"), PROGRESS("Most moves") }
 
@@ -260,6 +260,33 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         newGame(s)
         screen = Screen.GAME
         lastTick = SystemClock.elapsedRealtime()
+    }
+
+    fun openScreen(s: Screen) {
+        screen = s
+        save()
+    }
+
+    /** Starts a game against the computer from [fen], playing the side to move (used by "play from here"). */
+    fun playFromPosition(fen: String) {
+        val pos = runCatching { Position.fromFen(fen) }.getOrNull() ?: return
+        resetSession(GameSettings(Mode.VS_COMPUTER, pos.turn, settings.level, TimeControl.NONE), Game(pos))
+        puzzle = null
+        whiteMs = 0; blackMs = 0
+        save()
+        refresh()
+        screen = Screen.GAME
+        lastTick = SystemClock.elapsedRealtime()
+        maybeAiMove()
+    }
+
+    var lessonsDone by mutableStateOf(
+        (prefs.getString("lessonsDone", "") ?: "").split(',').filter { it.isNotEmpty() }.toSet(),
+    ); private set
+
+    fun markLessonDone(id: String) {
+        lessonsDone = lessonsDone + id
+        prefs.edit().putString("lessonsDone", lessonsDone.joinToString(",")).apply()
     }
 
     fun changeMenuSort(sort: MenuSort) {
@@ -1019,3 +1046,21 @@ fun previewState(pos: Position, last: Move?): UiState = UiState(
     viewPly = null, totalPlies = 0, hint = null, evalCp = null, opening = null, notice = null, puzzleMateIn = null,
     drawOfferPending = false, puzzleSolvedCount = 0, claim = null,
 )
+
+/** Builds the animation/sound event for a move played from [before], for screens that replay moves. */
+fun buildMoveEvent(serial: Int, before: Position, move: Move, after: Position, over: Boolean): MoveEvent {
+    val capture = before.isCapture(move)
+    val castle = before[move.from]?.type == PieceType.KING && kotlin.math.abs(move.to - move.from) == 2
+    val epSq = if (before[move.from]?.type == PieceType.PAWN && before[move.to] == null &&
+        chess.engine.Sq.file(move.from) != chess.engine.Sq.file(move.to)
+    ) chess.engine.Sq.make(chess.engine.Sq.file(move.to), chess.engine.Sq.rank(move.from)) else -1
+    val capSq = if (epSq >= 0) epSq else move.to
+    val kind = when {
+        over -> EventKind.END
+        after.inCheck() -> EventKind.CHECK
+        castle -> EventKind.CASTLE
+        capture -> EventKind.CAPTURE
+        else -> EventKind.MOVE
+    }
+    return MoveEvent(serial, kind, move, true, if (capture) before[capSq] else null, if (capture) capSq else -1)
+}
