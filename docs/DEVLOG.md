@@ -111,3 +111,10 @@
 - Five new achievements (fork, pin, back-rank, hard puzzle, eight themes). Widget text now shows side and rating.
 - Emulator: wrong move rejected, full fork puzzle solved with the opponent replies, result card with themes.
 
+## 2026-12-16 - Play preparation and website
+- `scripts/play-bundle.sh` builds the signed AAB (`releases/Chess-v<version>.aab`, 3.9 MB for 2.9.0) and copies the R8 mapping; same signing inputs as release.sh. AAB and mapping are git-ignored.
+- `docs/play/LISTING.md` has the store text (name 27/30, short 74/80, full 1825/4000), data-safety and content-rating drafts, build notes and the release checklist. `docs/play/graphics/` has the 512 icon, 1024x500 feature graphic and 8 phone screenshots (1080x2160: Play allows a long side of at most twice the short side, so the 2280 px screens were cropped by the status bar).
+- The manifest declares no permissions (no INTERNET), which is what the data-safety answers and the privacy policy rely on. Re-check this before every release.
+- Website (separate repo kxkomega-alt.github.io): direct APK download hosted on the site, with `latest.json` and SHA-256. The site does not link to the source repository on purpose, to keep the developer identities separate.
+- Not done: tablet screenshots for Play, Play Console actions (the account is not ready; closed test with 12 testers for 14 days comes first).
+
