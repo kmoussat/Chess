@@ -8,7 +8,7 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
   difficulty (sort by difficulty, recent or most moves); every unfinished game is kept so it can be resumed
 - Learn mode: 13 interactive lessons (board, each piece, check and mate, castling and en passant, piece values,
   opening principles, basic mates, first tactics) with exercises that check your move and give hints
-- Great games: a cinematic player that replays 11 famous games (Opera Game, Immortal, Evergreen, Game of the
+- Great games: a cinematic player that replays 10 famous games (Opera Game, Immortal, Evergreen, Game of the
   Century, Kasparov's Immortal, Fischer vs Spassky game 6, Deep Blue vs Kasparov game 6 and classic traps) with
   commentary, autoplay, speed control and "play on from here"
 - Endgame trainer: random mating drills (queen, rook, two rooks, two bishops) and verified pawn endings, played
@@ -21,7 +21,9 @@ Originally a 2017 class project (preserved in the history up to tag `legacy-2017
   automatic; flag fall is a draw when the opponent cannot mate; draw offers
 - Computer opponent (Beginner, Casual, Club, Strong, Master): alpha-beta search with a transposition table
 - Hint button, optional evaluation bar, and a post-game review that flags blunders, mistakes and inaccuracies
-- Mate-in-1 and mate-in-2 puzzles plus a daily puzzle
+- Mate-in-1 and mate-in-2 puzzles plus a daily puzzle with a day streak and a last-14-days strip
+- 26 achievements with progress bars and an unlock banner (learning, games, puzzles, streaks, trainers); progress
+  made before they existed is counted quietly
 - Drag and drop or tap to move, spring-animated pieces with capture effects, sound effects and haptics
 - 12 themes (Classical, Old times, Minimalist, High tech, Christmas, Halloween, St Patrick's Day, Summer, Forest,
   Candy, Midnight, Ocean) with wood, marble, paper and circuit textures, a framed board, themed background

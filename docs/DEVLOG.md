@@ -43,7 +43,7 @@
 - Global rule recorded: no emoji icons in development projects.
 
 ## 2026-12-16 – v2.3.0 (learning and cinema)
-- engine: GreatGames (11 games, move text and commentary), Lessons (13 lessons, 40+ steps), PieceGuide. All validated
+- engine: GreatGames (10 games, move text and commentary), Lessons (13 lessons, 40+ steps), PieceGuide. All validated
   by tests: every game plays legally and mate claims end in checkmate, every lesson exercise is a legal move and
   mate exercises really mate, every guide demo has real moves.
 - app: Great games player (autoplay, speed, scrubber, play on from here), Learn mode (interactive exercises with
@@ -59,3 +59,10 @@
   a test, so notes cannot drift. Practice accepts only the book move, gives a hint arrow after two tries and plays
   it after three.
 - Searcher.rootScores added for verifying drills.
+
+## 2026-12-16 – v2.5.0 (streak and achievements)
+- Daily puzzle streak: only the real daily puzzle counts (not "next puzzle"); the streak is computed from the set of
+  solved local dates, so a missed day shows as 0 without any reset job. Daily puzzle now follows the local date.
+- Achievements.kt: 26 achievements computed from counters in the trainer stats map; unlock days are stored as
+  ach.<id>; the first run after the update backfills counters from history and solved puzzles and unlocks silently.
+- Correction: there are 10 great games, not 11 as stated in the v2.3.0 notes and earlier README.

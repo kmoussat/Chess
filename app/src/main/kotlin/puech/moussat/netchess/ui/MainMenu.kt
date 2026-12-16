@@ -88,6 +88,7 @@ private val categoryColor = mapOf(
 /** Root of the app: crossfades between the animated main menu and the game. */
 @Composable
 fun ChessApp(vm: GameViewModel) {
+    Box(Modifier.fillMaxSize()) {
     androidx.compose.animation.Crossfade(vm.screen, animationSpec = tween(300), label = "screen") { screen ->
         when (screen) {
             Screen.MENU -> MainMenu(vm)
@@ -97,7 +98,10 @@ fun ChessApp(vm: GameViewModel) {
             Screen.GUIDE -> GuideScreen(vm)
             Screen.ENDGAMES -> EndgamesScreen(vm)
             Screen.OPENINGS -> OpeningsScreen(vm)
+            Screen.ACHIEVEMENTS -> AchievementsScreen(vm)
         }
+    }
+    AchievementBanner(vm)
     }
 }
 
@@ -148,7 +152,7 @@ fun MainMenu(vm: GameViewModel) {
                     }
                     Staggered(2, appeared) {
                         Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            MenuButton(IconKind.PUZZLE, "Daily puzzle", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) {
+                            MenuButton(IconKind.PUZZLE, "Daily puzzle", vm.currentStreak().let { s -> if (vm.dailySolvedToday()) "Solved today · $s-day streak" else if (s > 0) "Keep your $s-day streak" else "Start a streak" }, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) {
                                 vm.startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, vm.currentSettings().level, vm.currentSettings().timeControl, PuzzleKind.DAILY))
                             }
                             MenuButton(IconKind.BOOK, "Learn", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.LEARN) }
@@ -169,7 +173,7 @@ fun MainMenu(vm: GameViewModel) {
                     Staggered(5, appeared) {
                         Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showHistory = true }
-                            MenuButton(IconKind.PALETTE, "Look", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { showSettings = true }
+                            MenuButton(IconKind.TROPHY, "Trophies", null, strong = false, modifier = Modifier.weight(1f).fillMaxHeight()) { vm.openScreen(Screen.ACHIEVEMENTS) }
                         }
                     }
                 }
@@ -225,6 +229,9 @@ fun MainMenu(vm: GameViewModel) {
             }
             item { Spacer(Modifier.height(24.dp)) }
         }
+        Box(Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp)) {
+            RoundIcon(IconKind.PALETTE, 44.dp) { showSettings = true }
+        }
     }
 
     if (showNew) NewGameDialog(vm.currentSettings(), onDismiss = { showNew = false }) {
@@ -246,7 +253,7 @@ private fun Logo(theme: BoardTheme, painters: PiecePainters, appeared: Boolean) 
     val float = rememberInfiniteTransition(label = "float")
     val bob by float.animateFloat(-1f, 1f, infiniteRepeatable(tween(2200, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "bob")
     val title = "Chess"
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 16.dp)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 60.dp)) {
         // a row of pieces popping in with a spring, staggered, then gently bobbing in a wave
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             row.forEachIndexed { i, type ->

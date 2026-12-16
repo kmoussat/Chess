@@ -65,7 +65,7 @@ data class GameResult(val winner: Color?, val reason: String) {
     val pgn: String get() = when (winner) { Color.WHITE -> "1-0"; Color.BLACK -> "0-1"; null -> "1/2-1/2" }
 }
 
-enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE, ENDGAMES, OPENINGS }
+enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE, ENDGAMES, OPENINGS, ACHIEVEMENTS }
 
 enum class MenuSort(val label: String) { DIFFICULTY("Difficulty"), RECENT("Recent"), PROGRESS("Most moves") }
 
@@ -222,6 +222,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private var lastTick = 0L
     private var serial = 0
     private var currentId = System.currentTimeMillis()
+    private var puzzleDaily = false
 
     var whiteMs by mutableLongStateOf(0L); private set
     var blackMs by mutableLongStateOf(0L); private set
@@ -289,6 +290,77 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun stat(key: String): Int? = trainStats[key]
 
+    // ---------- daily streak ----------
+
+    private fun today(): Int = java.time.LocalDate.now().toEpochDay().toInt()
+
+    /** Days (as epoch days) on which the daily puzzle was solved. */
+    var dailyDays by mutableStateOf(
+        (prefs.getString("dailyDays", "") ?: "").split(',').mapNotNull { it.toIntOrNull() }.toSet(),
+    ); private set
+
+    /** Consecutive days ending today, or yesterday if today's puzzle is still open. */
+    fun currentStreak(): Int {
+        val t = today()
+        var d = if (t in dailyDays) t else if (t - 1 in dailyDays) t - 1 else return 0
+        var n = 0
+        while (d in dailyDays) { n++; d-- }
+        return n
+    }
+
+    fun dailySolvedToday(): Boolean = today() in dailyDays
+
+    fun last14Days(): List<Boolean> = (13 downTo 0).map { today() - it in dailyDays }
+
+    private fun markDailySolved() {
+        val t = today()
+        if (t in dailyDays) return
+        dailyDays = (dailyDays + t).filter { it >= t - 400 }.toSet()
+        prefs.edit().putString("dailyDays", dailyDays.joinToString(",")).apply()
+        recordStat("streak.best", currentStreak(), lowerIsBetter = false)
+    }
+
+    // ---------- achievements ----------
+
+    /** Achievements waiting to be announced by the banner (ids). */
+    var unlockQueue by mutableStateOf<List<String>>(emptyList()); private set
+
+    fun statsView() = StatsView(trainStats, lessonsDone.size, trainStats["streak.best"] ?: 0)
+
+    fun isUnlocked(id: String) = (trainStats["ach.$id"] ?: 0) > 0
+
+    fun dismissUnlock() { unlockQueue = unlockQueue.drop(1) }
+
+    private var checking = false
+
+    /** Compares progress with every achievement and unlocks new ones. [silent] unlocks without a banner. */
+    fun checkAchievements(silent: Boolean = false) {
+        if (checking) return
+        checking = true
+        try {
+            val sv = statsView()
+            val fresh = Achievements.all.filter { !isUnlocked(it.id) && it.value(sv) >= it.target }
+            if (fresh.isEmpty()) return
+            val stamp = (today()).coerceAtLeast(1)
+            trainStats = trainStats + fresh.associate { "ach.${it.id}" to stamp }
+            prefs.edit().putString("trainStats", trainStats.entries.joinToString(";") { "${it.key}=${it.value}" }).apply()
+            if (!silent) unlockQueue = unlockQueue + fresh.map { it.id }
+        } finally { checking = false }
+    }
+
+    private fun updateGameStats(r: GameResult) {
+        if (settings.mode == Mode.PUZZLE || game.moves.size < 2) return
+        recordStat("games.played", 1, increment = true)
+        val vs = settings.mode == Mode.VS_COMPUTER
+        if (r.winner == null) {
+            if (vs) recordStat("games.draw", 1, increment = true)
+        } else if (vs && r.winner == settings.humanColor) {
+            recordStat("games.won", 1, increment = true)
+            recordStat("won.${settings.level.name}", 1, increment = true)
+        }
+        if (r.reason == "checkmate" && (!vs || r.winner == settings.humanColor)) recordStat("mates", 1, increment = true)
+    }
+
     /** Stores [value] for [key]; with [lowerIsBetter] only improvements replace an old value. */
     fun recordStat(key: String, value: Int, lowerIsBetter: Boolean? = null, increment: Boolean = false) {
         val old = trainStats[key]
@@ -301,15 +373,44 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         trainStats = trainStats + (key to new)
         prefs.edit().putString("trainStats", trainStats.entries.joinToString(";") { "${it.key}=${it.value}" }).apply()
+        if (!key.startsWith("ach.")) checkAchievements()
     }
 
     var lessonsDone by mutableStateOf(
         (prefs.getString("lessonsDone", "") ?: "").split(',').filter { it.isNotEmpty() }.toSet(),
     ); private set
 
+    init {
+        // runs after the stat properties above exist: progress made before achievements existed counts quietly
+        if (!prefs.getBoolean("achBaseline", false)) {
+            // backfill counters from data saved before they existed
+            val add = HashMap<String, Int>()
+            val solved = solvedIds().size
+            if (solved > 0) add["puzzles.solved"] = solved
+            for (e in history()) {
+                add.merge("games.played", 1, Int::plus)
+                if (e.mode == Mode.VS_COMPUTER) {
+                    if (e.winner == null) add.merge("games.draw", 1, Int::plus)
+                    else if (e.winner == e.humanColor) {
+                        add.merge("games.won", 1, Int::plus)
+                        e.level?.let { add.merge("won.${it.name}", 1, Int::plus) }
+                    }
+                }
+            }
+            val missing = add.filterKeys { trainStats[it] == null }
+            if (missing.isNotEmpty()) {
+                trainStats = trainStats + missing
+                prefs.edit().putString("trainStats", trainStats.entries.joinToString(";") { "${it.key}=${it.value}" }).apply()
+            }
+            checkAchievements(silent = true)
+            prefs.edit().putBoolean("achBaseline", true).apply()
+        }
+    }
+
     fun markLessonDone(id: String) {
         lessonsDone = lessonsDone + id
         prefs.edit().putString("lessonsDone", lessonsDone.joinToString(",")).apply()
+        checkAchievements()
     }
 
     fun changeMenuSort(sort: MenuSort) {
@@ -480,8 +581,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val solved = solvedIds()
-        val p = if (s.puzzleKind == PuzzleKind.DAILY && !forceRandom) {
-            pool[((System.currentTimeMillis() / 86_400_000L) % pool.size).toInt()]
+        puzzleDaily = s.puzzleKind == PuzzleKind.DAILY && !forceRandom
+        val p = if (puzzleDaily) {
+            pool[(today() % pool.size)]
         } else {
             (pool.filter { it.id !in solved }.ifEmpty { pool }).random()
         }
@@ -841,6 +943,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             refresh()
             return
         }
+        if (move.promotion != null && (settings.mode != Mode.VS_COMPUTER || mover == settings.humanColor)) recordStat("promotions", 1, increment = true)
         val status = game.status()
         val kind = when {
             status.isOver -> EventKind.END
@@ -879,6 +982,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         commit(move)
         if (game.status() == GameStatus.CHECKMATE) {
             markSolved(p.id)
+            recordStat("puzzles.solved", 1, increment = true)
+            recordStat("puzzles.m${p.mateIn}", 1, increment = true)
+            if (puzzleDaily) markDailySolved()
             override = GameResult(settings.humanColor, "puzzle solved")
             resultDismissed = false
             save()
@@ -960,6 +1066,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val r = gameResult()
         if (r != null && !recorded) {
             recorded = true
+            updateGameStats(r)
             record(r)
         }
         if (hint != null && hintAtPly != game.moves.size) hint = null
@@ -1026,6 +1133,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             .putString("tc", settings.timeControl.name)
             .putString("pk", settings.puzzleKind.name)
             .putInt("puzzleId", puzzle?.id ?: -1)
+            .putBoolean("puzzleDaily", puzzleDaily)
             .putLong("whiteMs", whiteMs)
             .putLong("blackMs", blackMs)
             .putBoolean("manualFlip", manualFlip)
@@ -1046,6 +1154,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val start = parse("startFen") { Position.fromFen(it) } ?: Position.initial()
         game = Game.fromMoves(prefs.getString("moves", "") ?: "", start)
         val pid = prefs.getInt("puzzleId", -1)
+        puzzleDaily = prefs.getBoolean("puzzleDaily", false)
         if (settings.mode == Mode.PUZZLE) puzzle = puzzles.firstOrNull { it.id == pid }
         whiteMs = prefs.getLong("whiteMs", settings.timeControl.baseSec * 1000L)
         blackMs = prefs.getLong("blackMs", settings.timeControl.baseSec * 1000L)

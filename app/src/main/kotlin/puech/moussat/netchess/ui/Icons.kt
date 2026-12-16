@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 enum class IconKind {
     PLUS, UNDO, FLIP, PALETTE, BULB, EQUALS, CHECK, FLAG, MENU, HOME, PLAY, TRASH, CLOCK, PUZZLE,
     SKIP_BACK, STEP_BACK, STEP_FWD, SKIP_FWD, TROPHY, FACE_SAD, USERS, STAR,
-    SNOW, BAT, CLOVER, LEAF, SPARK, BOOK, FILM, INFO, BACK, PAUSE, ROUTE,
+    SNOW, BAT, CLOVER, LEAF, SPARK, BOOK, FILM, INFO, BACK, PAUSE, ROUTE, FLAME,
 }
 
 @Composable
@@ -130,6 +130,18 @@ fun DrawScope.drawChessIcon(kind: IconKind, color: Color, o: Offset, s: Float, a
                 if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close(); drawPath(p, c, style = Fill)
+        }
+        IconKind.FLAME -> {
+            val p = Path().apply {
+                moveTo(o.x + 0.5f * s, o.y + 0.06f * s)
+                cubicTo(o.x + 0.82f * s, o.y + 0.36f * s, o.x + 0.84f * s, o.y + 0.56f * s, o.x + 0.74f * s, o.y + 0.72f * s)
+                cubicTo(o.x + 0.64f * s, o.y + 0.9f * s, o.x + 0.36f * s, o.y + 0.9f * s, o.x + 0.26f * s, o.y + 0.72f * s)
+                cubicTo(o.x + 0.18f * s, o.y + 0.58f * s, o.x + 0.28f * s, o.y + 0.44f * s, o.x + 0.38f * s, o.y + 0.36f * s)
+                cubicTo(o.x + 0.38f * s, o.y + 0.5f * s, o.x + 0.44f * s, o.y + 0.56f * s, o.x + 0.48f * s, o.y + 0.56f * s)
+                cubicTo(o.x + 0.54f * s, o.y + 0.4f * s, o.x + 0.46f * s, o.y + 0.24f * s, o.x + 0.5f * s, o.y + 0.06f * s)
+                close()
+            }
+            drawPath(p, c, style = Fill)
         }
         IconKind.ROUTE -> {
             poly(0.24f, 0.76f, 0.5f, 0.5f, 0.76f, 0.24f)

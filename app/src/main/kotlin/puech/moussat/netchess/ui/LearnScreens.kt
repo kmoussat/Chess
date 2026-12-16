@@ -180,6 +180,7 @@ private fun GamePlayer(game: GreatGame, vm: GameViewModel, theme: BoardTheme, on
     } else null
     LaunchedEffect(event?.serial) { if (event != null && vm.look.sound) sounds.play(event.kind) }
 
+    LaunchedEffect(ply == total && total > 0) { if (ply == total && total > 0) vm.recordStat("watched.${game.id}", 1, lowerIsBetter = false) }
     val san = if (ply > 0) parsed.san[ply - 1] else null
     val moveLabel = if (ply == 0) "The start" else "${(ply + 1) / 2}${if (ply % 2 == 1) "." else "…"} $san"
     val text = when {
