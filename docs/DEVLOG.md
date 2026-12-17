@@ -135,3 +135,7 @@
 - The "installer check" protection toggle was left at its default (on): the Play-distributed build prompts users who got it elsewhere to use Google Play. The GitHub APK is not affected.
 - Nothing uploaded or submitted yet. Next: setup tasks, store listing, closed-test release (12 testers x 14 days before production).
 - v2.9.1 APK published on GitHub and on the website (checksum verified).
+
+## 2026-12-17 Play Console setup
+- App content declarations completed, store settings and default listing filled (draft). Tablet screenshots re-captured at 2560x1440 (wm size 2560x1550, cropped 60 top/50 bottom) after Console flagged 2560x1490.
+- Pending: AI asset declaration, closed-test release (upload Chess-v2.9.1.aab), 12 testers x 14 days, in-app privacy policy link (next version), language locales (next version, Ken).

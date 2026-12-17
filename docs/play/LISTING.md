@@ -93,6 +93,13 @@ Tablet screenshots (7 and 10 inch) are optional and have not been made yet. Capt
 
 
 ## Tablet screenshots (2026-12-17)
-Seven landscape tablet screenshots (2560x1490, 16:9-ish, under the 2:1 limit) are in `docs/play/graphics/tablet-01..07-*.png`:
+Seven landscape tablet screenshots (2560x1440, exactly 16:9; Console rejects 2560x1490) are in `docs/play/graphics/tablet-01..07-*.png`:
 menu with paused games, game, puzzle, great-game player, Learn, Great games, Trophies. Captured on the emulator at 2560x1600 px / 280 dpi (about 10 inch),
 with the status and navigation bars cropped. Use them for both the 7-inch and 10-inch tablet slots (Play accepts 2 to 8 per slot).
+
+## Console status (2026-12-17)
+- App created: package io.github.kxkomega_alt.chess, Console app id 4976014232877430793, Game > Board, free, en-US.
+- App content: all 10 declarations done (privacy policy URL, no ads, no sign-in, IARC Everyone/PEGI 3, target age 13+, data safety: no data collected/shared, no advertising ID, not government, no financial, no health).
+- Store settings: category and contact email/website saved. Default store listing: name, short and full description, icon, feature graphic, 8 phone screenshots, 7+7 tablet screenshots uploaded; saved as DRAFT. Open: AI asset declaration (Review step) and Publish step.
+- Phone screenshots are 1080x2160 (2:1) and Console accepted them; tablet screenshots had to be exactly 16:9.
+- The Privacy policy must also be linked inside the app (Console says so); not done yet: add to the next version.
