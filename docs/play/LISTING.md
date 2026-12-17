@@ -103,3 +103,8 @@ with the status and navigation bars cropped. Use them for both the 7-inch and 10
 - Store settings: category and contact email/website saved. Default store listing: name, short and full description, icon, feature graphic, 8 phone screenshots, 7+7 tablet screenshots uploaded; saved as DRAFT. Open: AI asset declaration (Review step) and Publish step.
 - Phone screenshots are 1080x2160 (2:1) and Console accepted them; tablet screenshots had to be exactly 16:9.
 - The Privacy policy must also be linked inside the app (Console says so); not done yet: add to the next version.
+
+## Closed test status (2026-12-17, later)
+- AI asset declaration: icon and feature graphic labelled as AI-assisted (screenshots not labelled); listing saved.
+- Closed testing - Alpha track: draft release 292 (2.9.2) uploaded from releases/Chess-v2.9.2.aab, release notes en-US, 178 countries/regions selected.
+- Pending: tester email list (12+ opted in for 14 days), then Preview and confirm, Send to Google for review. Warning about missing native debug symbols is expected (only AndroidX native code).

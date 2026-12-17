@@ -144,3 +144,7 @@
 - Settings > About: Privacy policy button (ACTION_VIEW to the policy URL, no INTERNET permission needed) plus a one-line privacy summary. Verified on the emulator: opens Chrome.
 - Reason: Play Console requires the policy to be linked inside the app. Version 2.9.2 / code 292, signed APK and AAB built.
 - Finding for the locales work: the app has no string resources; all UI text and content (lessons, great games, openings, themes, achievements) is hard-coded in Kotlin. Localizing means extracting them first.
+
+## 2026-12-17 Closed test prepared
+- Alpha track draft release 292 (2.9.2) uploaded, notes added, 178 countries selected. Not yet sent for review: waiting for the tester list.
+- AI asset label applied to icon and feature graphic (Ken's decision).
