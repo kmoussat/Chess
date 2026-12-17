@@ -148,3 +148,9 @@
 ## 2026-12-17 Closed test prepared
 - Alpha track draft release 292 (2.9.2) uploaded, notes added, 178 countries selected. Not yet sent for review: waiting for the tester list.
 - AI asset label applied to icon and feature graphic (Ken's decision).
+
+## 2026-12-17 Localization, phase 1: string extraction (English unchanged)
+- All user-visible text moved to resources: app UI via Str.t / Str.plural (app/.../Str.kt), engine content via Tr.t (engine/.../Tr.kt, key = Android resource name, tables rebuilt with Tr.localized). 836 strings + 17 plurals in app/src/main/res/values/strings_*.xml; engine defaults checked against the resources by tools/i18n_check.py (454 Tr.t calls, 438 keys).
+- Added res/raw/keep.xml (resource shrinker must keep strings looked up by name), locales_config.xml (fr, de, es, it, pt-BR), Str.init in the view model.
+- English verified on the emulator (menu, Learn, lesson, Great games, Piece guide, trainers, Trophies, New game). Next: translations (fr, de, es, it, pt-BR).
+- Decisions: opening names, player names and SAN notation stay as they are; PGN export fields stay English.

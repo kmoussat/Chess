@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dialogs.kt -->
+    <string name="dlg_cancel">Cancel</string>
+    <string name="dlg_close">Close</string>
+    <string name="dlg_done">Done</string>
+    <string name="dlg_start">Start</string>
+
+    <string name="dlg_result_puzzle_found">Nicely found. Rating %1$s</string>
+    <string name="dlg_result_win_by">%1$s by %2$s</string>
+    <string name="dlg_result_loss_by">%1$s by %2$s. Every loss teaches something.</string>
+    <string name="dlg_result_draw_by">Drawn by %1$s</string>
+    <string name="dlg_result_next_puzzle">Next puzzle</string>
+    <string name="dlg_result_new_game">New game</string>
+    <string name="dlg_result_review">Review the game</string>
+    <string name="dlg_result_view_board">View board</string>
+
+    <string name="dlg_promote_title">Promote to</string>
+
+    <string name="dlg_new_game_title">New game</string>
+    <string name="dlg_chip_mode">Mode</string>
+    <string name="dlg_chip_you_play">You play</string>
+    <string name="dlg_chip_level">Level</string>
+    <string name="dlg_chip_time">Time</string>
+    <string name="dlg_chip_puzzle">Puzzle</string>
+    <string name="dlg_chip_theme">Theme</string>
+    <string name="dlg_side_white">White</string>
+    <string name="dlg_side_black">Black</string>
+    <string name="dlg_side_random">Random</string>
+
+    <string name="dlg_settings_title">Look &amp; settings</string>
+    <string name="dlg_settings_theme">Theme</string>
+    <string name="dlg_settings_custom">Custom</string>
+    <string name="dlg_settings_custom_colours">Custom colours</string>
+    <string name="dlg_settings_edit">Edit</string>
+    <string name="dlg_settings_light_squares">Light squares</string>
+    <string name="dlg_settings_dark_squares">Dark squares</string>
+    <string name="dlg_settings_white_pieces">White pieces</string>
+    <string name="dlg_settings_black_pieces">Black pieces</string>
+    <string name="dlg_settings_accessibility">Accessibility</string>
+    <string name="dlg_settings_text_size">Text size</string>
+    <string name="dlg_settings_text_normal">Normal</string>
+    <string name="dlg_settings_text_large">Large</string>
+    <string name="dlg_settings_text_xlarge">Extra large</string>
+    <string name="dlg_settings_colour_vision">Colour vision</string>
+    <string name="dlg_settings_sound">Sound effects</string>
+    <string name="dlg_settings_haptics">Haptic feedback</string>
+    <string name="dlg_settings_animations">Piece animations</string>
+    <string name="dlg_settings_legal_moves">Show legal moves</string>
+    <string name="dlg_settings_coordinates">Board coordinates</string>
+    <string name="dlg_settings_eval_bar">Evaluation bar (computer analysis)</string>
+    <string name="dlg_settings_high_contrast">High-contrast highlights</string>
+    <string name="dlg_settings_decorations">Theme animations (snow, bats, bubbles ...)</string>
+    <string name="dlg_settings_tilt">3D board tilt</string>
+    <string name="dlg_settings_themed_icon">Match app icon to theme</string>
+    <string name="dlg_settings_icon_note">The launcher may take a moment to show the new icon.</string>
+    <string name="dlg_settings_add_widget">Add the daily puzzle widget to the home screen</string>
+    <string name="dlg_settings_widget_toast">Long-press an empty spot on your home screen, open Widgets and choose Chess.</string>
+    <string name="dlg_settings_about">About</string>
+    <string name="dlg_settings_privacy">Privacy policy</string>
+    <string name="dlg_settings_no_browser">No web browser found. Privacy policy: kxkomega-alt.github.io/privacy/chess</string>
+    <string name="dlg_settings_privacy_note">The app has no internet access and collects no data. Puzzles: Lichess database (CC0).</string>
+
+    <string name="dlg_history_title">History &amp; stats</string>
+    <string name="dlg_history_white_won">White won</string>
+    <string name="dlg_history_black_won">Black won</string>
+    <string name="dlg_history_draw">Draw</string>
+    <string name="dlg_history_won">Won</string>
+    <string name="dlg_history_lost">Lost</string>
+    <string name="dlg_history_vs_computer">Vs computer: %1$s won · %2$s drawn · %3$s lost</string>
+    <string name="dlg_history_puzzles_solved">Puzzles solved: %1$s</string>
+    <string name="dlg_history_empty">Finished games will appear here.</string>
+    <string name="dlg_history_entry_title">%1$s · %2$s</string>
+    <string name="dlg_history_vs_level">vs %1$s</string>
+    <string name="dlg_history_computer">computer</string>
+    <string name="dlg_history_two_players">two players</string>
+    <string name="dlg_history_entry_detail">%1$s · %2$s · %3$s</string>
+    <plurals name="dlg_history_moves">
+        <item quantity="one">%d move</item>
+        <item quantity="other">%d moves</item>
+    </plurals>
+    <string name="dlg_history_tap_hint">Tap a game to open it (replaces the current game).</string>
+    <string name="dlg_history_clear">Clear</string>
+
+    <string name="dlg_review_title">Game review</string>
+    <string name="dlg_review_analysing">Analysing with the computer… %1$d%%</string>
+    <string name="dlg_review_side_summary">%1$s: %2$s · %3$s · %4$s</string>
+    <plurals name="dlg_review_blunders">
+        <item quantity="one">%d blunder</item>
+        <item quantity="other">%d blunders</item>
+    </plurals>
+    <plurals name="dlg_review_mistakes">
+        <item quantity="one">%d mistake</item>
+        <item quantity="other">%d mistakes</item>
+    </plurals>
+    <plurals name="dlg_review_inaccuracies">
+        <item quantity="one">%d inaccuracy</item>
+        <item quantity="other">%d inaccuracies</item>
+    </plurals>
+    <string name="dlg_review_none">No significant mistakes found.</string>
+    <string name="dlg_review_hint">Tap a move to see the position. Scores come from a quick computer search, so treat them as a guide.</string>
+
+    <string name="dlg_import_title">Import PGN or FEN</string>
+    <string name="dlg_import_placeholder">Paste a game (PGN) or a position (FEN)</string>
+    <string name="dlg_import_error">That is not a valid PGN or FEN.</string>
+    <string name="dlg_import_paste">Paste from clipboard</string>
+    <string name="dlg_import_button">Import</string>
+
+    <!-- GameScreen.kt -->
+    <string name="game_white">White</string>
+    <string name="game_black">Black</string>
+    <string name="game_resign_title">Resign?</string>
+    <string name="game_resign_text">The game will be lost.</string>
+    <string name="game_resign">Resign</string>
+    <string name="game_draw_offered_title">Draw offered</string>
+    <string name="game_draw_offered_text">%1$s offers a draw. Does %2$s accept?</string>
+    <string name="game_accept">Accept</string>
+    <string name="game_decline">Decline</string>
+    <string name="game_headline_puzzle_solved">Puzzle solved!</string>
+    <string name="game_headline_draw">Draw</string>
+    <string name="game_headline_win">You win!</string>
+    <string name="game_headline_loss">You lost</string>
+    <string name="game_share_subject">Chess game</string>
+    <string name="game_share_title">Share game</string>
+    <string name="game_player_computer">Computer (%1$s)</string>
+    <string name="game_player_you">You</string>
+    <string name="game_player_defender">Defender</string>
+    <string name="game_player_thinking">%1$s – thinking…</string>
+    <string name="game_info_replay">Move %1$s of %2$s – replay</string>
+    <string name="game_info_result">%1$s – %2$s</string>
+    <string name="game_info_puzzle">%1$s to move · find the best move · rating %2$s</string>
+    <string name="game_info_claim">Draw can be claimed (%1$s)</string>
+    <string name="game_chip_thinking">Thinking…</string>
+    <string name="game_chip_in_check">%1$s in check</string>
+    <string name="game_chip_replay">Replay</string>
+    <string name="game_chip_to_move">%1$s to move</string>
+    <string name="game_app_title">Chess</string>
+    <string name="game_moves_placeholder">Moves will appear here</string>
+    <string name="game_action_new">New</string>
+    <string name="game_action_undo">Undo</string>
+    <string name="game_action_flip">Flip</string>
+    <string name="game_action_look">Look</string>
+    <string name="game_action_hint">Hint</string>
+    <string name="game_action_claim">Claim</string>
+    <string name="game_action_draw">Draw</string>
+    <string name="game_action_resign">Resign</string>
+    <string name="game_action_more">More</string>
+    <string name="game_menu_review">Review game</string>
+    <string name="game_menu_history">History &amp; stats</string>
+    <string name="game_menu_share">Share game (PGN)</string>
+    <string name="game_menu_copy_fen">Copy position (FEN)</string>
+    <string name="game_menu_import">Import PGN / FEN</string>
+
+    <!-- BoardView.kt and A11y.kt (screen reader) -->
+    <string name="a11y_board_description">Chess board. %1$s. %2$s</string>
+    <string name="a11y_white_to_move">White to move</string>
+    <string name="a11y_black_to_move">Black to move</string>
+    <string name="a11y_white_pawn_at">white pawn %1$s</string>
+    <string name="a11y_white_knight_at">white knight %1$s</string>
+    <string name="a11y_white_bishop_at">white bishop %1$s</string>
+    <string name="a11y_white_rook_at">white rook %1$s</string>
+    <string name="a11y_white_queen_at">white queen %1$s</string>
+    <string name="a11y_white_king_at">white king %1$s</string>
+    <string name="a11y_black_pawn_at">black pawn %1$s</string>
+    <string name="a11y_black_knight_at">black knight %1$s</string>
+    <string name="a11y_black_bishop_at">black bishop %1$s</string>
+    <string name="a11y_black_rook_at">black rook %1$s</string>
+    <string name="a11y_black_queen_at">black queen %1$s</string>
+    <string name="a11y_black_king_at">black king %1$s</string>
+    <string name="a11y_cv_standard">Standard</string>
+    <string name="a11y_cv_standard_note">Default colours.</string>
+    <string name="a11y_cv_red_green">Red-green</string>
+    <string name="a11y_cv_red_green_note">For protanopia and deuteranopia: blue and orange highlights, no red-green pairs.</string>
+    <string name="a11y_cv_blue_yellow">Blue-yellow</string>
+    <string name="a11y_cv_blue_yellow_note">For tritanopia: red and blue highlights, no blue-yellow pairs.</string>
+</resources>

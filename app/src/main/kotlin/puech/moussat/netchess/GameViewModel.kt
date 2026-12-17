@@ -250,6 +250,8 @@ data class UiState(
 }
 
 class GameViewModel(app: Application) : AndroidViewModel(app) {
+    init { Str.init(app) }
+
     private val prefs = app.getSharedPreferences("chess", Context.MODE_PRIVATE)
     private val historyFile = File(app.filesDir, "history.tsv")
     private val libraryFile = File(app.filesDir, "library.tsv")

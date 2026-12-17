@@ -317,7 +317,7 @@ private fun InfoLine(s: UiState, modifier: Modifier = Modifier.fillMaxWidth()) {
     val text = when {
         s.notice != null -> s.notice
         s.viewing -> Str.t(R.string.game_info_replay, s.viewPly, s.totalPlies)
-        s.result != null -> Str.t(R.string.game_info_result, s.result.title, s.result.reason)
+        s.result != null -> Str.t(R.string.game_info_result, s.result.title, s.result.reasonText)
         s.puzzle != null -> Str.t(R.string.game_info_puzzle, side, s.puzzle.rating)
         s.claim != null && s.status != GameStatus.CHECK -> Str.t(R.string.game_info_claim, s.claim)
         else -> null

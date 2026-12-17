@@ -119,9 +119,9 @@ fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, s
                     Text(headline, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
                     Text(
                         if (puzzle) Str.t(R.string.dlg_result_puzzle_found, solvedPuzzle?.rating ?: "") else when (tone) {
-                            Tone.WIN -> Str.t(R.string.dlg_result_win_by, r.title, r.reason)
-                            Tone.LOSS -> Str.t(R.string.dlg_result_loss_by, r.title, r.reason)
-                            Tone.DRAW -> Str.t(R.string.dlg_result_draw_by, r.reason)
+                            Tone.WIN -> Str.t(R.string.dlg_result_win_by, r.title, r.reasonText)
+                            Tone.LOSS -> Str.t(R.string.dlg_result_loss_by, r.title, r.reasonText)
+                            Tone.DRAW -> Str.t(R.string.dlg_result_draw_by, r.reasonText)
                         },
                         fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -427,7 +427,7 @@ fun HistoryDialog(vm: GameViewModel, onClose: () -> Unit) {
                                 fontWeight = FontWeight.Medium,
                             )
                             Text(
-                                Str.t(R.string.dlg_history_entry_detail, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.time)), Str.plural(R.plurals.dlg_history_moves, (e.plies + 1) / 2), e.reason),
+                                Str.t(R.string.dlg_history_entry_detail, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.time)), Str.plural(R.plurals.dlg_history_moves, (e.plies + 1) / 2), puech.moussat.netchess.GameResult(e.winner, e.reason).reasonText),
                                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
