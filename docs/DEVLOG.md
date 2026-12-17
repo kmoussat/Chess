@@ -162,3 +162,10 @@
 - Play listing translations (title, short and full description) in docs/play/listing/*.md.
 - Version 2.10.0 / code 300: signed APK and AAB built.
 - Not localized (by decision): opening names, SAN piece letters in move lists, PGN export fields.
+
+## 2026-12-17 Closed test submitted
+- Google Group kxk-chess-testers@googlegroups.com created (searchable on the web, anyone can join, conversations/members visible to members only) and attached to the Alpha track; feedback channel = developer email.
+- Alpha draft release replaced by 300 (2.10.0), release notes in six languages; 177 more countries added (178 total); store listing translations (fr-FR, de-DE, it-IT, pt-BR, es-ES) added; AI-asset label kept (icon, feature graphic).
+- Publishing overview: 21 changes sent for review (reviews typically up to 7 days). Quick checks passed.
+- Debug symbols not uploaded on purpose (native code only in AndroidX libraries); R8 mapping is embedded in the bundle.
+- Next: when approved, copy the opt-in link; post in r/AndroidClosedTesting (docs/play/REDDIT_POST.md); recruit 12+ testers; keep them 14 days; then apply for production.

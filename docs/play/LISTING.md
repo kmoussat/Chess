@@ -108,3 +108,6 @@ with the status and navigation bars cropped. Use them for both the 7-inch and 10
 - AI asset declaration: icon and feature graphic labelled as AI-assisted (screenshots not labelled); listing saved.
 - Closed testing - Alpha track: draft release 292 (2.9.2) uploaded from releases/Chess-v2.9.2.aab, release notes en-US, 178 countries/regions selected.
 - Pending: tester email list (12+ opted in for 14 days), then Preview and confirm, Send to Google for review. Warning about missing native debug symbols is expected (only AndroidX native code).
+
+## Submitted for review (2026-12-17)
+Alpha release 300 (2.10.0), store listing in en-US + fr-FR, de-DE, es-ES, it-IT, pt-BR, 178 countries, testers via Google Group kxk-chess-testers@googlegroups.com. 21 changes sent for review.
