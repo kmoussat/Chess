@@ -31,6 +31,7 @@ import puech.moussat.netchess.ui.Themes
 /** Home-screen widget: today's puzzle position in the user's theme, the streak, and a tap to start. */
 class DailyWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        TrAndroid.install(context)
         ids.forEach { update(context, manager, it) }
     }
 
