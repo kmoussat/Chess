@@ -62,6 +62,7 @@ class DailyWidgetProvider : AppWidgetProvider() {
         }
 
         private fun update(context: Context, mgr: AppWidgetManager, id: Int) {
+            Str.init(context)
             val opts = mgr.getAppWidgetOptions(id)
             val d = context.resources.displayMetrics.density
             val wDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 160).coerceAtLeast(60)
