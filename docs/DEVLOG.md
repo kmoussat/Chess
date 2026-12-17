@@ -118,3 +118,9 @@
 - Website (separate repo kxkomega-alt.github.io): direct APK download hosted on the site, with `latest.json` and SHA-256. The site does not link to the source repository on purpose, to keep the developer identities separate.
 - Not done: tablet screenshots for Play, Play Console actions (the account is not ready; closed test with 12 testers for 14 days comes first).
 
+
+
+## 2026-12-17 Tablet screenshots for Play
+- Emulator resized with `wm size 2560x1600` and `wm density 280`; release v2.9.0 APK installed; seven screens captured and cropped to 2560x1490 into docs/play/graphics/tablet-*.png.
+- Console state (read only): identity verified; contact phone number verification still pending, which blocks Create app. Needs the owner (SMS code).
+- Undo: delete the tablet-*.png files; reset the emulator with `wm size reset` and `wm density reset` (done).

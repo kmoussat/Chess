@@ -90,3 +90,9 @@ Tablet screenshots (7 and 10 inch) are optional and have not been made yet. Capt
 5. Create a closed testing release, upload the AAB, add testers (email list or Google Group), send the opt-in link.
 6. After 14 days with 12 testers, apply for production access, then create the production release.
 7. Note: a copy installed from the GitHub APK (signed with the upload key) cannot be updated by the Play version, and the other way round, because Play signs with a different key. Testers should uninstall the APK before installing from Play.
+
+
+## Tablet screenshots (2026-12-17)
+Seven landscape tablet screenshots (2560x1490, 16:9-ish, under the 2:1 limit) are in `docs/play/graphics/tablet-01..07-*.png`:
+menu with paused games, game, puzzle, great-game player, Learn, Great games, Trophies. Captured on the emulator at 2560x1600 px / 280 dpi (about 10 inch),
+with the status and navigation bars cropped. Use them for both the 7-inch and 10-inch tablet slots (Play accepts 2 to 8 per slot).
