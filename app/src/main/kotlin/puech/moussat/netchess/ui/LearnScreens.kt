@@ -47,6 +47,8 @@ import kotlinx.coroutines.delay
 import puech.moussat.netchess.AppSettings
 import puech.moussat.netchess.GameViewModel
 import puech.moussat.netchess.MoveEvent
+import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 import puech.moussat.netchess.buildMoveEvent
 import puech.moussat.netchess.previewState
 
@@ -141,7 +143,7 @@ fun GamesScreen(vm: GameViewModel) {
 
 @Composable
 private fun GameList(vm: GameViewModel, onOpen: (GreatGame) -> Unit, onBack: () -> Unit) {
-    TopBar("Great games", "Watch history's famous games move by move", onBack)
+    TopBar(Str.t(R.string.learn_games_title), Str.t(R.string.learn_games_subtitle), onBack)
     AdaptiveGrid {
         val groups = GreatGames.all.groupBy { it.category }
         for ((cat, games) in groups) {
@@ -157,7 +159,7 @@ private fun GameList(vm: GameViewModel, onOpen: (GreatGame) -> Unit, onBack: () 
                         ChessIcon(IconKind.PLAY, MaterialTheme.colorScheme.primary, 22.dp)
                     }
                     Text(
-                        "${g.white} vs ${g.black}" + if (g.year > 0) " · ${g.year}" else "",
+                        Str.t(R.string.learn_game_players, g.white, g.black) + if (g.year > 0) " · ${g.year}" else "",
                         fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(g.blurb, fontSize = 13.sp, maxLines = 3)
@@ -202,14 +204,14 @@ private fun GamePlayer(game: GreatGame, vm: GameViewModel, theme: BoardTheme, on
 
     LaunchedEffect(ply == total && total > 0) { if (ply == total && total > 0) vm.recordStat("watched.${game.id}", 1, lowerIsBetter = false) }
     val san = if (ply > 0) parsed.san[ply - 1] else null
-    val moveLabel = if (ply == 0) "The start" else "${(ply + 1) / 2}${if (ply % 2 == 1) "." else "…"} $san"
+    val moveLabel = if (ply == 0) Str.t(R.string.learn_game_start) else "${(ply + 1) / 2}${if (ply % 2 == 1) "." else "…"} $san"
     val text = when {
         ply == 0 -> game.blurb
-        ply == total -> (note?.let { it + "\n\n" } ?: "") + "Result: ${game.result}. ${game.takeaway}"
+        ply == total -> (note?.let { it + "\n\n" } ?: "") + Str.t(R.string.learn_game_result, game.result, game.takeaway)
         else -> note ?: ""
     }
 
-    TopBar(game.title, "${game.white} vs ${game.black}" + if (game.year > 0) " · ${game.year}" else "", onBack)
+    TopBar(game.title, Str.t(R.string.learn_game_players, game.white, game.black) + if (game.year > 0) " · ${game.year}" else "", onBack)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val maxW = maxWidth
         val maxH = maxHeight
@@ -243,11 +245,11 @@ private fun GamePlayer(game: GreatGame, vm: GameViewModel, theme: BoardTheme, on
                     RoundIcon(IconKind.SKIP_FWD, 44.dp, ply < total) { playing = false; go(total, false) }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    listOf("Slow", "Normal", "Fast").forEachIndexed { i, label ->
+                    listOf(Str.t(R.string.learn_game_speed_slow), Str.t(R.string.learn_game_speed_normal), Str.t(R.string.learn_game_speed_fast)).forEachIndexed { i, label ->
                         FilterChip(speed == i, { speed = i }, label = { Text(label) })
                     }
                     Spacer(Modifier.weight(1f))
-                    FilledTonalButton({ vm.playFromPosition(position.toFen()) }, enabled = ply in 1 until total || ply == 0) { Text("Play on") }
+                    FilledTonalButton({ vm.playFromPosition(position.toFen()) }, enabled = ply in 1 until total || ply == 0) { Text(Str.t(R.string.learn_game_play_on)) }
                 }
             }
         }
@@ -275,7 +277,7 @@ fun LearnScreen(vm: GameViewModel) {
     val lesson = lessonId?.let { Lessons.byId(it) }
     ScreenScaffold(vm, theme) {
         if (lesson == null) {
-            TopBar("Learn chess", "${vm.lessonsDone.size} of ${Lessons.all.size} lessons completed", vm::openMenu)
+            TopBar(Str.t(R.string.learn_title), Str.plural(R.plurals.learn_lessons_completed, Lessons.all.size, vm.lessonsDone.size, Lessons.all.size), vm::openMenu)
             LinearProgressIndicator(progress = { vm.lessonsDone.size.toFloat() / Lessons.all.size }, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
             AdaptiveGrid {
                 items(Lessons.all.size) { i ->
@@ -298,7 +300,7 @@ fun LearnScreen(vm: GameViewModel) {
                             Text(l.title, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                             Text(l.summary, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Text("${l.steps.size} steps", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(Str.plural(R.plurals.learn_steps, l.steps.size), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -352,7 +354,7 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
         else {
             wrong++
             selected = null
-            message = if (wrong >= 2) task.hint else "Not quite. Try again."
+            message = if (wrong >= 2) task.hint else Str.t(R.string.learn_not_quite)
         }
     }
     val tapSquare: (Int) -> Unit = { s ->
@@ -378,7 +380,7 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
     }
     val flipped = Position.fromFen(step.fen).turn == Color.BLACK
 
-    TopBar(lesson.title, "Step ${index + 1} of ${lesson.steps.size}", onList)
+    TopBar(lesson.title, Str.t(R.string.learn_step_of, index + 1, lesson.steps.size), onList)
     LinearProgressIndicator(progress = { (index + 1f) / lesson.steps.size }, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
 
     if (finished) {
@@ -388,11 +390,11 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
                 ChessIcon(IconKind.CHECK, MaterialTheme.colorScheme.onPrimary, 56.dp)
             }
             Spacer(Modifier.height(16.dp))
-            Text("Lesson complete", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+            Text(Str.t(R.string.learn_lesson_complete), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
             Text(lesson.title, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(20.dp))
-            if (next != null) Button({ onNext(next.id) }, Modifier.fillMaxWidth().widthIn(max = 360.dp)) { Text("Next: ${next.title}", fontWeight = FontWeight.Bold) }
-            FilledTonalButton(onList, Modifier.fillMaxWidth().widthIn(max = 360.dp)) { Text("All lessons") }
+            if (next != null) Button({ onNext(next.id) }, Modifier.fillMaxWidth().widthIn(max = 360.dp)) { Text(Str.t(R.string.learn_next_lesson, next.title), fontWeight = FontWeight.Bold) }
+            FilledTonalButton(onList, Modifier.fillMaxWidth().widthIn(max = 360.dp)) { Text(Str.t(R.string.learn_all_lessons)) }
         }
         return
     }
@@ -412,7 +414,7 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
             Column(m, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 TextCard(Modifier.weight(1f, fill = false)) {
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (step is LessonStep.Task) Text("Your turn", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+                        if (step is LessonStep.Task) Text(Str.t(R.string.learn_your_turn), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
                         Text(step.text, fontSize = 15.sp)
                         message?.let {
                             Text(it, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (done) MaterialTheme.colorScheme.primary else CheckRed)
@@ -420,12 +422,12 @@ private fun LessonPlayer(lesson: Lesson, vm: GameViewModel, theme: BoardTheme, o
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton({ if (index > 0) index-- }, enabled = index > 0) { Text("Back") }
+                    OutlinedButton({ if (index > 0) index-- }, enabled = index > 0) { Text(Str.t(R.string.learn_back)) }
                     Spacer(Modifier.weight(1f))
-                    if (step is LessonStep.Task && !done) TextButton({ done = true; message = "Skipped." }) { Text("Skip") }
+                    if (step is LessonStep.Task && !done) TextButton({ done = true; message = Str.t(R.string.learn_skipped) }) { Text(Str.t(R.string.learn_skip)) }
                     Button({
                         if (index < lesson.steps.size - 1) index++ else { vm.markLessonDone(lesson.id); finished = true }
-                    }, enabled = done) { Text(if (index < lesson.steps.size - 1) "Next" else "Finish", fontWeight = FontWeight.Bold) }
+                    }, enabled = done) { Text(if (index < lesson.steps.size - 1) Str.t(R.string.learn_next) else Str.t(R.string.learn_finish), fontWeight = FontWeight.Bold) }
                 }
             }
         }
@@ -453,7 +455,7 @@ fun GuideScreen(vm: GameViewModel) {
     var selected by rememberSaveable { mutableStateOf(PieceType.PAWN.name) }
     val info = PieceGuide.of(PieceType.valueOf(selected))
     ScreenScaffold(vm, theme) {
-        TopBar("Piece guide", "What each piece does", vm::openMenu)
+        TopBar(Str.t(R.string.learn_guide_title), Str.t(R.string.learn_guide_subtitle), vm::openMenu)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PieceGuide.all.forEach { p -> FilterChip(selected == p.type.name, { selected = p.type.name }, label = { Text(p.name) }) }
         }
@@ -517,10 +519,10 @@ private fun GuideDetails(info: PieceInfo, modifier: Modifier) {
                 Text(info.points, fontWeight = FontWeight.Bold)
             }
         }
-        InfoBlock("How it moves", info.moves)
-        InfoBlock("Special", info.special)
-        InfoBlock("Tip", info.tip)
-        Text("The dots show every square this piece can reach in the example position.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        InfoBlock(Str.t(R.string.learn_guide_how_it_moves), info.moves)
+        InfoBlock(Str.t(R.string.learn_guide_special), info.special)
+        InfoBlock(Str.t(R.string.learn_guide_tip), info.tip)
+        Text(Str.t(R.string.learn_guide_dots_note), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -543,9 +545,9 @@ fun PieceInfoDialog(type: PieceType, onClose: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(info.moves)
                 Text(info.special, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Tip: ${info.tip}", fontWeight = FontWeight.SemiBold)
+                Text(Str.t(R.string.learn_guide_tip_line, info.tip), fontWeight = FontWeight.SemiBold)
             }
         },
-        confirmButton = { TextButton(onClose) { Text("Close") } },
+        confirmButton = { TextButton(onClose) { Text(Str.t(R.string.learn_guide_close)) } },
     )
 }

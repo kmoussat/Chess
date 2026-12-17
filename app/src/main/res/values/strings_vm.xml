@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Two players</string>
+    <string name="vm_mode_vs_computer">Vs computer</string>
+    <string name="vm_mode_puzzles">Puzzles</string>
+
+    <string name="vm_puzzle_kind_daily">Daily puzzle</string>
+    <string name="vm_puzzle_kind_themed">By theme</string>
+
+    <string name="vm_time_none">No clock</string>
+
+    <string name="vm_result_puzzle_solved">Puzzle solved!</string>
+    <string name="vm_result_white_wins">White wins</string>
+    <string name="vm_result_black_wins">Black wins</string>
+    <string name="vm_result_draw">Draw</string>
+
+    <string name="vm_reason_resignation">resignation</string>
+    <string name="vm_reason_agreement">agreement</string>
+    <string name="vm_reason_time_out">time out</string>
+    <string name="vm_reason_time_out_no_material">time out, no mating material</string>
+    <string name="vm_reason_checkmate">checkmate</string>
+    <string name="vm_reason_stalemate">stalemate</string>
+    <string name="vm_reason_insufficient_material">insufficient material</string>
+    <string name="vm_reason_fifty_move">fifty-move rule</string>
+    <string name="vm_reason_threefold">threefold repetition</string>
+    <string name="vm_reason_puzzle_solved">puzzle solved</string>
+
+    <string name="vm_sort_difficulty">Difficulty</string>
+    <string name="vm_sort_recent">Recent</string>
+    <string name="vm_sort_most_moves">Most moves</string>
+
+    <string name="vm_cat_master">Master</string>
+    <string name="vm_cat_strong">Strong</string>
+    <string name="vm_cat_club">Club</string>
+    <string name="vm_cat_casual">Casual</string>
+    <string name="vm_cat_beginner">Beginner</string>
+    <string name="vm_cat_two_players">Two players</string>
+    <string name="vm_cat_puzzles">Puzzles</string>
+
+    <string name="vm_notice_no_puzzles">No puzzles available</string>
+    <string name="vm_notice_computer_declined_draw">The computer declined the draw</string>
+    <string name="vm_notice_draw_declined">Draw declined</string>
+    <string name="vm_notice_thinking">Thinking…</string>
+    <string name="vm_notice_wrong_move">Not the right move – try again</string>
+</resources>

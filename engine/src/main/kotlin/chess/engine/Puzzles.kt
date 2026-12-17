@@ -44,8 +44,10 @@ object MateSolver {
     }
 }
 
-enum class PuzzleLevel(val label: String, val min: Int, val max: Int) {
+enum class PuzzleLevel(private val labelEn: String, val min: Int, val max: Int) {
     ANY("Any", 0, 4000), EASY("Easy", 0, 1399), MEDIUM("Medium", 1400, 1899), HARD("Hard", 1900, 4000);
+
+    val label: String get() = Tr.t("puz_level_" + name.lowercase(), labelEn)
 
     operator fun contains(rating: Int) = rating in min..max
 }
@@ -54,25 +56,27 @@ enum class PuzzleLevel(val label: String, val min: Int, val max: Int) {
 data class PuzzleTheme(val id: String, val label: String, val blurb: String)
 
 object PuzzleThemes {
-    val all: List<PuzzleTheme> = listOf(
-        PuzzleTheme("mateIn1", "Mate in 1", "Checkmate on the very next move."),
-        PuzzleTheme("mateIn2", "Mate in 2", "Force checkmate in two moves, whatever the defender plays."),
-        PuzzleTheme("mateIn3", "Mate in 3", "Force checkmate in three moves."),
-        PuzzleTheme("backRankMate", "Back-rank mate", "The king is trapped on its first rank by its own pawns and a rook or queen delivers mate."),
-        PuzzleTheme("smotheredMate", "Smothered mate", "A knight checkmates a king that is boxed in by its own pieces."),
-        PuzzleTheme("fork", "Fork", "One piece attacks two or more enemy pieces at the same time."),
-        PuzzleTheme("pin", "Pin", "A piece cannot move without exposing a more valuable piece behind it."),
-        PuzzleTheme("skewer", "Skewer", "A valuable piece is forced to move and exposes a less valuable piece behind it."),
-        PuzzleTheme("discoveredAttack", "Discovered attack", "Moving one piece uncovers an attack by another piece."),
-        PuzzleTheme("doubleCheck", "Double check", "Two pieces give check at once, so the king must move."),
-        PuzzleTheme("hangingPiece", "Hanging piece", "An enemy piece is left undefended and can simply be taken."),
-        PuzzleTheme("trappedPiece", "Trapped piece", "An enemy piece has no safe square to go to and is won."),
-        PuzzleTheme("deflection", "Deflection", "Lure a defending piece away from the square or job it protects."),
-        PuzzleTheme("attraction", "Attraction", "Force an enemy piece, often the king, onto a square where it can be hit."),
-        PuzzleTheme("sacrifice", "Sacrifice", "Give up material to gain a bigger advantage or a mating attack."),
-        PuzzleTheme("quietMove", "Quiet move", "A calm move, not a check or capture, that sets up an unstoppable threat."),
-        PuzzleTheme("advancedPawn", "Advanced pawn", "A pawn close to promotion decides the position."),
-        PuzzleTheme("endgame", "Endgame", "A tactic with few pieces left on the board."),
+    val all: List<PuzzleTheme> by Tr.localized { build() }
+
+    private fun build(): List<PuzzleTheme> = listOf(
+        PuzzleTheme("mateIn1", Tr.t("puz_mate_in1_label", "Mate in 1"), Tr.t("puz_mate_in1_blurb", "Checkmate on the very next move.")),
+        PuzzleTheme("mateIn2", Tr.t("puz_mate_in2_label", "Mate in 2"), Tr.t("puz_mate_in2_blurb", "Force checkmate in two moves, whatever the defender plays.")),
+        PuzzleTheme("mateIn3", Tr.t("puz_mate_in3_label", "Mate in 3"), Tr.t("puz_mate_in3_blurb", "Force checkmate in three moves.")),
+        PuzzleTheme("backRankMate", Tr.t("puz_back_rank_mate_label", "Back-rank mate"), Tr.t("puz_back_rank_mate_blurb", "The king is trapped on its first rank by its own pawns and a rook or queen delivers mate.")),
+        PuzzleTheme("smotheredMate", Tr.t("puz_smothered_mate_label", "Smothered mate"), Tr.t("puz_smothered_mate_blurb", "A knight checkmates a king that is boxed in by its own pieces.")),
+        PuzzleTheme("fork", Tr.t("puz_fork_label", "Fork"), Tr.t("puz_fork_blurb", "One piece attacks two or more enemy pieces at the same time.")),
+        PuzzleTheme("pin", Tr.t("puz_pin_label", "Pin"), Tr.t("puz_pin_blurb", "A piece cannot move without exposing a more valuable piece behind it.")),
+        PuzzleTheme("skewer", Tr.t("puz_skewer_label", "Skewer"), Tr.t("puz_skewer_blurb", "A valuable piece is forced to move and exposes a less valuable piece behind it.")),
+        PuzzleTheme("discoveredAttack", Tr.t("puz_discovered_attack_label", "Discovered attack"), Tr.t("puz_discovered_attack_blurb", "Moving one piece uncovers an attack by another piece.")),
+        PuzzleTheme("doubleCheck", Tr.t("puz_double_check_label", "Double check"), Tr.t("puz_double_check_blurb", "Two pieces give check at once, so the king must move.")),
+        PuzzleTheme("hangingPiece", Tr.t("puz_hanging_piece_label", "Hanging piece"), Tr.t("puz_hanging_piece_blurb", "An enemy piece is left undefended and can simply be taken.")),
+        PuzzleTheme("trappedPiece", Tr.t("puz_trapped_piece_label", "Trapped piece"), Tr.t("puz_trapped_piece_blurb", "An enemy piece has no safe square to go to and is won.")),
+        PuzzleTheme("deflection", Tr.t("puz_deflection_label", "Deflection"), Tr.t("puz_deflection_blurb", "Lure a defending piece away from the square or job it protects.")),
+        PuzzleTheme("attraction", Tr.t("puz_attraction_label", "Attraction"), Tr.t("puz_attraction_blurb", "Force an enemy piece, often the king, onto a square where it can be hit.")),
+        PuzzleTheme("sacrifice", Tr.t("puz_sacrifice_label", "Sacrifice"), Tr.t("puz_sacrifice_blurb", "Give up material to gain a bigger advantage or a mating attack.")),
+        PuzzleTheme("quietMove", Tr.t("puz_quiet_move_label", "Quiet move"), Tr.t("puz_quiet_move_blurb", "A calm move, not a check or capture, that sets up an unstoppable threat.")),
+        PuzzleTheme("advancedPawn", Tr.t("puz_advanced_pawn_label", "Advanced pawn"), Tr.t("puz_advanced_pawn_blurb", "A pawn close to promotion decides the position.")),
+        PuzzleTheme("endgame", Tr.t("puz_endgame_label", "Endgame"), Tr.t("puz_endgame_blurb", "A tactic with few pieces left on the board.")),
     )
 
     fun byId(id: String) = all.firstOrNull { it.id == id }

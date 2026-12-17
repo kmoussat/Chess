@@ -32,6 +32,8 @@ import kotlinx.coroutines.delay
 import puech.moussat.netchess.Achievement
 import puech.moussat.netchess.Achievements
 import puech.moussat.netchess.GameViewModel
+import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 
 private val Gold = Color(0xFFFFB300)
 private val FlameOrange = Color(0xFFFF7043)
@@ -43,7 +45,7 @@ fun AchievementsScreen(vm: GameViewModel) {
     val sv = vm.statsView()
     val unlocked = Achievements.all.count { vm.isUnlocked(it.id) }
     ScreenScaffold(vm, theme) {
-        TopBar("Achievements", "$unlocked of ${Achievements.all.size} unlocked", vm::openMenu)
+        TopBar(Str.t(R.string.ach_screen_title), Str.t(R.string.ach_unlocked_of, unlocked, Achievements.all.size), vm::openMenu)
         AdaptiveGrid {
             fullItem { StreakCard(vm) }
             for ((group, list) in Achievements.all.groupBy { it.group }) {
@@ -71,11 +73,11 @@ private fun StreakCard(vm: GameViewModel) {
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text("$streak day${if (streak == 1) "" else "s"}", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                Text("Daily puzzle streak", fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f))
+                Text(Str.plural(R.plurals.ach_streak_days, streak), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(Str.t(R.string.ach_daily_streak), fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f))
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("Best", fontSize = 11.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f))
+                Text(Str.t(R.string.ach_best), fontSize = 11.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f))
                 Text("$best", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
@@ -89,7 +91,7 @@ private fun StreakCard(vm: GameViewModel) {
             }
         }
         Text(
-            if (done) "Today's puzzle is solved. Come back tomorrow to keep the streak." else if (streak > 0) "Solve today's puzzle to extend your streak." else "Solve today's daily puzzle to start a streak.",
+            Str.t(if (done) R.string.ach_streak_done else if (streak > 0) R.string.ach_streak_extend else R.string.ach_streak_start),
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
     }
@@ -149,7 +151,7 @@ fun AchievementBanner(vm: GameViewModel, modifier: Modifier = Modifier) {
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("Achievement unlocked", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Gold)
+                    Text(Str.t(R.string.ach_unlocked_banner), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Gold)
                     Text(a.title, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.inverseOnSurface)
                     Text(a.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.8f))
                 }

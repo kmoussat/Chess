@@ -78,6 +78,8 @@ import chess.engine.GameStatus
 import chess.engine.Piece
 import puech.moussat.netchess.GameViewModel
 import puech.moussat.netchess.Mode
+import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 import puech.moussat.netchess.UiState
 
 private val Tight = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
@@ -187,11 +189,11 @@ fun GameScreen(vm: GameViewModel) {
     if (showHistory) HistoryDialog(vm, onClose = { showHistory = false })
     if (showImport) ImportDialog(onClose = { showImport = false }, onImport = vm::importText)
     vm.review?.let { ReviewDialog(it, onClose = vm::closeReview, onJump = { ply -> vm.closeReview(); vm.viewAt(ply) }) }
-    if (confirmResign) ConfirmDialog("Resign?", "The game will be lost.", "Resign", { confirmResign = false; vm.resign() }, { confirmResign = false })
+    if (confirmResign) ConfirmDialog(Str.t(R.string.game_resign_title), Str.t(R.string.game_resign_text), Str.t(R.string.game_resign), { confirmResign = false; vm.resign() }, { confirmResign = false })
     if (s.drawOfferPending) {
-        val offerer = if (s.position.turn == Color.WHITE) "White" else "Black"
-        val other = if (s.position.turn == Color.WHITE) "Black" else "White"
-        ConfirmDialog("Draw offered", "$offerer offers a draw. Does $other accept?", "Accept", { vm.answerDraw(true) }, { vm.answerDraw(false) }, "Decline")
+        val offerer = Str.t(if (s.position.turn == Color.WHITE) R.string.game_white else R.string.game_black)
+        val other = Str.t(if (s.position.turn == Color.WHITE) R.string.game_black else R.string.game_white)
+        ConfirmDialog(Str.t(R.string.game_draw_offered_title), Str.t(R.string.game_draw_offered_text, offerer, other), Str.t(R.string.game_accept), { vm.answerDraw(true) }, { vm.answerDraw(false) }, Str.t(R.string.game_decline))
     }
     s.promotion?.let {
         val color = s.position[it.first]?.color ?: s.position.turn
@@ -207,11 +209,11 @@ fun GameScreen(vm: GameViewModel) {
             else -> Tone.LOSS
         }
         val headline = when {
-            puzzle -> "Puzzle solved!"
-            tone == Tone.DRAW -> "Draw"
+            puzzle -> Str.t(R.string.game_headline_puzzle_solved)
+            tone == Tone.DRAW -> Str.t(R.string.game_headline_draw)
             s.settings.mode == Mode.TWO_PLAYER -> r.title
-            tone == Tone.WIN -> "You win!"
-            else -> "You lost"
+            tone == Tone.WIN -> Str.t(R.string.game_headline_win)
+            else -> Str.t(R.string.game_headline_loss)
         }
         ResultDialog(
             r, puzzle, tone, headline, s.puzzle,
@@ -226,9 +228,9 @@ private fun sharePgn(ctx: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
-        putExtra(Intent.EXTRA_SUBJECT, "Chess game")
+        putExtra(Intent.EXTRA_SUBJECT, Str.t(R.string.game_share_subject))
     }
-    ctx.startActivity(Intent.createChooser(send, "Share game").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    ctx.startActivity(Intent.createChooser(send, Str.t(R.string.game_share_title)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 
 private fun copyText(ctx: Context, text: String) {
@@ -240,10 +242,10 @@ private fun PlayerBar(vm: GameViewModel, s: UiState, painters: PiecePainters, th
     val color = if (top != s.flipped) Color.BLACK else Color.WHITE
     val mode = s.settings.mode
     val name = when {
-        mode == Mode.VS_COMPUTER && color != s.settings.humanColor -> "Computer (${s.settings.level.label})"
-        mode == Mode.VS_COMPUTER -> "You"
-        mode == Mode.PUZZLE -> if (color == s.settings.humanColor) "You" else "Defender"
-        else -> if (color == Color.WHITE) "White" else "Black"
+        mode == Mode.VS_COMPUTER && color != s.settings.humanColor -> Str.t(R.string.game_player_computer, s.settings.level.label)
+        mode == Mode.VS_COMPUTER -> Str.t(R.string.game_player_you)
+        mode == Mode.PUZZLE -> if (color == s.settings.humanColor) Str.t(R.string.game_player_you) else Str.t(R.string.game_player_defender)
+        else -> if (color == Color.WHITE) Str.t(R.string.game_white) else Str.t(R.string.game_black)
     }
     val captured = if (color == Color.WHITE) s.capturedByWhite else s.capturedByBlack
     val advantage = if (color == Color.WHITE) s.balance else -s.balance
@@ -267,7 +269,7 @@ private fun PlayerBar(vm: GameViewModel, s: UiState, painters: PiecePainters, th
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                name + if (s.thinking && mode == Mode.VS_COMPUTER && color != s.settings.humanColor) " – thinking…" else "",
+                if (s.thinking && mode == Mode.VS_COMPUTER && color != s.settings.humanColor) Str.t(R.string.game_player_thinking, name) else name,
                 fontWeight = FontWeight.SemiBold,
             )
             if (captured.isNotEmpty()) {
@@ -311,13 +313,13 @@ private fun EvalBar(cp: Int?, modifier: Modifier = Modifier.fillMaxWidth()) {
 
 @Composable
 private fun InfoLine(s: UiState, modifier: Modifier = Modifier.fillMaxWidth()) {
-    val side = if (s.position.turn == Color.WHITE) "White" else "Black"
+    val side = Str.t(if (s.position.turn == Color.WHITE) R.string.game_white else R.string.game_black)
     val text = when {
         s.notice != null -> s.notice
-        s.viewing -> "Move ${s.viewPly} of ${s.totalPlies} – replay"
-        s.result != null -> "${s.result.title} – ${s.result.reason}"
-        s.puzzle != null -> "$side to move · find the best move · rating ${s.puzzle.rating}"
-        s.claim != null && s.status != GameStatus.CHECK -> "Draw can be claimed (${s.claim})"
+        s.viewing -> Str.t(R.string.game_info_replay, s.viewPly, s.totalPlies)
+        s.result != null -> Str.t(R.string.game_info_result, s.result.title, s.result.reason)
+        s.puzzle != null -> Str.t(R.string.game_info_puzzle, side, s.puzzle.rating)
+        s.claim != null && s.status != GameStatus.CHECK -> Str.t(R.string.game_info_claim, s.claim)
         else -> null
     }
     Column(modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
@@ -330,13 +332,13 @@ private fun InfoLine(s: UiState, modifier: Modifier = Modifier.fillMaxWidth()) {
 
 @Composable
 private fun Header(theme: BoardTheme, s: UiState, onMenu: () -> Unit, modifier: Modifier = Modifier.fillMaxWidth()) {
-    val side = if (s.position.turn == Color.WHITE) "White" else "Black"
+    val side = Str.t(if (s.position.turn == Color.WHITE) R.string.game_white else R.string.game_black)
     val chip = when {
         s.result != null -> s.result.title to MaterialTheme.colorScheme.tertiaryContainer
-        s.thinking -> "Thinking…" to MaterialTheme.colorScheme.secondaryContainer
-        s.status == GameStatus.CHECK && !s.viewing -> "$side in check" to CheckRed.copy(alpha = 0.25f)
-        s.viewing -> "Replay" to MaterialTheme.colorScheme.secondaryContainer
-        else -> "$side to move" to MaterialTheme.colorScheme.secondaryContainer
+        s.thinking -> Str.t(R.string.game_chip_thinking) to MaterialTheme.colorScheme.secondaryContainer
+        s.status == GameStatus.CHECK && !s.viewing -> Str.t(R.string.game_chip_in_check, side) to CheckRed.copy(alpha = 0.25f)
+        s.viewing -> Str.t(R.string.game_chip_replay) to MaterialTheme.colorScheme.secondaryContainer
+        else -> Str.t(R.string.game_chip_to_move, side) to MaterialTheme.colorScheme.secondaryContainer
     }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -347,7 +349,7 @@ private fun Header(theme: BoardTheme, s: UiState, onMenu: () -> Unit, modifier: 
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             ThemeSwatch(theme, 22.dp, Modifier.clip(RoundedCornerShape(5.dp)))
             Spacer(Modifier.width(8.dp))
-            Text("Chess", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            Text(Str.t(R.string.game_app_title), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
         }
         Box(Modifier.clip(RoundedCornerShape(50)).background(chip.second).padding(horizontal = 12.dp, vertical = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -423,7 +425,7 @@ private fun MoveList(s: UiState, onJump: (Int) -> Unit, vertical: Boolean, modif
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            if (rows.isEmpty()) item { Text("Moves will appear here", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (rows.isEmpty()) item { Text(Str.t(R.string.game_moves_placeholder), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             itemsIndexed(rows) { i, pair ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("${i + 1}.", color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -491,21 +493,21 @@ private fun ActionBar(
     @Composable
     fun RowScope.Item(i: Int) {
         when (i) {
-            0 -> ActionButton(IconKind.PLUS, "New", true, onNew, Modifier.weight(1f), strong = true, compact = compact)
-            1 -> ActionButton(IconKind.UNDO, "Undo", s.canUndo, onUndo, Modifier.weight(1f), compact = compact)
-            2 -> ActionButton(IconKind.FLIP, "Flip", true, onFlip, Modifier.weight(1f), compact = compact)
-            3 -> ActionButton(IconKind.PALETTE, "Look", true, onSettings, Modifier.weight(1f), compact = compact)
-            4 -> ActionButton(IconKind.BULB, "Hint", !over && !s.viewing, onHint, Modifier.weight(1f), compact = compact)
-            5 -> ActionButton(if (s.claim != null) IconKind.CHECK else IconKind.EQUALS, if (s.claim != null) "Claim" else "Draw", !over && !puzzle && s.canUndo, onDraw, Modifier.weight(1f), compact = compact)
-            6 -> ActionButton(IconKind.FLAG, "Resign", !over && !puzzle && s.canUndo, onResign, Modifier.weight(1f), compact = compact)
+            0 -> ActionButton(IconKind.PLUS, Str.t(R.string.game_action_new), true, onNew, Modifier.weight(1f), strong = true, compact = compact)
+            1 -> ActionButton(IconKind.UNDO, Str.t(R.string.game_action_undo), s.canUndo, onUndo, Modifier.weight(1f), compact = compact)
+            2 -> ActionButton(IconKind.FLIP, Str.t(R.string.game_action_flip), true, onFlip, Modifier.weight(1f), compact = compact)
+            3 -> ActionButton(IconKind.PALETTE, Str.t(R.string.game_action_look), true, onSettings, Modifier.weight(1f), compact = compact)
+            4 -> ActionButton(IconKind.BULB, Str.t(R.string.game_action_hint), !over && !s.viewing, onHint, Modifier.weight(1f), compact = compact)
+            5 -> ActionButton(if (s.claim != null) IconKind.CHECK else IconKind.EQUALS, Str.t(if (s.claim != null) R.string.game_action_claim else R.string.game_action_draw), !over && !puzzle && s.canUndo, onDraw, Modifier.weight(1f), compact = compact)
+            6 -> ActionButton(IconKind.FLAG, Str.t(R.string.game_action_resign), !over && !puzzle && s.canUndo, onResign, Modifier.weight(1f), compact = compact)
             else -> Box(Modifier.weight(1f)) {
-                ActionButton(IconKind.MENU, "More", true, { setMenu(true) }, Modifier.fillMaxWidth(), compact = compact)
+                ActionButton(IconKind.MENU, Str.t(R.string.game_action_more), true, { setMenu(true) }, Modifier.fillMaxWidth(), compact = compact)
                 DropdownMenu(menu, { setMenu(false) }) {
-                    DropdownMenuItem({ Text("Review game") }, { setMenu(false); onReview() }, enabled = s.canUndo)
-                    DropdownMenuItem({ Text("History & stats") }, { setMenu(false); onHistory() })
-                    DropdownMenuItem({ Text("Share game (PGN)") }, { setMenu(false); onShare() }, enabled = s.canUndo)
-                    DropdownMenuItem({ Text("Copy position (FEN)") }, { setMenu(false); onCopyFen() })
-                    DropdownMenuItem({ Text("Import PGN / FEN") }, { setMenu(false); onImport() })
+                    DropdownMenuItem({ Text(Str.t(R.string.game_menu_review)) }, { setMenu(false); onReview() }, enabled = s.canUndo)
+                    DropdownMenuItem({ Text(Str.t(R.string.game_menu_history)) }, { setMenu(false); onHistory() })
+                    DropdownMenuItem({ Text(Str.t(R.string.game_menu_share)) }, { setMenu(false); onShare() }, enabled = s.canUndo)
+                    DropdownMenuItem({ Text(Str.t(R.string.game_menu_copy_fen)) }, { setMenu(false); onCopyFen() })
+                    DropdownMenuItem({ Text(Str.t(R.string.game_menu_import)) }, { setMenu(false); onImport() })
                 }
             }
         }

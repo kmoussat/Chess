@@ -1,7 +1,11 @@
 package chess.engine
 
 /** Draws a player may claim under FIDE Laws 9.2 (threefold repetition) and 9.3 (fifty-move rule). */
-enum class DrawClaim(val label: String) { REPETITION("threefold repetition"), FIFTY_MOVES("fifty-move rule") }
+enum class DrawClaim(private val labelEn: String) {
+    REPETITION("threefold repetition"), FIFTY_MOVES("fifty-move rule");
+
+    val label: String get() = Tr.t("content_draw_" + name.lowercase(), labelEn)
+}
 
 enum class GameStatus {
     ONGOING, CHECK, CHECKMATE, STALEMATE, DRAW_INSUFFICIENT_MATERIAL, DRAW_FIFTY_MOVES, DRAW_REPETITION;

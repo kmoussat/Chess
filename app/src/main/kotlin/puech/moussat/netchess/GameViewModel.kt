@@ -34,10 +34,23 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-enum class Mode(val label: String) { TWO_PLAYER("Two players"), VS_COMPUTER("Vs computer"), PUZZLE("Puzzles") }
+enum class Mode {
+    TWO_PLAYER, VS_COMPUTER, PUZZLE;
 
-enum class PuzzleKind(val label: String) {
-    DAILY("Daily puzzle"), THEMED("By theme");
+    val label: String get() = when (this) {
+        TWO_PLAYER -> Str.t(R.string.vm_mode_two_players)
+        VS_COMPUTER -> Str.t(R.string.vm_mode_vs_computer)
+        PUZZLE -> Str.t(R.string.vm_mode_puzzles)
+    }
+}
+
+enum class PuzzleKind {
+    DAILY, THEMED;
+
+    val label: String get() = when (this) {
+        DAILY -> Str.t(R.string.vm_puzzle_kind_daily)
+        THEMED -> Str.t(R.string.vm_puzzle_kind_themed)
+    }
 
     companion object {
         /** Old saves stored "MATE1"/"MATE2"; they open as the daily puzzle now. */
@@ -45,13 +58,16 @@ enum class PuzzleKind(val label: String) {
     }
 }
 
-enum class TimeControl(val label: String, val baseSec: Int, val incSec: Int) {
-    NONE("No clock", 0, 0),
-    BLITZ_3_2("3 + 2", 180, 2),
-    BLITZ_5("5 + 0", 300, 0),
-    RAPID_10("10 + 0", 600, 0),
-    RAPID_15_10("15 + 10", 900, 10),
-    CLASSIC_30("30 + 0", 1800, 0);
+enum class TimeControl(val baseSec: Int, val incSec: Int) {
+    NONE(0, 0),
+    BLITZ_3_2(180, 2),
+    BLITZ_5(300, 0),
+    RAPID_10(600, 0),
+    RAPID_15_10(900, 10),
+    CLASSIC_30(1800, 0);
+
+    /** "No clock", or "minutes + increment" (e.g. "3 + 2"). */
+    val label: String get() = if (this == NONE) Str.t(R.string.vm_time_none) else "${baseSec / 60} + $incSec"
 
     val enabled: Boolean get() = baseSec > 0
 }
@@ -70,22 +86,55 @@ data class GameSettings(
 data class GameResult(val winner: Color?, val reason: String) {
     val title: String
         get() = when {
-            reason == "puzzle solved" -> "Puzzle solved!"
-            winner == Color.WHITE -> "White wins"
-            winner == Color.BLACK -> "Black wins"
-            else -> "Draw"
+            reason == "puzzle solved" -> Str.t(R.string.vm_result_puzzle_solved)
+            winner == Color.WHITE -> Str.t(R.string.vm_result_white_wins)
+            winner == Color.BLACK -> Str.t(R.string.vm_result_black_wins)
+            else -> Str.t(R.string.vm_result_draw)
+        }
+    /** Display text for [reason] (which stays an English key for saving and comparing); unknown reasons are shown as they are. */
+    val reasonText: String
+        get() = when (reason) {
+            "resignation" -> Str.t(R.string.vm_reason_resignation)
+            "agreement" -> Str.t(R.string.vm_reason_agreement)
+            "time out" -> Str.t(R.string.vm_reason_time_out)
+            "time out, no mating material" -> Str.t(R.string.vm_reason_time_out_no_material)
+            "checkmate" -> Str.t(R.string.vm_reason_checkmate)
+            "stalemate" -> Str.t(R.string.vm_reason_stalemate)
+            "insufficient material" -> Str.t(R.string.vm_reason_insufficient_material)
+            "fifty-move rule" -> Str.t(R.string.vm_reason_fifty_move)
+            "threefold repetition" -> Str.t(R.string.vm_reason_threefold)
+            "puzzle solved" -> Str.t(R.string.vm_reason_puzzle_solved)
+            else -> reason
         }
     val pgn: String get() = when (winner) { Color.WHITE -> "1-0"; Color.BLACK -> "0-1"; null -> "1/2-1/2" }
 }
 
 enum class Screen { MENU, GAME, GAMES, LEARN, GUIDE, ENDGAMES, OPENINGS, ACHIEVEMENTS }
 
-enum class MenuSort(val label: String) { DIFFICULTY("Difficulty"), RECENT("Recent"), PROGRESS("Most moves") }
+enum class MenuSort {
+    DIFFICULTY, RECENT, PROGRESS;
+
+    val label: String get() = when (this) {
+        DIFFICULTY -> Str.t(R.string.vm_sort_difficulty)
+        RECENT -> Str.t(R.string.vm_sort_recent)
+        PROGRESS -> Str.t(R.string.vm_sort_most_moves)
+    }
+}
 
 /** How paused games are grouped in the main menu, hardest first. */
-enum class Category(val label: String) {
-    MASTER("Master"), STRONG("Strong"), CLUB("Club"), CASUAL("Casual"), BEGINNER("Beginner"),
-    TWO_PLAYERS("Two players"), PUZZLES("Puzzles"),
+enum class Category {
+    MASTER, STRONG, CLUB, CASUAL, BEGINNER,
+    TWO_PLAYERS, PUZZLES;
+
+    val label: String get() = when (this) {
+        MASTER -> Str.t(R.string.vm_cat_master)
+        STRONG -> Str.t(R.string.vm_cat_strong)
+        CLUB -> Str.t(R.string.vm_cat_club)
+        CASUAL -> Str.t(R.string.vm_cat_casual)
+        BEGINNER -> Str.t(R.string.vm_cat_beginner)
+        TWO_PLAYERS -> Str.t(R.string.vm_cat_two_players)
+        PUZZLES -> Str.t(R.string.vm_cat_puzzles)
+    }
 }
 
 /** A game that was set aside and can be resumed from the main menu. */
@@ -596,7 +645,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun startPuzzle(s: GameSettings, forceRandom: Boolean = false) {
         if (puzzles.isEmpty()) {
-            showNotice("No puzzles available")
+            showNotice(Str.t(R.string.vm_notice_no_puzzles))
             return
         }
         puzzleDaily = s.puzzleKind == PuzzleKind.DAILY && !forceRandom
@@ -726,7 +775,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             if (game.moves.size != plies || override != null) return@launch
             val computerScore = if (computer == Color.WHITE) white else -white
             if (computerScore <= 40) endWith(GameResult(null, "agreement"))
-            else showNotice("The computer declined the draw")
+            else showNotice(Str.t(R.string.vm_notice_computer_declined_draw))
         }
     }
 
@@ -740,7 +789,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun answerDraw(accept: Boolean) {
         drawOffer = false
         if (accept) endWith(GameResult(null, "agreement")) else {
-            showNotice("Draw declined")
+            showNotice(Str.t(R.string.vm_notice_draw_declined))
             refresh()
         }
     }
@@ -773,7 +822,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             refresh()
             return
         }
-        showNotice("Thinking…")
+        showNotice(Str.t(R.string.vm_notice_thinking))
         val hintHistory = game.historyHashes()
         hintJob = viewModelScope.launch {
             val m = withContext(Dispatchers.Default) { Searcher(5, 2500).bestMove(pos, hintHistory) }
@@ -998,7 +1047,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val mates = after.inCheck() && after.legalMoves().isEmpty()
         if (move != expected && !mates) {
             event = MoveEvent(++serial, EventKind.WRONG, null, false)
-            showNotice("Not the right move – try again")
+            showNotice(Str.t(R.string.vm_notice_wrong_move))
             refresh()
             return
         }

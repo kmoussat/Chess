@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Great games -->
+    <string name="learn_games_title">Great games</string>
+    <string name="learn_games_subtitle">Watch history\'s famous games move by move</string>
+    <string name="learn_game_players">%1$s vs %2$s</string>
+    <string name="learn_game_start">The start</string>
+    <string name="learn_game_result">Result: %1$s. %2$s</string>
+    <string name="learn_game_speed_slow">Slow</string>
+    <string name="learn_game_speed_normal">Normal</string>
+    <string name="learn_game_speed_fast">Fast</string>
+    <string name="learn_game_play_on">Play on</string>
+
+    <!-- Lessons -->
+    <string name="learn_title">Learn chess</string>
+    <plurals name="learn_lessons_completed">
+        <item quantity="one">%1$d of %2$d lesson completed</item>
+        <item quantity="other">%1$d of %2$d lessons completed</item>
+    </plurals>
+    <plurals name="learn_steps">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
+    <string name="learn_step_of">Step %1$d of %2$d</string>
+    <string name="learn_lesson_complete">Lesson complete</string>
+    <string name="learn_next_lesson">Next: %1$s</string>
+    <string name="learn_all_lessons">All lessons</string>
+    <string name="learn_your_turn">Your turn</string>
+    <string name="learn_not_quite">Not quite. Try again.</string>
+    <string name="learn_skipped">Skipped.</string>
+    <string name="learn_back">Back</string>
+    <string name="learn_skip">Skip</string>
+    <string name="learn_next">Next</string>
+    <string name="learn_finish">Finish</string>
+
+    <!-- Piece guide -->
+    <string name="learn_guide_title">Piece guide</string>
+    <string name="learn_guide_subtitle">What each piece does</string>
+    <string name="learn_guide_how_it_moves">How it moves</string>
+    <string name="learn_guide_special">Special</string>
+    <string name="learn_guide_tip">Tip</string>
+    <string name="learn_guide_dots_note">The dots show every square this piece can reach in the example position.</string>
+    <string name="learn_guide_tip_line">Tip: %1$s</string>
+    <string name="learn_guide_close">Close</string>
+
+    <!-- Endgame trainer -->
+    <string name="train_end_title">Endgame trainer</string>
+    <string name="train_end_subtitle">Practise the finishing techniques against the computer</string>
+    <string name="train_end_not_solved">Not solved yet</string>
+    <plurals name="train_end_solved">
+        <item quantity="one">Solved %d time</item>
+        <item quantity="other">Solved %d times</item>
+    </plurals>
+    <plurals name="train_end_best">
+        <item quantity="one">best %d move</item>
+        <item quantity="other">best %d moves</item>
+    </plurals>
+    <string name="train_end_goal_mate">Goal: checkmate before the 50-move rule</string>
+    <string name="train_end_goal_promote">Goal: promote the pawn safely</string>
+    <plurals name="train_end_promoted">
+        <item quantity="one">Promoted in %d move. The pawn is a queen and the win is secure.</item>
+        <item quantity="other">Promoted in %d moves. The pawn is a queen and the win is secure.</item>
+    </plurals>
+    <plurals name="train_end_checkmate_in">
+        <item quantity="one">Checkmate in %d move!</item>
+        <item quantity="other">Checkmate in %d moves!</item>
+    </plurals>
+    <string name="train_end_checkmated">You were checkmated.</string>
+    <string name="train_end_stalemate">Stalemate: that is a draw, not a win. Leave the king a move unless it is mate.</string>
+    <string name="train_end_draw">The game ended in a draw.</string>
+    <string name="train_end_claimable_draw">The %1$s would allow a draw. Look for a faster plan.</string>
+    <string name="train_end_pawn_lost">The pawn was lost.</string>
+    <string name="train_end_position_of">Position %1$d of %2$d</string>
+    <string name="train_move_n">Move %1$d</string>
+    <string name="train_thinking">thinking...</string>
+    <string name="train_action_hint">Hint</string>
+    <string name="train_action_undo">Undo</string>
+    <string name="train_action_restart">Restart</string>
+    <string name="train_action_new">New</string>
+    <string name="train_action_next">Next</string>
+    <string name="train_action_study">Study</string>
+    <string name="train_end_well_done">Well done!</string>
+    <string name="train_end_not_this_time">Not this time</string>
+    <string name="train_end_another_position">Another position</string>
+    <string name="train_end_next_position">Next position</string>
+    <string name="train_end_try_again">Try again</string>
+    <string name="train_end_view_board">View board</string>
+
+    <!-- Opening trainer -->
+    <string name="train_open_title">Opening trainer</string>
+    <string name="train_open_subtitle">Learn the first moves, then practise them from memory</string>
+    <string name="train_open_random_drill">Random drill</string>
+    <string name="train_open_play_as_white">Play as White</string>
+    <string name="train_open_play_as_black">Play as Black</string>
+    <string name="train_open_best_accuracy">Best accuracy: %1$d%%</string>
+    <string name="train_open_you_play_white">You play White</string>
+    <string name="train_open_you_play_black">You play Black</string>
+    <string name="train_open_mode_study">Study</string>
+    <string name="train_open_mode_practice">Practice</string>
+    <string name="train_open_the_idea">The idea</string>
+    <string name="train_open_natural_move">A natural developing move.</string>
+    <string name="train_open_end_of_line">That is the end of the line. Switch to Practice to play it from memory.</string>
+    <string name="train_open_status_opponent">opponent...</string>
+    <string name="train_open_status_your_move">your move</string>
+    <string name="train_open_play_book_white">Play the book moves for White. The computer plays the other side.</string>
+    <string name="train_open_play_book_black">Play the book moves for Black. The computer plays the other side.</string>
+    <string name="train_open_accuracy_so_far">Accuracy so far: %1$d%%</string>
+    <string name="train_open_not_book">That is not the book move. Try again.</string>
+    <string name="train_open_look_arrow">Look at the arrow: that is the book move.</string>
+    <string name="train_open_book_move_is">The book move is %1$s. Let\'s play it and go on.</string>
+    <string name="train_open_practise_line">Practise this line</string>
+    <string name="train_open_perfect">Perfect!</string>
+    <string name="train_open_line_complete">Line complete</string>
+    <string name="train_open_accuracy_result">Accuracy %1$d%% (%2$d of %3$d moves right at the first try).</string>
+    <string name="train_open_practise_again">Practise again</string>
+    <string name="train_open_play_on">Play on</string>
+    <string name="train_open_next_opening">Next opening</string>
+    <string name="train_open_all">All</string>
+</resources>

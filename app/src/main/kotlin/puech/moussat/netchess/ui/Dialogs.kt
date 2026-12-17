@@ -73,14 +73,16 @@ import puech.moussat.netchess.GameViewModel
 import puech.moussat.netchess.HistoryEntry
 import puech.moussat.netchess.Mode
 import puech.moussat.netchess.PuzzleKind
+import puech.moussat.netchess.R
 import puech.moussat.netchess.ReviewState
+import puech.moussat.netchess.Str
 import puech.moussat.netchess.TimeControl
 import puech.moussat.netchess.previewState
 import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit, dismissLabel: String = "Cancel") {
+fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit, dismissLabel: String = Str.t(R.string.dlg_cancel)) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -116,10 +118,10 @@ fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, s
                     ) { ChessIcon(icon, accent, 56.dp) }
                     Text(headline, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
                     Text(
-                        if (puzzle) "Nicely found. Rating ${solvedPuzzle?.rating ?: ""}" else when (tone) {
-                            Tone.WIN -> "${r.title} by ${r.reason}"
-                            Tone.LOSS -> "${r.title} by ${r.reason}. Every loss teaches something."
-                            Tone.DRAW -> "Drawn by ${r.reason}"
+                        if (puzzle) Str.t(R.string.dlg_result_puzzle_found, solvedPuzzle?.rating ?: "") else when (tone) {
+                            Tone.WIN -> Str.t(R.string.dlg_result_win_by, r.title, r.reason)
+                            Tone.LOSS -> Str.t(R.string.dlg_result_loss_by, r.title, r.reason)
+                            Tone.DRAW -> Str.t(R.string.dlg_result_draw_by, r.reason)
                         },
                         fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -128,9 +130,9 @@ fun ResultDialog(r: GameResult, puzzle: Boolean, tone: Tone, headline: String, s
                         Text(t.blurb, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Spacer(Modifier.height(8.dp))
-                    androidx.compose.material3.Button(onNew, Modifier.fillMaxWidth()) { Text(if (puzzle) "Next puzzle" else "New game", fontWeight = FontWeight.Bold) }
-                    if (!puzzle) androidx.compose.material3.FilledTonalButton(onReview, Modifier.fillMaxWidth()) { Text("Review the game") }
-                    TextButton(onClose) { Text("View board") }
+                    androidx.compose.material3.Button(onNew, Modifier.fillMaxWidth()) { Text(Str.t(if (puzzle) R.string.dlg_result_next_puzzle else R.string.dlg_result_new_game), fontWeight = FontWeight.Bold) }
+                    if (!puzzle) androidx.compose.material3.FilledTonalButton(onReview, Modifier.fillMaxWidth()) { Text(Str.t(R.string.dlg_result_review)) }
+                    TextButton(onClose) { Text(Str.t(R.string.dlg_result_view_board)) }
                 }
             }
         }
@@ -165,7 +167,7 @@ private fun Confetti(modifier: Modifier) {
 fun PromotionDialog(color: Color, painters: PiecePainters, theme: BoardTheme, onPick: (PieceType) -> Unit, onCancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCancel,
-        title = { Text("Promote to") },
+        title = { Text(Str.t(R.string.dlg_promote_title)) },
         text = {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 for (t in listOf(PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT)) {
@@ -177,7 +179,7 @@ fun PromotionDialog(color: Color, painters: PiecePainters, theme: BoardTheme, on
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onCancel) { Text("Cancel") } },
+        dismissButton = { TextButton(onCancel) { Text(Str.t(R.string.dlg_cancel)) } },
     )
 }
 
@@ -194,27 +196,29 @@ fun NewGameDialog(initial: GameSettings, onDismiss: () -> Unit, onStart: (GameSe
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New game") },
+        title = { Text(Str.t(R.string.dlg_new_game_title)) },
         text = {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Chips("Mode", Mode.entries, mode, { it.label }) { mode = it }
+                Chips(Str.t(R.string.dlg_chip_mode), Mode.entries, mode, { it.label }) { mode = it }
                 when (mode) {
                     Mode.VS_COMPUTER -> {
-                        Chips("You play", listOf("White", "Black", "Random"), if (random) "Random" else if (color == Color.WHITE) "White" else "Black", { it }) {
+                        Chips(Str.t(R.string.dlg_chip_you_play), listOf("White", "Black", "Random"), if (random) "Random" else if (color == Color.WHITE) "White" else "Black", {
+                            Str.t(when (it) { "White" -> R.string.dlg_side_white; "Black" -> R.string.dlg_side_black; else -> R.string.dlg_side_random })
+                        }) {
                             random = it == "Random"
                             if (it == "White") color = Color.WHITE
                             if (it == "Black") color = Color.BLACK
                         }
-                        Chips("Level", Level.entries, level, { it.label }) { level = it }
-                        Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
+                        Chips(Str.t(R.string.dlg_chip_level), Level.entries, level, { it.label }) { level = it }
+                        Chips(Str.t(R.string.dlg_chip_time), TimeControl.entries, tc, { it.label }) { tc = it }
                     }
-                    Mode.TWO_PLAYER -> Chips("Time", TimeControl.entries, tc, { it.label }) { tc = it }
+                    Mode.TWO_PLAYER -> Chips(Str.t(R.string.dlg_chip_time), TimeControl.entries, tc, { it.label }) { tc = it }
                     Mode.PUZZLE -> {
-                        Chips("Puzzle", PuzzleKind.entries, pk, { it.label }) { pk = it }
+                        Chips(Str.t(R.string.dlg_chip_puzzle), PuzzleKind.entries, pk, { it.label }) { pk = it }
                         if (pk == PuzzleKind.THEMED) {
-                            Chips("Theme", chess.engine.PuzzleThemes.all.map { it.id }, theme, { chess.engine.PuzzleThemes.label(it) }) { theme = it }
+                            Chips(Str.t(R.string.dlg_chip_theme), chess.engine.PuzzleThemes.all.map { it.id }, theme, { chess.engine.PuzzleThemes.label(it) }) { theme = it }
                             Text(chess.engine.PuzzleThemes.byId(theme)?.blurb ?: "", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Chips("Level", chess.engine.PuzzleLevel.entries, plevel, { it.label }) { plevel = it }
+                            Chips(Str.t(R.string.dlg_chip_level), chess.engine.PuzzleLevel.entries, plevel, { it.label }) { plevel = it }
                         }
                     }
                 }
@@ -224,9 +228,9 @@ fun NewGameDialog(initial: GameSettings, onDismiss: () -> Unit, onStart: (GameSe
             TextButton({
                 val human = if (random) (if (kotlin.random.Random.nextBoolean()) Color.WHITE else Color.BLACK) else color
                 onStart(GameSettings(mode, human, level, tc, pk, theme, plevel))
-            }) { Text("Start") }
+            }) { Text(Str.t(R.string.dlg_start)) }
         },
-        dismissButton = { TextButton(onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onDismiss) { Text(Str.t(R.string.dlg_cancel)) } },
     )
 }
 
@@ -259,8 +263,8 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Look & settings", fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    TextButton(onClose) { Text("Done") }
+                    Text(Str.t(R.string.dlg_settings_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    TextButton(onClose) { Text(Str.t(R.string.dlg_done)) }
                 }
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     BoardView(
@@ -269,7 +273,7 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                     )
                 }
 
-                Text("Theme", fontWeight = FontWeight.SemiBold)
+                Text(Str.t(R.string.dlg_settings_theme), fontWeight = FontWeight.SemiBold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Themes.presets.forEach { t ->
                         FilterChip(
@@ -288,15 +292,17 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                                 )
                             }
                         },
-                        label = { Text("Custom") },
+                        label = { Text(Str.t(R.string.dlg_settings_custom)) },
                         leadingIcon = { ChessIcon(IconKind.PALETTE, MaterialTheme.colorScheme.onSurfaceVariant, 18.dp) },
                     )
                 }
 
                 if (look.themeId == "custom") {
-                    Text("Custom colours", fontWeight = FontWeight.SemiBold)
-                    Chips("Edit", listOf("Light squares", "Dark squares", "White pieces", "Black pieces"), listOf("Light squares", "Dark squares", "White pieces", "Black pieces")[target], { it }) {
-                        target = listOf("Light squares", "Dark squares", "White pieces", "Black pieces").indexOf(it)
+                    Text(Str.t(R.string.dlg_settings_custom_colours), fontWeight = FontWeight.SemiBold)
+                    Chips(Str.t(R.string.dlg_settings_edit), listOf(0, 1, 2, 3), target, {
+                        Str.t(when (it) { 0 -> R.string.dlg_settings_light_squares; 1 -> R.string.dlg_settings_dark_squares; 2 -> R.string.dlg_settings_white_pieces; else -> R.string.dlg_settings_black_pieces })
+                    }) {
+                        target = it
                     }
                     val current = when (target) { 0 -> look.customLight; 1 -> look.customDark; 2 -> look.customWhite; else -> look.customBlack }
                     ColorSliders(current) { argb ->
@@ -312,33 +318,33 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                 }
 
                 HorizontalDivider()
-                Text("Accessibility", fontWeight = FontWeight.SemiBold)
-                Chips("Text size", listOf(1f, 1.3f, 1.6f), look.textScale, { when (it) { 1f -> "Normal"; 1.3f -> "Large"; else -> "Extra large" } }) { v ->
+                Text(Str.t(R.string.dlg_settings_accessibility), fontWeight = FontWeight.SemiBold)
+                Chips(Str.t(R.string.dlg_settings_text_size), listOf(1f, 1.3f, 1.6f), look.textScale, { Str.t(when (it) { 1f -> R.string.dlg_settings_text_normal; 1.3f -> R.string.dlg_settings_text_large; else -> R.string.dlg_settings_text_xlarge }) }) { v ->
                     update { it.copy(textScale = v) }
                     // fonts are applied when the activity is created, so rebuild it now
                     var c: Context? = ctxA
                     while (c is android.content.ContextWrapper) { if (c is android.app.Activity) { c.recreate(); break }; c = c.baseContext }
                 }
-                Chips("Colour vision", ColorVision.entries, runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF), { it.label }) { v -> update { it.copy(colorVision = v.name) } }
+                Chips(Str.t(R.string.dlg_settings_colour_vision), ColorVision.entries, runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF), { it.label }) { v -> update { it.copy(colorVision = v.name) } }
                 Text(runCatching { ColorVision.valueOf(look.colorVision) }.getOrDefault(ColorVision.OFF).note, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 HorizontalDivider()
-                SwitchRow("Sound effects", look.sound) { v -> update { it.copy(sound = v) } }
-                SwitchRow("Haptic feedback", look.haptics) { v -> update { it.copy(haptics = v) } }
-                SwitchRow("Piece animations", look.animations) { v -> update { it.copy(animations = v) } }
-                SwitchRow("Show legal moves", look.showLegalMoves) { v -> update { it.copy(showLegalMoves = v) } }
-                SwitchRow("Board coordinates", look.showCoordinates) { v -> update { it.copy(showCoordinates = v) } }
-                SwitchRow("Evaluation bar (computer analysis)", look.evalBar) { v -> update { it.copy(evalBar = v) } }
-                SwitchRow("High-contrast highlights", look.highContrast) { v -> update { it.copy(highContrast = v) } }
-                SwitchRow("Theme animations (snow, bats, bubbles ...)", look.decorations) { v -> update { it.copy(decorations = v) } }
-                SwitchRow("3D board tilt", look.tilt3d) { v -> update { it.copy(tilt3d = v) } }
-                SwitchRow("Match app icon to theme", look.themedIcon) { v -> update { it.copy(themedIcon = v) } }
-                Text("The launcher may take a moment to show the new icon.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SwitchRow(Str.t(R.string.dlg_settings_sound), look.sound) { v -> update { it.copy(sound = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_haptics), look.haptics) { v -> update { it.copy(haptics = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_animations), look.animations) { v -> update { it.copy(animations = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_legal_moves), look.showLegalMoves) { v -> update { it.copy(showLegalMoves = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_coordinates), look.showCoordinates) { v -> update { it.copy(showCoordinates = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_eval_bar), look.evalBar) { v -> update { it.copy(evalBar = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_high_contrast), look.highContrast) { v -> update { it.copy(highContrast = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_decorations), look.decorations) { v -> update { it.copy(decorations = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_tilt), look.tilt3d) { v -> update { it.copy(tilt3d = v) } }
+                SwitchRow(Str.t(R.string.dlg_settings_themed_icon), look.themedIcon) { v -> update { it.copy(themedIcon = v) } }
+                Text(Str.t(R.string.dlg_settings_icon_note), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val ctxW = LocalContext.current
                 androidx.compose.material3.FilledTonalButton({
                     if (puech.moussat.netchess.DailyWidgetProvider.isPinSupported(ctxW)) puech.moussat.netchess.DailyWidgetProvider.requestPin(ctxW)
-                    else android.widget.Toast.makeText(ctxW, "Long-press an empty spot on your home screen, open Widgets and choose Chess.", android.widget.Toast.LENGTH_LONG).show()
-                }, Modifier.fillMaxWidth()) { Text("Add the daily puzzle widget to the home screen") }
-                Text("About", fontWeight = FontWeight.SemiBold)
+                    else android.widget.Toast.makeText(ctxW, Str.t(R.string.dlg_settings_widget_toast), android.widget.Toast.LENGTH_LONG).show()
+                }, Modifier.fillMaxWidth()) { Text(Str.t(R.string.dlg_settings_add_widget)) }
+                Text(Str.t(R.string.dlg_settings_about), fontWeight = FontWeight.SemiBold)
                 androidx.compose.material3.OutlinedButton({
                     try {
                         ctxW.startActivity(
@@ -346,10 +352,10 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                         )
                     } catch (e: Exception) {
-                        android.widget.Toast.makeText(ctxW, "No web browser found. Privacy policy: kxkomega-alt.github.io/privacy/chess", android.widget.Toast.LENGTH_LONG).show()
+                        android.widget.Toast.makeText(ctxW, Str.t(R.string.dlg_settings_no_browser), android.widget.Toast.LENGTH_LONG).show()
                     }
-                }, Modifier.fillMaxWidth()) { Text("Privacy policy") }
-                Text("The app has no internet access and collects no data. Puzzles: Lichess database (CC0).", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }, Modifier.fillMaxWidth()) { Text(Str.t(R.string.dlg_settings_privacy)) }
+                Text(Str.t(R.string.dlg_settings_privacy_note), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             }
         }
@@ -394,45 +400,45 @@ fun HistoryDialog(vm: GameViewModel, onClose: () -> Unit) {
     var entries by remember { mutableStateOf(vm.history()) }
     val vsComputer = entries.filter { it.mode == Mode.VS_COMPUTER }
     fun outcome(e: HistoryEntry) = when {
-        e.mode == Mode.TWO_PLAYER -> when (e.winner) { Color.WHITE -> "White won"; Color.BLACK -> "Black won"; null -> "Draw" }
-        e.winner == null -> "Draw"
-        e.winner == e.humanColor -> "Won"
-        else -> "Lost"
+        e.mode == Mode.TWO_PLAYER -> when (e.winner) { Color.WHITE -> Str.t(R.string.dlg_history_white_won); Color.BLACK -> Str.t(R.string.dlg_history_black_won); null -> Str.t(R.string.dlg_history_draw) }
+        e.winner == null -> Str.t(R.string.dlg_history_draw)
+        e.winner == e.humanColor -> Str.t(R.string.dlg_history_won)
+        else -> Str.t(R.string.dlg_history_lost)
     }
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("History & stats") },
+        title = { Text(Str.t(R.string.dlg_history_title)) },
         text = {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val w = vsComputer.count { it.winner == it.humanColor }
                 val d = vsComputer.count { it.winner == null }
                 val l = vsComputer.size - w - d
-                Text("Vs computer: $w won · $d drawn · $l lost", fontWeight = FontWeight.Medium)
-                Text("Puzzles solved: ${vm.ui.puzzleSolvedCount}", fontSize = 13.sp)
+                Text(Str.t(R.string.dlg_history_vs_computer, w, d, l), fontWeight = FontWeight.Medium)
+                Text(Str.t(R.string.dlg_history_puzzles_solved, vm.ui.puzzleSolvedCount), fontSize = 13.sp)
                 HorizontalDivider()
-                if (entries.isEmpty()) Text("Finished games will appear here.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (entries.isEmpty()) Text(Str.t(R.string.dlg_history_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 LazyColumn(Modifier.heightIn(max = 340.dp)) {
                     items(entries) { e ->
                         Column(
                             Modifier.fillMaxWidth().clickable { vm.loadFromHistory(e); onClose() }.padding(vertical = 8.dp),
                         ) {
                             Text(
-                                "${outcome(e)} · ${if (e.mode == Mode.VS_COMPUTER) "vs ${e.level?.label ?: "computer"}" else "two players"}",
+                                Str.t(R.string.dlg_history_entry_title, outcome(e), if (e.mode == Mode.VS_COMPUTER) Str.t(R.string.dlg_history_vs_level, e.level?.label ?: Str.t(R.string.dlg_history_computer)) else Str.t(R.string.dlg_history_two_players)),
                                 fontWeight = FontWeight.Medium,
                             )
                             Text(
-                                "${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.time))} · ${(e.plies + 1) / 2} moves · ${e.reason}",
+                                Str.t(R.string.dlg_history_entry_detail, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.time)), Str.plural(R.plurals.dlg_history_moves, (e.plies + 1) / 2), e.reason),
                                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         HorizontalDivider()
                     }
                 }
-                if (entries.isNotEmpty()) Text("Tap a game to open it (replaces the current game).", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (entries.isNotEmpty()) Text(Str.t(R.string.dlg_history_tap_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(onClose) { Text("Close") } },
-        dismissButton = { if (entries.isNotEmpty()) TextButton({ vm.clearHistory(); entries = emptyList() }) { Text("Clear") } },
+        confirmButton = { TextButton(onClose) { Text(Str.t(R.string.dlg_close)) } },
+        dismissButton = { if (entries.isNotEmpty()) TextButton({ vm.clearHistory(); entries = emptyList() }) { Text(Str.t(R.string.dlg_history_clear)) } },
     )
 }
 
@@ -442,24 +448,29 @@ fun HistoryDialog(vm: GameViewModel, onClose: () -> Unit) {
 fun ReviewDialog(state: ReviewState, onClose: () -> Unit, onJump: (Int) -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("Game review") },
+        title = { Text(Str.t(R.string.dlg_review_title)) },
         text = {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (state.running) {
-                    Text("Analysing with the computer… ${(state.progress * 100).toInt()}%")
+                    Text(Str.t(R.string.dlg_review_analysing, (state.progress * 100).toInt()))
                     LinearProgressIndicator(progress = { state.progress }, Modifier.fillMaxWidth())
                 } else {
                     for (side in listOf(Color.WHITE, Color.BLACK)) {
                         val mine = state.entries.filter { it.mover == side }
                         Text(
-                            "${if (side == Color.WHITE) "White" else "Black"}: " +
-                                "${mine.count { it.label == "??" }} blunders · ${mine.count { it.label == "?" }} mistakes · ${mine.count { it.label == "?!" }} inaccuracies",
+                            Str.t(
+                                R.string.dlg_review_side_summary,
+                                Str.t(if (side == Color.WHITE) R.string.dlg_side_white else R.string.dlg_side_black),
+                                Str.plural(R.plurals.dlg_review_blunders, mine.count { it.label == "??" }),
+                                Str.plural(R.plurals.dlg_review_mistakes, mine.count { it.label == "?" }),
+                                Str.plural(R.plurals.dlg_review_inaccuracies, mine.count { it.label == "?!" }),
+                            ),
                             fontWeight = FontWeight.Medium,
                         )
                     }
                     EvalChart(state.evals)
                     val flagged = state.entries.filter { it.label.isNotEmpty() }
-                    if (flagged.isEmpty()) Text("No significant mistakes found.")
+                    if (flagged.isEmpty()) Text(Str.t(R.string.dlg_review_none))
                     else LazyColumn(Modifier.heightIn(max = 240.dp)) {
                         items(flagged) { e ->
                             Row(
@@ -471,11 +482,11 @@ fun ReviewDialog(state: ReviewState, onClose: () -> Unit, onJump: (Int) -> Unit)
                             }
                         }
                     }
-                    Text("Tap a move to see the position. Scores come from a quick computer search, so treat them as a guide.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(Str.t(R.string.dlg_review_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         },
-        confirmButton = { TextButton(onClose) { Text("Close") } },
+        confirmButton = { TextButton(onClose) { Text(Str.t(R.string.dlg_close)) } },
     )
 }
 
@@ -506,18 +517,18 @@ fun ImportDialog(onClose: () -> Unit, onImport: (String) -> Boolean) {
     val ctx = LocalContext.current
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("Import PGN or FEN") },
+        title = { Text(Str.t(R.string.dlg_import_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(text, { text = it; error = false }, Modifier.fillMaxWidth().height(180.dp), isError = error, placeholder = { Text("Paste a game (PGN) or a position (FEN)") })
-                if (error) Text("That is not a valid PGN or FEN.", color = CheckRed, fontSize = 13.sp)
+                OutlinedTextField(text, { text = it; error = false }, Modifier.fillMaxWidth().height(180.dp), isError = error, placeholder = { Text(Str.t(R.string.dlg_import_placeholder)) })
+                if (error) Text(Str.t(R.string.dlg_import_error), color = CheckRed, fontSize = 13.sp)
                 TextButton({
                     val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     cm.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.let { text = it.toString(); error = false }
-                }) { Text("Paste from clipboard") }
+                }) { Text(Str.t(R.string.dlg_import_paste)) }
             }
         },
-        confirmButton = { TextButton({ if (onImport(text)) onClose() else error = true }, enabled = text.isNotBlank()) { Text("Import") } },
-        dismissButton = { TextButton(onClose) { Text("Cancel") } },
+        confirmButton = { TextButton({ if (onImport(text)) onClose() else error = true }, enabled = text.isNotBlank()) { Text(Str.t(R.string.dlg_import_button)) } },
+        dismissButton = { TextButton(onClose) { Text(Str.t(R.string.dlg_cancel)) } },
     )
 }

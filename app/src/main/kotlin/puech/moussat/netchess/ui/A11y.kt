@@ -1,5 +1,6 @@
 package puech.moussat.netchess.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,11 +9,16 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import chess.engine.Color as ChessColor
 import puech.moussat.netchess.Category
+import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 
-enum class ColorVision(val label: String, val note: String) {
-    OFF("Standard", "Default colours."),
-    RED_GREEN("Red-green", "For protanopia and deuteranopia: blue and orange highlights, no red-green pairs."),
-    BLUE_YELLOW("Blue-yellow", "For tritanopia: red and blue highlights, no blue-yellow pairs."),
+enum class ColorVision(@StringRes private val labelRes: Int, @StringRes private val noteRes: Int) {
+    OFF(R.string.a11y_cv_standard, R.string.a11y_cv_standard_note),
+    RED_GREEN(R.string.a11y_cv_red_green, R.string.a11y_cv_red_green_note),
+    BLUE_YELLOW(R.string.a11y_cv_blue_yellow, R.string.a11y_cv_blue_yellow_note);
+
+    val label: String get() = Str.t(labelRes)
+    val note: String get() = Str.t(noteRes)
 }
 
 /** App-wide colour-vision palette. Reading these properties inside composables or draw code subscribes to changes. */

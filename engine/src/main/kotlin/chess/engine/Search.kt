@@ -313,12 +313,14 @@ class Searcher(
 }
 
 /** Difficulty levels shown in the UI. */
-enum class Level(val label: String, val depth: Int, val randomness: Int, val timeMs: Long) {
+enum class Level(private val labelEn: String, val depth: Int, val randomness: Int, val timeMs: Long) {
     BEGINNER("Beginner", 1, 150, 500),
     CASUAL("Casual", 2, 60, 1000),
     CLUB("Club", 3, 15, 2500),
     STRONG("Strong", 5, 0, 5000),
     MASTER("Master", 8, 0, 10000);
+
+    val label: String get() = Tr.t("content_level_" + name.lowercase(), labelEn)
 
     fun searcher() = Searcher(depth, timeMs, randomness)
 }

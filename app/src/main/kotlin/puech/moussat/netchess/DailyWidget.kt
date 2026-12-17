@@ -154,12 +154,12 @@ object WidgetRenderer {
         }
 
         var y = ty
-        y += text("Daily puzzle", unit * 1.15f, fg, bold, y) + unit * 0.3f
+        y += text(Str.t(R.string.widget_daily_puzzle), unit * 1.15f, fg, bold, y) + unit * 0.3f
         if (puzzle != null) {
-            val side = if (puzzle.userColor == Color.WHITE) "White" else "Black"
-            val line = if (landscape) "$side to move · rating ${puzzle.rating}" else "$side · ${puzzle.rating}"
+            val side = Str.t(if (puzzle.userColor == Color.WHITE) R.string.widget_white else R.string.widget_black)
+            val line = if (landscape) Str.t(R.string.widget_side_to_move_rating, side, puzzle.rating) else Str.t(R.string.widget_side_rating, side, puzzle.rating)
             y += text(line, unit * 0.85f, muted, base, y, if (landscape) 2 else 1) + unit * 0.45f
-        } else y += text("No puzzle available", unit * 0.85f, muted, base, y) + unit * 0.45f
+        } else y += text(Str.t(R.string.widget_no_puzzle), unit * 0.85f, muted, base, y) + unit * 0.45f
 
         // streak line with a drawn flame (or a tick when today's puzzle is done)
         val iconSize = unit * 1.05f
@@ -186,17 +186,17 @@ object WidgetRenderer {
             c.drawPath(p, paint)
         }
         val label = when {
-            solved -> "Solved today" + if (streak > 0) " · $streak-day streak" else ""
-            streak > 0 -> "Keep your $streak-day streak"
-            else -> "Start a streak"
+            solved -> if (streak > 0) Str.plural(R.plurals.widget_solved_streak, streak) else Str.t(R.string.widget_solved_today)
+            streak > 0 -> Str.plural(R.plurals.widget_keep_streak, streak)
+            else -> Str.t(R.string.widget_start_streak)
         }
         val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = accent; textSize = unit * 0.7f; typeface = bold; fontVariationSettings = "'wght' 800" }
         val ellipsized = android.text.TextUtils.ellipsize(label, tp, (tw - iconSize * 1.3f).coerceAtLeast(10f), android.text.TextUtils.TruncateAt.END).toString()
         c.drawText(ellipsized, tx + iconSize * 1.3f, y + iconSize * 0.78f, tp)
 
         val desc = buildString {
-            append("Daily puzzle")
-            puzzle?.let { append(", ${if (it.userColor == Color.WHITE) "white" else "black"} to move, rating ${it.rating}") }
+            append(Str.t(R.string.widget_daily_puzzle))
+            puzzle?.let { append(Str.t(R.string.widget_desc_to_move_rating, Str.t(if (it.userColor == Color.WHITE) R.string.widget_white_lower else R.string.widget_black_lower), it.rating)) }
             append(". ").append(label)
         }
         return WidgetImage(bmp, desc)

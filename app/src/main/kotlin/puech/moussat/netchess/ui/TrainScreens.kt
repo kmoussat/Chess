@@ -41,6 +41,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import puech.moussat.netchess.GameViewModel
 import puech.moussat.netchess.MoveEvent
+import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 import puech.moussat.netchess.buildMoveEvent
 
 // ---------- endgame trainer ----------
@@ -53,7 +55,7 @@ fun EndgamesScreen(vm: GameViewModel) {
     val endgame = openId?.let { Endgames.byId(it) }
     ScreenScaffold(vm, theme) {
         if (endgame == null) {
-            TopBar("Endgame trainer", "Practise the finishing techniques against the computer", vm::openMenu)
+            TopBar(Str.t(R.string.train_end_title), Str.t(R.string.train_end_subtitle), vm::openMenu)
             AdaptiveGrid {
                 gridItems(Endgames.all, key = { it.id }) { e ->
                     val solved = vm.stat("end.${e.id}.solved") ?: 0
@@ -69,7 +71,7 @@ fun EndgamesScreen(vm: GameViewModel) {
                         }
                         Text(e.summary, fontSize = 13.sp)
                         Text(
-                            if (solved == 0) "Not solved yet" else "Solved $solved time${if (solved == 1) "" else "s"}" + (best?.let { " · best $it moves" } ?: ""),
+                            if (solved == 0) Str.t(R.string.train_end_not_solved) else Str.plural(R.plurals.train_end_solved, solved) + (best?.let { " · " + Str.plural(R.plurals.train_end_best, it) } ?: ""),
                             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -123,19 +125,19 @@ private fun EndgameDrill(endgame: Endgame, vm: GameViewModel, theme: BoardTheme,
         val st = game.status()
         val movesUsed = (game.moves.size + 1) / 2
         if (endgame.goal == DrillGoal.PROMOTE && byHuman && lastMove?.promotion != null) {
-            finish(true, "Promoted in $movesUsed moves. The pawn is a queen and the win is secure."); return true
+            finish(true, Str.plural(R.plurals.train_end_promoted, movesUsed)); return true
         }
         if (st == GameStatus.CHECKMATE) {
-            if (game.turn != human) finish(true, "Checkmate in $movesUsed moves!") else finish(false, "You were checkmated.")
+            if (game.turn != human) finish(true, Str.plural(R.plurals.train_end_checkmate_in, movesUsed)) else finish(false, Str.t(R.string.train_end_checkmated))
             return true
         }
         if (st.isOver) {
-            finish(false, if (st == GameStatus.STALEMATE) "Stalemate: that is a draw, not a win. Leave the king a move unless it is mate." else "The game ended in a draw.")
+            finish(false, if (st == GameStatus.STALEMATE) Str.t(R.string.train_end_stalemate) else Str.t(R.string.train_end_draw))
             return true
         }
-        game.claimableDraw()?.let { finish(false, "The ${it.label} would allow a draw. Look for a faster plan."); return true }
+        game.claimableDraw()?.let { finish(false, Str.t(R.string.train_end_claimable_draw, it.label)); return true }
         if (endgame.goal == DrillGoal.PROMOTE && game.position.board.none { it?.type == PieceType.PAWN && it.color == human }) {
-            finish(false, "The pawn was lost."); return true
+            finish(false, Str.t(R.string.train_end_pawn_lost)); return true
         }
         return false
     }
@@ -204,7 +206,7 @@ private fun EndgameDrill(endgame: Endgame, vm: GameViewModel, theme: BoardTheme,
     }
 
     val title = endgame.title
-    TopBar(title, if (endgame.goal == DrillGoal.MATE) "Goal: checkmate before the 50-move rule" else "Goal: promote the pawn safely", onBack)
+    TopBar(title, if (endgame.goal == DrillGoal.MATE) Str.t(R.string.train_end_goal_mate) else Str.t(R.string.train_end_goal_promote), onBack)
     val marks = selected?.let { s -> game.legalMovesFrom(s).map { it.to }.toSet() } ?: emptySet()
     val lastMove = game.lastMove
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -222,17 +224,17 @@ private fun EndgameDrill(endgame: Endgame, vm: GameViewModel, theme: BoardTheme,
             Column(m, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 TextCard(Modifier.weight(1f, fill = false)) {
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        val prefix = if (endgame.positions.isNotEmpty()) "Position ${fixedIndex + 1} of ${endgame.positions.size}  ·  " else ""
-                        Text(prefix + "Move ${game.moves.size / 2 + 1}" + if (thinking) "  ·  thinking..." else "", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+                        val prefix = if (endgame.positions.isNotEmpty()) Str.t(R.string.train_end_position_of, fixedIndex + 1, endgame.positions.size) + "  ·  " else ""
+                        Text(prefix + Str.t(R.string.train_move_n, game.moves.size / 2 + 1) + if (thinking) "  ·  " + Str.t(R.string.train_thinking) else "", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
                         endgame.intro.forEach { Text(it, fontSize = 14.sp) }
                         if (endgame.positions.isNotEmpty()) Text(endgame.positions[fixedIndex].hint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                    TrainAction(IconKind.BULB, "Hint", !thinking && outcome == null) { requestHint() }
-                    TrainAction(IconKind.UNDO, "Undo", game.moves.isNotEmpty() && !thinking) { undo() }
-                    TrainAction(IconKind.FLIP, "Restart", true) { if (!thinking) attempt++ }
-                    TrainAction(IconKind.PLUS, if (endgame.kind != null) "New" else "Next", true) {
+                    TrainAction(IconKind.BULB, Str.t(R.string.train_action_hint), !thinking && outcome == null) { requestHint() }
+                    TrainAction(IconKind.UNDO, Str.t(R.string.train_action_undo), game.moves.isNotEmpty() && !thinking) { undo() }
+                    TrainAction(IconKind.FLIP, Str.t(R.string.train_action_restart), true) { if (!thinking) attempt++ }
+                    TrainAction(IconKind.PLUS, if (endgame.kind != null) Str.t(R.string.train_action_new) else Str.t(R.string.train_action_next), true) {
                         if (!thinking) { if (endgame.kind != null) seed = System.nanoTime() else fixedIndex = (fixedIndex + 1) % endgame.positions.size }
                     }
                 }
@@ -254,14 +256,14 @@ private fun EndgameDrill(endgame: Endgame, vm: GameViewModel, theme: BoardTheme,
     outcome?.let { (win, message) ->
         if (showCard) AlertDialog(
             onDismissRequest = { showCard = false },
-            title = { Text(if (win) "Well done!" else "Not this time") },
+            title = { Text(if (win) Str.t(R.string.train_end_well_done) else Str.t(R.string.train_end_not_this_time)) },
             text = { Text(message) },
             confirmButton = {
                 TextButton({
                     if (win) { if (endgame.kind != null) seed = System.nanoTime() else fixedIndex = (fixedIndex + 1) % endgame.positions.size } else attempt++
-                }) { Text(if (win) (if (endgame.kind != null) "Another position" else "Next position") else "Try again") }
+                }) { Text(if (win) (if (endgame.kind != null) Str.t(R.string.train_end_another_position) else Str.t(R.string.train_end_next_position)) else Str.t(R.string.train_end_try_again)) }
             },
-            dismissButton = { TextButton({ showCard = false }) { Text("View board") } },
+            dismissButton = { TextButton({ showCard = false }) { Text(Str.t(R.string.train_end_view_board)) } },
         )
     }
 }
@@ -285,14 +287,14 @@ fun OpeningsScreen(vm: GameViewModel) {
     val line = openId?.let { OpeningLines.byId(it) }
     ScreenScaffold(vm, theme) {
         if (line == null) {
-            TopBar("Opening trainer", "Learn the first moves, then practise them from memory", vm::openMenu)
+            TopBar(Str.t(R.string.train_open_title), Str.t(R.string.train_open_subtitle), vm::openMenu)
             AdaptiveGrid {
                 fullItem {
-                    FilledTonalButton({ val l = OpeningLines.all.random(); openId = l.id; practice = true }, Modifier.fillMaxWidth()) { Text("Random drill") }
+                    FilledTonalButton({ val l = OpeningLines.all.random(); openId = l.id; practice = true }, Modifier.fillMaxWidth()) { Text(Str.t(R.string.train_open_random_drill)) }
                 }
                 for (side in listOf(Color.WHITE, Color.BLACK)) {
                     fullItem("h-$side") {
-                        Text(if (side == Color.WHITE) "Play as White" else "Play as Black", fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
+                        Text(if (side == Color.WHITE) Str.t(R.string.train_open_play_as_white) else Str.t(R.string.train_open_play_as_black), fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
                     }
                     gridItems(OpeningLines.all.filter { it.youPlay == side }, key = { it.id }) { o ->
                         val best = vm.stat("open.${o.id}")
@@ -307,7 +309,7 @@ fun OpeningsScreen(vm: GameViewModel) {
                             }
                             Text(o.family, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(o.idea, fontSize = 13.sp, maxLines = 2)
-                            if (best != null) Text("Best accuracy: $best%", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                            if (best != null) Text(Str.t(R.string.train_open_best_accuracy, best), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
@@ -400,11 +402,11 @@ private fun OpeningTrainer(
             mistakesHere++
             val bookSan = book.san[game.moves.size]
             when {
-                mistakesHere == 1 -> message = "That is not the book move. Try again."
-                mistakesHere == 2 -> { message = "Look at the arrow: that is the book move."; hint = expected }
+                mistakesHere == 1 -> message = Str.t(R.string.train_open_not_book)
+                mistakesHere == 2 -> { message = Str.t(R.string.train_open_look_arrow); hint = expected }
                 else -> {
                     asked++
-                    message = "The book move is $bookSan. Let's play it and go on."
+                    message = Str.t(R.string.train_open_book_move_is, bookSan)
                     mistakesHere = 0; hint = null
                     playBook(game.moves.size)
                     if (game.moves.size >= total) checkEnd() else opponentTurn()
@@ -422,10 +424,10 @@ private fun OpeningTrainer(
     val dragStart: (Int) -> Boolean = { s -> if (canMove() && game.legalMovesFrom(s).isNotEmpty()) { selected = s; true } else false }
     val drop: (Int, Int) -> Unit = { f, t -> if (canMove()) { if (f != t) tryMove(f, t) else selected = f } }
 
-    TopBar(line.name, if (line.youPlay == Color.WHITE) "You play White" else "You play Black", onBack)
+    TopBar(line.name, if (line.youPlay == Color.WHITE) Str.t(R.string.train_open_you_play_white) else Str.t(R.string.train_open_you_play_black), onBack)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
-        FilterChip(!practice, { onMode(false) }, label = { Text("Study") })
-        FilterChip(practice, { onMode(true) }, label = { Text("Practice") })
+        FilterChip(!practice, { onMode(false) }, label = { Text(Str.t(R.string.train_open_mode_study)) })
+        FilterChip(practice, { onMode(true) }, label = { Text(Str.t(R.string.train_open_mode_practice)) })
     }
 
     val position = if (practice) game.position else book.positionAt(studyPly)
@@ -451,14 +453,14 @@ private fun OpeningTrainer(
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (!practice) {
                             val san = if (studyPly > 0) book.san[studyPly - 1] else null
-                            Text(if (studyPly == 0) "The idea" else "${(studyPly + 1) / 2}${if (studyPly % 2 == 1) "." else "…"} $san", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
-                            Text(if (studyPly == 0) line.idea else (line.noteAt(studyPly, san ?: "") ?: "A natural developing move."), fontSize = 14.sp)
-                            if (studyPly == total) Text("That is the end of the line. Switch to Practice to play it from memory.", fontWeight = FontWeight.SemiBold)
+                            Text(if (studyPly == 0) Str.t(R.string.train_open_the_idea) else "${(studyPly + 1) / 2}${if (studyPly % 2 == 1) "." else "…"} $san", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+                            Text(if (studyPly == 0) line.idea else (line.noteAt(studyPly, san ?: "") ?: Str.t(R.string.train_open_natural_move)), fontSize = 14.sp)
+                            if (studyPly == total) Text(Str.t(R.string.train_open_end_of_line), fontWeight = FontWeight.SemiBold)
                         } else {
-                            Text("Move ${game.moves.size / 2 + 1}  ·  ${if (waiting) "opponent..." else if (game.turn == line.youPlay) "your move" else ""}", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
-                            Text("Play the book moves for ${if (line.youPlay == Color.WHITE) "White" else "Black"}. The computer plays the other side.", fontSize = 14.sp)
-                            message?.let { Text(it, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (hint != null || message?.startsWith("That") == true) CheckRed else MaterialTheme.colorScheme.primary) }
-                            if (asked > 0) Text("Accuracy so far: ${correct * 100 / asked}%", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("${Str.t(R.string.train_move_n, game.moves.size / 2 + 1)}  ·  ${if (waiting) Str.t(R.string.train_open_status_opponent) else if (game.turn == line.youPlay) Str.t(R.string.train_open_status_your_move) else ""}", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+                            Text(if (line.youPlay == Color.WHITE) Str.t(R.string.train_open_play_book_white) else Str.t(R.string.train_open_play_book_black), fontSize = 14.sp)
+                            message?.let { Text(it, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (hint != null || message == Str.t(R.string.train_open_not_book)) CheckRed else MaterialTheme.colorScheme.primary) }
+                            if (asked > 0) Text(Str.t(R.string.train_open_accuracy_so_far, correct * 100 / asked), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -469,12 +471,12 @@ private fun OpeningTrainer(
                         RoundIcon(IconKind.STEP_FWD, 56.dp, studyPly < total, strong = true) { studyForward = true; studyPly++ }
                         RoundIcon(IconKind.SKIP_FWD, 44.dp, studyPly < total) { studyForward = false; studyPly = total }
                     }
-                    Button({ onMode(true) }, Modifier.fillMaxWidth()) { Text("Practise this line", fontWeight = FontWeight.Bold) }
+                    Button({ onMode(true) }, Modifier.fillMaxWidth()) { Text(Str.t(R.string.train_open_practise_line), fontWeight = FontWeight.Bold) }
                 } else {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                        TrainAction(IconKind.BULB, "Hint", canMove()) { hint = book.moves[game.moves.size]; mistakesHere = maxOf(mistakesHere, 1) }
-                        TrainAction(IconKind.FLIP, "Restart", true) { run++ }
-                        TrainAction(IconKind.BOOK, "Study", true) { onMode(false) }
+                        TrainAction(IconKind.BULB, Str.t(R.string.train_action_hint), canMove()) { hint = book.moves[game.moves.size]; mistakesHere = maxOf(mistakesHere, 1) }
+                        TrainAction(IconKind.FLIP, Str.t(R.string.train_action_restart), true) { run++ }
+                        TrainAction(IconKind.BOOK, Str.t(R.string.train_action_study), true) { onMode(false) }
                     }
                 }
             }
@@ -497,14 +499,14 @@ private fun OpeningTrainer(
         val next = OpeningLines.all.getOrNull(OpeningLines.all.indexOfFirst { it.id == line.id } + 1)
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(if (pct == 100) "Perfect!" else "Line complete") },
-            text = { Text("Accuracy $pct% (${correct} of $asked moves right at the first try).") },
-            confirmButton = { TextButton({ run++ }) { Text("Practise again") } },
+            title = { Text(if (pct == 100) Str.t(R.string.train_open_perfect) else Str.t(R.string.train_open_line_complete)) },
+            text = { Text(Str.t(R.string.train_open_accuracy_result, pct, correct, asked)) },
+            confirmButton = { TextButton({ run++ }) { Text(Str.t(R.string.train_open_practise_again)) } },
             dismissButton = {
                 Row {
-                    TextButton({ vm.playFromPosition(game.position.toFen()) }) { Text("Play on") }
-                    if (next != null) TextButton({ onOpen(next.id) }) { Text("Next opening") }
-                    TextButton(onBack) { Text("All") }
+                    TextButton({ vm.playFromPosition(game.position.toFen()) }) { Text(Str.t(R.string.train_open_play_on)) }
+                    if (next != null) TextButton({ onOpen(next.id) }) { Text(Str.t(R.string.train_open_next_opening)) }
+                    TextButton(onBack) { Text(Str.t(R.string.train_open_all)) }
                 }
             },
         )

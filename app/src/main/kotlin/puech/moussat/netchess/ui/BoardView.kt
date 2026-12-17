@@ -55,6 +55,7 @@ import chess.engine.Sq
 import puech.moussat.netchess.AppSettings
 import puech.moussat.netchess.MoveEvent
 import puech.moussat.netchess.R
+import puech.moussat.netchess.Str
 import puech.moussat.netchess.UiState
 
 val CheckRed: Color get() = A11y.danger
@@ -107,16 +108,21 @@ fun rememberPiecePainters(): PiecePainters {
 private class DragState(val from: Int, var pos: Offset)
 
 fun describePosition(pos: Position, status: String): String {
-    val names = mapOf(
-        PieceType.PAWN to "pawn", PieceType.KNIGHT to "knight", PieceType.BISHOP to "bishop",
-        PieceType.ROOK to "rook", PieceType.QUEEN to "queen", PieceType.KING to "king",
-    )
     val parts = ArrayList<String>()
     for (sq in 0 until 64) {
         val p = pos[sq] ?: continue
-        parts.add("${if (p.color == chess.engine.Color.WHITE) "white" else "black"} ${names[p.type]} ${Sq.name(sq)}")
+        val white = p.color == chess.engine.Color.WHITE
+        val res = when (p.type) {
+            PieceType.PAWN -> if (white) R.string.a11y_white_pawn_at else R.string.a11y_black_pawn_at
+            PieceType.KNIGHT -> if (white) R.string.a11y_white_knight_at else R.string.a11y_black_knight_at
+            PieceType.BISHOP -> if (white) R.string.a11y_white_bishop_at else R.string.a11y_black_bishop_at
+            PieceType.ROOK -> if (white) R.string.a11y_white_rook_at else R.string.a11y_black_rook_at
+            PieceType.QUEEN -> if (white) R.string.a11y_white_queen_at else R.string.a11y_black_queen_at
+            PieceType.KING -> if (white) R.string.a11y_white_king_at else R.string.a11y_black_king_at
+        }
+        parts.add(Str.t(res, Sq.name(sq)))
     }
-    return "Chess board. $status. " + parts.joinToString(", ")
+    return Str.t(R.string.a11y_board_description, status, parts.joinToString(", "))
 }
 
 /** The static board: squares, textures, sheen, neon edge and coordinates. Redrawn only when the look changes. */
@@ -199,7 +205,7 @@ fun BoardView(
     } else null
 
     val highContrast = look.highContrast
-    val describe = describePosition(state.position, (if (state.position.turn == chess.engine.Color.WHITE) "White" else "Black") + " to move")
+    val describe = describePosition(state.position, Str.t(if (state.position.turn == chess.engine.Color.WHITE) R.string.a11y_white_to_move else R.string.a11y_black_to_move))
 
     Box(modifier.aspectRatio(1f).semantics { contentDescription = describe }) {
         BoardBackground(theme, flipped, look.showCoordinates, Modifier.fillMaxSize())

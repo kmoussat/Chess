@@ -21,54 +21,56 @@ data class Endgame(
 )
 
 object Endgames {
-    val all: List<Endgame> = listOf(
+    val all: List<Endgame> by Tr.localized { build() }
+
+    private fun build(): List<Endgame> = listOf(
         Endgame(
-            "kq", "King and queen against king", "The basic checkmate every player must know.", DrillGoal.MATE, 1,
+            "kq", Tr.t("endg_kq_title", "King and queen against king"), Tr.t("endg_kq_summary", "The basic checkmate every player must know."), DrillGoal.MATE, 1,
             listOf(
-                "Use the queen to confine the enemy king to a smaller and smaller area, one 'box' at a time.",
-                "Bring your own king close, then deliver mate. Watch out for stalemate: always leave the enemy king a move unless it is mate.",
+                Tr.t("endg_kq_intro_1", "Use the queen to confine the enemy king to a smaller and smaller area, one 'box' at a time."),
+                Tr.t("endg_kq_intro_2", "Bring your own king close, then deliver mate. Watch out for stalemate: always leave the enemy king a move unless it is mate."),
             ),
             kind = DrillKind.QUEEN,
         ),
         Endgame(
-            "kr", "King and rook against king", "Drive the king to the edge, then mate with king and rook together.", DrillGoal.MATE, 2,
+            "kr", Tr.t("endg_kr_title", "King and rook against king"), Tr.t("endg_kr_summary", "Drive the king to the edge, then mate with king and rook together."), DrillGoal.MATE, 2,
             listOf(
-                "The rook cuts the king off along a rank or file. Use the 'opposition' with your king to push it back.",
-                "When the kings face each other with one square between, the rook gives the final check along the edge.",
+                Tr.t("endg_kr_intro_1", "The rook cuts the king off along a rank or file. Use the 'opposition' with your king to push it back."),
+                Tr.t("endg_kr_intro_2", "When the kings face each other with one square between, the rook gives the final check along the edge."),
             ),
             kind = DrillKind.ROOK,
         ),
         Endgame(
-            "krr", "Two rooks: the ladder mate", "Two rooks push the king off the board, rank by rank.", DrillGoal.MATE, 1,
+            "krr", Tr.t("endg_krr_title", "Two rooks: the ladder mate"), Tr.t("endg_krr_summary", "Two rooks push the king off the board, rank by rank."), DrillGoal.MATE, 1,
             listOf(
-                "The rooks take turns giving check on neighbouring ranks, each cutting off one more rank, like a ladder.",
-                "The rooks protect each other, so keep them on different ranks and never let the king attack one of them.",
+                Tr.t("endg_krr_intro_1", "The rooks take turns giving check on neighbouring ranks, each cutting off one more rank, like a ladder."),
+                Tr.t("endg_krr_intro_2", "The rooks protect each other, so keep them on different ranks and never let the king attack one of them."),
             ),
             kind = DrillKind.TWO_ROOKS,
         ),
         Endgame(
-            "kbb", "Two bishops against king", "The bishop pair is enough to mate in the corner.", DrillGoal.MATE, 3,
+            "kbb", Tr.t("endg_kbb_title", "Two bishops against king"), Tr.t("endg_kbb_summary", "The bishop pair is enough to mate in the corner."), DrillGoal.MATE, 3,
             listOf(
-                "The bishops control squares of both colours. Work them side by side to shrink the king's space.",
-                "Mate happens in a corner. Use your own king to take away the last escape squares.",
+                Tr.t("endg_kbb_intro_1", "The bishops control squares of both colours. Work them side by side to shrink the king's space."),
+                Tr.t("endg_kbb_intro_2", "Mate happens in a corner. Use your own king to take away the last escape squares."),
             ),
             kind = DrillKind.TWO_BISHOPS,
         ),
         Endgame(
-            "pawns", "Pawn endings: win the only way", "Each position has exactly one winning first move. Find it.", DrillGoal.PROMOTE, 3,
+            "pawns", Tr.t("endg_pawns_title", "Pawn endings: win the only way"), Tr.t("endg_pawns_summary", "Each position has exactly one winning first move. Find it."), DrillGoal.PROMOTE, 3,
             listOf(
-                "In king and pawn endings the kings do the work. The key ideas are the opposition and the key squares in front of the pawn.",
-                "Every position here is a win for White with one precise first move. The computer defends as well as it can.",
+                Tr.t("endg_pawns_intro_1", "In king and pawn endings the kings do the work. The key ideas are the opposition and the key squares in front of the pawn."),
+                Tr.t("endg_pawns_intro_2", "Every position here is a win for White with one precise first move. The computer defends as well as it can."),
             ),
             positions = listOf(
-            DrillPosition("8/8/8/5P1k/5K2/8/8/8 w - - 0 1", "Look for a king move that takes the opposition or reaches a square in front of the pawn."),
-            DrillPosition("8/8/8/3kP3/6K1/8/8/8 w - - 0 1", "The king must lead the pawn. Which king move gets in front of it?"),
-            DrillPosition("5K2/3k4/8/4P3/8/8/8/8 w - - 0 1", "Use the opposition: place your king so the enemy king must give way."),
-            DrillPosition("8/5k2/8/3P1K2/8/8/8/8 w - - 0 1", "Do not rush the pawn. A king move first."),
-            DrillPosition("4k3/2K5/8/4P3/8/8/8/8 w - - 0 1", "Reach the key squares in front of the pawn with your king."),
-            DrillPosition("8/8/3P1k2/8/4K3/8/8/8 w - - 0 1", "Bring the king up beside the pawn, not behind it."),
-            DrillPosition("8/8/8/4Pk2/3K4/8/8/8 w - - 0 1", "Keep the king in front of or beside the pawn."),
-            DrillPosition("3k4/8/8/4P1K1/8/8/8/8 w - - 0 1", "Think about the opposition before moving the pawn."),
+            DrillPosition("8/8/8/5P1k/5K2/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_1", "Look for a king move that takes the opposition or reaches a square in front of the pawn.")),
+            DrillPosition("8/8/8/3kP3/6K1/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_2", "The king must lead the pawn. Which king move gets in front of it?")),
+            DrillPosition("5K2/3k4/8/4P3/8/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_3", "Use the opposition: place your king so the enemy king must give way.")),
+            DrillPosition("8/5k2/8/3P1K2/8/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_4", "Do not rush the pawn. A king move first.")),
+            DrillPosition("4k3/2K5/8/4P3/8/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_5", "Reach the key squares in front of the pawn with your king.")),
+            DrillPosition("8/8/3P1k2/8/4K3/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_6", "Bring the king up beside the pawn, not behind it.")),
+            DrillPosition("8/8/8/4Pk2/3K4/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_7", "Keep the king in front of or beside the pawn.")),
+            DrillPosition("3k4/8/8/4P1K1/8/8/8/8 w - - 0 1", Tr.t("endg_pawns_hint_8", "Think about the opposition before moving the pawn.")),
             ),
         ),
     )

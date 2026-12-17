@@ -79,8 +79,10 @@ import puech.moussat.netchess.GameViewModel
 import puech.moussat.netchess.MenuSort
 import puech.moussat.netchess.Mode
 import puech.moussat.netchess.PuzzleKind
+import puech.moussat.netchess.R
 import puech.moussat.netchess.SavedGame
 import puech.moussat.netchess.Screen
+import puech.moussat.netchess.Str
 
 private val categoryColor = mapOf(
     Category.MASTER to GColor(0xFF7E57C2), Category.STRONG to GColor(0xFFE53935), Category.CLUB to GColor(0xFFFB8C00),
@@ -156,24 +158,24 @@ fun MainMenu(vm: GameViewModel) {
             item {
                 Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (current != null) Staggered(0, appeared) {
-                        SavedCard(current, theme, thumbPainters, highlight = true, title = "Continue", onClick = vm::continueCurrent, onDelete = null)
+                        SavedCard(current, theme, thumbPainters, highlight = true, title = Str.t(R.string.menu_continue), onClick = vm::continueCurrent, onDelete = null)
                     }
                     Staggered(1, appeared) {
-                        MenuButton(IconKind.PLUS, "New game", "Play the computer or a friend", strong = true) { showNew = true }
+                        MenuButton(IconKind.PLUS, Str.t(R.string.menu_new_game), Str.t(R.string.menu_new_game_subtitle), strong = true) { showNew = true }
                     }
                     Staggered(2, appeared) {
-                        PairRow(stack, { m -> MenuButton(IconKind.PUZZLE, "Daily puzzle", vm.currentStreak().let { s -> if (vm.dailySolvedToday()) "Solved today · $s-day streak" else if (s > 0) "Keep your $s-day streak" else "Start a streak" }, strong = false, modifier = m) {
+                        PairRow(stack, { m -> MenuButton(IconKind.PUZZLE, Str.t(R.string.menu_daily_puzzle), vm.currentStreak().let { s -> if (vm.dailySolvedToday()) Str.plural(R.plurals.menu_solved_today_streak, s) else if (s > 0) Str.plural(R.plurals.menu_keep_streak, s) else Str.t(R.string.menu_start_streak) }, strong = false, modifier = m) {
                                 vm.startFromMenu(GameSettings(Mode.PUZZLE, Color.WHITE, vm.currentSettings().level, vm.currentSettings().timeControl, PuzzleKind.DAILY))
-                            } }, { m -> MenuButton(IconKind.BOOK, "Learn", null, strong = false, modifier = m) { vm.openScreen(Screen.LEARN) } })
+                            } }, { m -> MenuButton(IconKind.BOOK, Str.t(R.string.menu_learn), null, strong = false, modifier = m) { vm.openScreen(Screen.LEARN) } })
                     }
                     Staggered(3, appeared) {
-                        PairRow(stack, { m -> MenuButton(IconKind.FILM, "Great games", null, strong = false, modifier = m) { vm.openScreen(Screen.GAMES) } }, { m -> MenuButton(IconKind.INFO, "Piece guide", null, strong = false, modifier = m) { vm.openScreen(Screen.GUIDE) } })
+                        PairRow(stack, { m -> MenuButton(IconKind.FILM, Str.t(R.string.menu_great_games), null, strong = false, modifier = m) { vm.openScreen(Screen.GAMES) } }, { m -> MenuButton(IconKind.INFO, Str.t(R.string.menu_piece_guide), null, strong = false, modifier = m) { vm.openScreen(Screen.GUIDE) } })
                     }
                     Staggered(4, appeared) {
-                        PairRow(stack, { m -> MenuButton(IconKind.FLAG, "Endgame trainer", null, strong = false, modifier = m) { vm.openScreen(Screen.ENDGAMES) } }, { m -> MenuButton(IconKind.ROUTE, "Opening trainer", null, strong = false, modifier = m) { vm.openScreen(Screen.OPENINGS) } })
+                        PairRow(stack, { m -> MenuButton(IconKind.FLAG, Str.t(R.string.menu_endgame_trainer), null, strong = false, modifier = m) { vm.openScreen(Screen.ENDGAMES) } }, { m -> MenuButton(IconKind.ROUTE, Str.t(R.string.menu_opening_trainer), null, strong = false, modifier = m) { vm.openScreen(Screen.OPENINGS) } })
                     }
                     Staggered(5, appeared) {
-                        PairRow(stack, { m -> MenuButton(IconKind.CLOCK, "History", null, strong = false, modifier = m) { showHistory = true } }, { m -> MenuButton(IconKind.TROPHY, "Trophies", null, strong = false, modifier = m) { vm.openScreen(Screen.ACHIEVEMENTS) } })
+                        PairRow(stack, { m -> MenuButton(IconKind.CLOCK, Str.t(R.string.menu_history), null, strong = false, modifier = m) { showHistory = true } }, { m -> MenuButton(IconKind.TROPHY, Str.t(R.string.menu_trophies), null, strong = false, modifier = m) { vm.openScreen(Screen.ACHIEVEMENTS) } })
                     }
                 }
             }
@@ -184,10 +186,10 @@ fun MainMenu(vm: GameViewModel) {
             item {
                 Staggered(6, appeared) {
                     Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Paused games", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(Str.t(R.string.menu_paused_games), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
                         if (vm.library.isEmpty()) {
                             Text(
-                                "Games you leave unfinished are kept here, sorted by difficulty, so you can pick them up later.",
+                                Str.t(R.string.menu_paused_empty),
                                 fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         } else {
@@ -269,7 +271,7 @@ fun MainMenu(vm: GameViewModel) {
     if (showSettings) SettingsDialog(vm.look, theme, settingsPainters, vm::updateApp) { showSettings = false }
     if (showHistory) HistoryDialog(vm, onClose = { showHistory = false })
     confirmDelete?.let { g ->
-        ConfirmDialog("Delete paused game?", "This ${g.category.label.lowercase()} game with ${(g.plies + 1) / 2} moves will be removed.", "Delete",
+        ConfirmDialog(Str.t(R.string.menu_delete_paused_title), Str.plural(R.plurals.menu_delete_paused_message, (g.plies + 1) / 2, g.category.label.lowercase(), (g.plies + 1) / 2), Str.t(R.string.menu_delete),
             { vm.deleteSaved(g.id); confirmDelete = null }, { confirmDelete = null })
     }
 }
@@ -280,7 +282,7 @@ private fun Logo(theme: BoardTheme, painters: PiecePainters, appeared: Boolean) 
     val row = listOf(PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN, PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK)
     val float = rememberInfiniteTransition(label = "float")
     val bob by float.animateFloat(-1f, 1f, infiniteRepeatable(tween(2200, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "bob")
-    val title = "Chess"
+    val title = Str.t(R.string.app_name)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 60.dp)) {
         // a row of pieces popping in with a spring, staggered, then gently bobbing in a wave
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -325,7 +327,7 @@ private fun Logo(theme: BoardTheme, painters: PiecePainters, appeared: Boolean) 
             }
         }
         Text(
-            "play  ·  learn  ·  solve",
+            Str.t(R.string.menu_tagline),
             fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.alpha(if (appeared) 1f else 0f),
         )
@@ -396,14 +398,14 @@ private fun SavedCard(g: SavedGame, theme: BoardTheme, painters: PiecePainters, 
     val flipped = g.mode != Mode.TWO_PLAYER && g.humanColor == Color.BLACK
     val color = A11y.category(g.category)
     val label = when (g.mode) {
-        Mode.VS_COMPUTER -> "vs ${g.level?.label ?: "computer"} · you play ${if (g.humanColor == Color.WHITE) "White" else "Black"}"
-        Mode.TWO_PLAYER -> "Two players"
-        Mode.PUZZLE -> if (g.puzzleKind == PuzzleKind.DAILY) "Daily puzzle" else "Themed puzzle"
+        Mode.VS_COMPUTER -> Str.t(R.string.menu_saved_vs, g.level?.label ?: Str.t(R.string.menu_computer), Str.t(if (g.humanColor == Color.WHITE) R.string.menu_white else R.string.menu_black))
+        Mode.TWO_PLAYER -> Str.t(R.string.menu_two_players)
+        Mode.PUZZLE -> if (g.puzzleKind == PuzzleKind.DAILY) Str.t(R.string.menu_daily_puzzle) else Str.t(R.string.menu_themed_puzzle)
     }
-    val ago = if (System.currentTimeMillis() - g.savedAt < 60_000) "just now"
+    val ago = if (System.currentTimeMillis() - g.savedAt < 60_000) Str.t(R.string.menu_just_now)
     else DateUtils.getRelativeTimeSpanString(g.savedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
     val moves = (g.plies + 1) / 2
-    val side = if (position.turn == Color.WHITE) "White" else "Black"
+    val side = Str.t(if (position.turn == Color.WHITE) R.string.menu_white else R.string.menu_black)
     Row(
         Modifier.fillMaxWidth()
             .shadow(if (highlight) 10.dp else 2.dp, RoundedCornerShape(18.dp))
@@ -429,7 +431,7 @@ private fun SavedCard(g: SavedGame, theme: BoardTheme, painters: PiecePainters, 
                 Text(ago, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(label, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1)
-            Text("$moves ${if (moves == 1) "move" else "moves"} · $side to move", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(Str.plural(R.plurals.menu_moves_side_to_move, moves, moves, side), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (onDelete != null) {
             Box(Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onDelete), contentAlignment = Alignment.Center) {
