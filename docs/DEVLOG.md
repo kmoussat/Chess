@@ -129,3 +129,9 @@
 - applicationId changed from the 2017 project id to io.github.kxkomega_alt.chess (code namespace unchanged); version 2.9.1 / code 291. Chosen because the id is permanent on Play and the site is kxkomega-alt.github.io.
 - Built the signed APK and AAB (scripts/release.sh, scripts/play-bundle.sh); aapt2 confirms the package id.
 - Undo: revert the build.gradle.kts change before the first Play upload (after the first upload the id cannot change).
+
+## 2026-12-17 Play Console: app created
+- Created the app in Play Console (developer account KXK Omega): name "Chess: Play, Learn, Puzzles", package io.github.kxkomega_alt.chess, default language en-US, App, Free; declarations ticked (developer policies, Play App Signing terms, US export laws). Console app id 4976014232877430793.
+- The "installer check" protection toggle was left at its default (on): the Play-distributed build prompts users who got it elsewhere to use Google Play. The GitHub APK is not affected.
+- Nothing uploaded or submitted yet. Next: setup tasks, store listing, closed-test release (12 testers x 14 days before production).
+- v2.9.1 APK published on GitHub and on the website (checksum verified).
