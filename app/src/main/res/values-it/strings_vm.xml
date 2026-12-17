@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Due giocatori</string>
+    <string name="vm_mode_vs_computer">Contro il computer</string>
+    <string name="vm_mode_puzzles">Problemi</string>
+
+    <string name="vm_puzzle_kind_daily">Problema del giorno</string>
+    <string name="vm_puzzle_kind_themed">Per tema</string>
+
+    <string name="vm_time_none">Senza orologio</string>
+
+    <string name="vm_result_puzzle_solved">Problema risolto!</string>
+    <string name="vm_result_white_wins">Vince il Bianco</string>
+    <string name="vm_result_black_wins">Vince il Nero</string>
+    <string name="vm_result_draw">Patta</string>
+
+    <string name="vm_reason_resignation">abbandono</string>
+    <string name="vm_reason_agreement">accordo</string>
+    <string name="vm_reason_time_out">tempo scaduto</string>
+    <string name="vm_reason_time_out_no_material">tempo scaduto, materiale insufficiente per il matto</string>
+    <string name="vm_reason_checkmate">scacco matto</string>
+    <string name="vm_reason_stalemate">stallo</string>
+    <string name="vm_reason_insufficient_material">materiale insufficiente</string>
+    <string name="vm_reason_fifty_move">regola delle cinquanta mosse</string>
+    <string name="vm_reason_threefold">triplice ripetizione</string>
+    <string name="vm_reason_puzzle_solved">problema risolto</string>
+
+    <string name="vm_sort_difficulty">Difficoltà</string>
+    <string name="vm_sort_recent">Recenti</string>
+    <string name="vm_sort_most_moves">Più mosse</string>
+
+    <string name="vm_cat_master">Maestro</string>
+    <string name="vm_cat_strong">Forte</string>
+    <string name="vm_cat_club">Circolo</string>
+    <string name="vm_cat_casual">Amatoriale</string>
+    <string name="vm_cat_beginner">Principiante</string>
+    <string name="vm_cat_two_players">Due giocatori</string>
+    <string name="vm_cat_puzzles">Problemi</string>
+
+    <string name="vm_notice_no_puzzles">Nessun problema disponibile</string>
+    <string name="vm_notice_computer_declined_draw">Il computer ha rifiutato la patta</string>
+    <string name="vm_notice_draw_declined">Patta rifiutata</string>
+    <string name="vm_notice_thinking">Sto pensando…</string>
+    <string name="vm_notice_wrong_move">Non è la mossa giusta – riprova</string>
+</resources>

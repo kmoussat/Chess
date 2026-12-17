@@ -154,3 +154,11 @@
 - Added res/raw/keep.xml (resource shrinker must keep strings looked up by name), locales_config.xml (fr, de, es, it, pt-BR), Str.init in the view model.
 - English verified on the emulator (menu, Learn, lesson, Great games, Piece guide, trainers, Trophies, New game). Next: translations (fr, de, es, it, pt-BR).
 - Decisions: opening names, player names and SAN notation stay as they are; PGN export fields stay English.
+
+## 2026-12-17 Localization, phase 2: translations and v2.10.0
+- Translated all 836 strings and 17 plurals into fr, de, es, it, pt-BR (values-<lang>/), checked with tools/i18n_check.py (keys, placeholders, plurals, apostrophes). Translations are machine-assisted (Claude); a native-speaker pass is advisable before the listing goes wide.
+- Fixes after review: German lesson used "Sd6+" (now Nd6+); the paused-game delete message no longer lowercases the level label (English text changed to "This game (Club) with 12 moves ...").
+- Verified per language on the emulator (menu, Learn, lesson, Great games, Piece guide, trainers, Trophies, New game, Settings, game and puzzle screens): no clipped text found. Release build (R8 + resource shrinking) verified in German: lessons, great-game commentary and opening notes translate (keep.xml works).
+- Play listing translations (title, short and full description) in docs/play/listing/*.md.
+- Version 2.10.0 / code 300: signed APK and AAB built.
+- Not localized (by decision): opening names, SAN piece letters in move lists, PGN export fields.

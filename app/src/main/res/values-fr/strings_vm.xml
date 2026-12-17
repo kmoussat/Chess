@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Deux joueurs</string>
+    <string name="vm_mode_vs_computer">Contre l\'ordi</string>
+    <string name="vm_mode_puzzles">Problèmes</string>
+
+    <string name="vm_puzzle_kind_daily">Problème du jour</string>
+    <string name="vm_puzzle_kind_themed">Par thème</string>
+
+    <string name="vm_time_none">Sans pendule</string>
+
+    <string name="vm_result_puzzle_solved">Problème résolu !</string>
+    <string name="vm_result_white_wins">Les Blancs gagnent</string>
+    <string name="vm_result_black_wins">Les Noirs gagnent</string>
+    <string name="vm_result_draw">Nulle</string>
+
+    <string name="vm_reason_resignation">abandon</string>
+    <string name="vm_reason_agreement">accord mutuel</string>
+    <string name="vm_reason_time_out">temps écoulé</string>
+    <string name="vm_reason_time_out_no_material">temps écoulé, sans matériel pour mater</string>
+    <string name="vm_reason_checkmate">échec et mat</string>
+    <string name="vm_reason_stalemate">pat</string>
+    <string name="vm_reason_insufficient_material">matériel insuffisant</string>
+    <string name="vm_reason_fifty_move">règle des cinquante coups</string>
+    <string name="vm_reason_threefold">triple répétition</string>
+    <string name="vm_reason_puzzle_solved">problème résolu</string>
+
+    <string name="vm_sort_difficulty">Difficulté</string>
+    <string name="vm_sort_recent">Récents</string>
+    <string name="vm_sort_most_moves">Plus de coups</string>
+
+    <string name="vm_cat_master">Maître</string>
+    <string name="vm_cat_strong">Fort</string>
+    <string name="vm_cat_club">Club</string>
+    <string name="vm_cat_casual">Détente</string>
+    <string name="vm_cat_beginner">Débutant</string>
+    <string name="vm_cat_two_players">Deux joueurs</string>
+    <string name="vm_cat_puzzles">Problèmes</string>
+
+    <string name="vm_notice_no_puzzles">Aucun problème disponible</string>
+    <string name="vm_notice_computer_declined_draw">L\'ordinateur a refusé la nulle</string>
+    <string name="vm_notice_draw_declined">Nulle refusée</string>
+    <string name="vm_notice_thinking">Réflexion…</string>
+    <string name="vm_notice_wrong_move">Ce n\'est pas le bon coup – réessaie</string>
+</resources>

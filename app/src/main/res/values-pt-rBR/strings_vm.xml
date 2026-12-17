@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Dois jogadores</string>
+    <string name="vm_mode_vs_computer">Contra o computador</string>
+    <string name="vm_mode_puzzles">Problemas</string>
+
+    <string name="vm_puzzle_kind_daily">Problema do dia</string>
+    <string name="vm_puzzle_kind_themed">Por tema</string>
+
+    <string name="vm_time_none">Sem relógio</string>
+
+    <string name="vm_result_puzzle_solved">Problema resolvido!</string>
+    <string name="vm_result_white_wins">Brancas vencem</string>
+    <string name="vm_result_black_wins">Pretas vencem</string>
+    <string name="vm_result_draw">Empate</string>
+
+    <string name="vm_reason_resignation">abandono</string>
+    <string name="vm_reason_agreement">acordo</string>
+    <string name="vm_reason_time_out">tempo esgotado</string>
+    <string name="vm_reason_time_out_no_material">tempo esgotado, sem material para o mate</string>
+    <string name="vm_reason_checkmate">xeque-mate</string>
+    <string name="vm_reason_stalemate">afogamento</string>
+    <string name="vm_reason_insufficient_material">material insuficiente</string>
+    <string name="vm_reason_fifty_move">regra dos cinquenta lances</string>
+    <string name="vm_reason_threefold">tripla repetição</string>
+    <string name="vm_reason_puzzle_solved">problema resolvido</string>
+
+    <string name="vm_sort_difficulty">Dificuldade</string>
+    <string name="vm_sort_recent">Recentes</string>
+    <string name="vm_sort_most_moves">Mais lances</string>
+
+    <string name="vm_cat_master">Mestre</string>
+    <string name="vm_cat_strong">Forte</string>
+    <string name="vm_cat_club">Clube</string>
+    <string name="vm_cat_casual">Casual</string>
+    <string name="vm_cat_beginner">Iniciante</string>
+    <string name="vm_cat_two_players">Dois jogadores</string>
+    <string name="vm_cat_puzzles">Problemas</string>
+
+    <string name="vm_notice_no_puzzles">Nenhum problema disponível</string>
+    <string name="vm_notice_computer_declined_draw">O computador recusou o empate</string>
+    <string name="vm_notice_draw_declined">Empate recusado</string>
+    <string name="vm_notice_thinking">Pensando…</string>
+    <string name="vm_notice_wrong_move">Não é o lance certo – tente de novo</string>
+</resources>

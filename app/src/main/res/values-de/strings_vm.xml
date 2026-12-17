@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Zwei Spieler</string>
+    <string name="vm_mode_vs_computer">Gegen Computer</string>
+    <string name="vm_mode_puzzles">Puzzles</string>
+
+    <string name="vm_puzzle_kind_daily">Tagespuzzle</string>
+    <string name="vm_puzzle_kind_themed">Nach Thema</string>
+
+    <string name="vm_time_none">Ohne Uhr</string>
+
+    <string name="vm_result_puzzle_solved">Puzzle gelöst!</string>
+    <string name="vm_result_white_wins">Weiß gewinnt</string>
+    <string name="vm_result_black_wins">Schwarz gewinnt</string>
+    <string name="vm_result_draw">Remis</string>
+
+    <string name="vm_reason_resignation">Aufgabe</string>
+    <string name="vm_reason_agreement">Einigung</string>
+    <string name="vm_reason_time_out">Zeitüberschreitung</string>
+    <string name="vm_reason_time_out_no_material">Zeitüberschreitung, kein Mattmaterial</string>
+    <string name="vm_reason_checkmate">Schachmatt</string>
+    <string name="vm_reason_stalemate">Patt</string>
+    <string name="vm_reason_insufficient_material">unzureichendes Material</string>
+    <string name="vm_reason_fifty_move">Fünfzig-Züge-Regel</string>
+    <string name="vm_reason_threefold">dreifache Stellungswiederholung</string>
+    <string name="vm_reason_puzzle_solved">Puzzle gelöst</string>
+
+    <string name="vm_sort_difficulty">Schwierigkeit</string>
+    <string name="vm_sort_recent">Neueste</string>
+    <string name="vm_sort_most_moves">Meiste Züge</string>
+
+    <string name="vm_cat_master">Meister</string>
+    <string name="vm_cat_strong">Stark</string>
+    <string name="vm_cat_club">Verein</string>
+    <string name="vm_cat_casual">Locker</string>
+    <string name="vm_cat_beginner">Anfänger</string>
+    <string name="vm_cat_two_players">Zwei Spieler</string>
+    <string name="vm_cat_puzzles">Puzzles</string>
+
+    <string name="vm_notice_no_puzzles">Keine Puzzles verfügbar</string>
+    <string name="vm_notice_computer_declined_draw">Der Computer hat das Remis abgelehnt</string>
+    <string name="vm_notice_draw_declined">Remis abgelehnt</string>
+    <string name="vm_notice_thinking">Denkt nach…</string>
+    <string name="vm_notice_wrong_move">Nicht der richtige Zug – versuch es nochmal</string>
+</resources>

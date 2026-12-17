@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Great games -->
+    <string name="learn_games_title">Grandes partidas</string>
+    <string name="learn_games_subtitle">Veja lance a lance as partidas famosas da história</string>
+    <string name="learn_game_players">%1$s vs. %2$s</string>
+    <string name="learn_game_start">O início</string>
+    <string name="learn_game_result">Resultado: %1$s. %2$s</string>
+    <string name="learn_game_speed_slow">Lenta</string>
+    <string name="learn_game_speed_normal">Normal</string>
+    <string name="learn_game_speed_fast">Rápida</string>
+    <string name="learn_game_play_on">Continuar</string>
+
+    <!-- Lessons -->
+    <string name="learn_title">Aprender xadrez</string>
+    <plurals name="learn_lessons_completed">
+        <item quantity="one">%1$d de %2$d lição concluída</item>
+        <item quantity="other">%1$d de %2$d lições concluídas</item>
+    </plurals>
+    <plurals name="learn_steps">
+        <item quantity="one">%d passo</item>
+        <item quantity="other">%d passos</item>
+    </plurals>
+    <string name="learn_step_of">Passo %1$d de %2$d</string>
+    <string name="learn_lesson_complete">Lição concluída</string>
+    <string name="learn_next_lesson">Próxima: %1$s</string>
+    <string name="learn_all_lessons">Todas as lições</string>
+    <string name="learn_your_turn">Sua vez</string>
+    <string name="learn_not_quite">Quase. Tente de novo.</string>
+    <string name="learn_skipped">Pulado.</string>
+    <string name="learn_back">Voltar</string>
+    <string name="learn_skip">Pular</string>
+    <string name="learn_next">Próximo</string>
+    <string name="learn_finish">Concluir</string>
+
+    <!-- Piece guide -->
+    <string name="learn_guide_title">Guia das peças</string>
+    <string name="learn_guide_subtitle">O que cada peça faz</string>
+    <string name="learn_guide_how_it_moves">Como se move</string>
+    <string name="learn_guide_special">Especial</string>
+    <string name="learn_guide_tip">Dica</string>
+    <string name="learn_guide_dots_note">Os pontos mostram todas as casas que esta peça pode alcançar na posição do exemplo.</string>
+    <string name="learn_guide_tip_line">Dica: %1$s</string>
+    <string name="learn_guide_close">Fechar</string>
+
+    <!-- Endgame trainer -->
+    <string name="train_end_title">Treino de finais</string>
+    <string name="train_end_subtitle">Pratique as técnicas de finalização contra o computador</string>
+    <string name="train_end_not_solved">Ainda não resolvido</string>
+    <plurals name="train_end_solved">
+        <item quantity="one">Resolvido %d vez</item>
+        <item quantity="other">Resolvido %d vezes</item>
+    </plurals>
+    <plurals name="train_end_best">
+        <item quantity="one">melhor: %d lance</item>
+        <item quantity="other">melhor: %d lances</item>
+    </plurals>
+    <string name="train_end_goal_mate">Objetivo: xeque-mate antes da regra dos 50 lances</string>
+    <string name="train_end_goal_promote">Objetivo: promover o peão com segurança</string>
+    <plurals name="train_end_promoted">
+        <item quantity="one">Promovido em %d lance. O peão virou dama e a vitória está garantida.</item>
+        <item quantity="other">Promovido em %d lances. O peão virou dama e a vitória está garantida.</item>
+    </plurals>
+    <plurals name="train_end_checkmate_in">
+        <item quantity="one">Xeque-mate em %d lance!</item>
+        <item quantity="other">Xeque-mate em %d lances!</item>
+    </plurals>
+    <string name="train_end_checkmated">Você levou xeque-mate.</string>
+    <string name="train_end_stalemate">Afogamento: isso é empate, não vitória. Deixe um lance ao rei, a menos que seja mate.</string>
+    <string name="train_end_draw">A partida terminou em empate.</string>
+    <string name="train_end_claimable_draw">Isso permitiria empate por %1$s. Procure um plano mais rápido.</string>
+    <string name="train_end_pawn_lost">O peão foi perdido.</string>
+    <string name="train_end_position_of">Posição %1$d de %2$d</string>
+    <string name="train_move_n">Lance %1$d</string>
+    <string name="train_thinking">pensando...</string>
+    <string name="train_action_hint">Dica</string>
+    <string name="train_action_undo">Desfazer</string>
+    <string name="train_action_restart">Reiniciar</string>
+    <string name="train_action_new">Novo</string>
+    <string name="train_action_next">Próximo</string>
+    <string name="train_action_study">Estudar</string>
+    <string name="train_end_well_done">Muito bem!</string>
+    <string name="train_end_not_this_time">Desta vez não</string>
+    <string name="train_end_another_position">Outra posição</string>
+    <string name="train_end_next_position">Próxima posição</string>
+    <string name="train_end_try_again">Tentar de novo</string>
+    <string name="train_end_view_board">Ver tabuleiro</string>
+
+    <!-- Opening trainer -->
+    <string name="train_open_title">Treino de aberturas</string>
+    <string name="train_open_subtitle">Aprenda os primeiros lances e depois pratique de memória</string>
+    <string name="train_open_random_drill">Treino aleatório</string>
+    <string name="train_open_play_as_white">Jogar de brancas</string>
+    <string name="train_open_play_as_black">Jogar de pretas</string>
+    <string name="train_open_best_accuracy">Melhor precisão: %1$d%%</string>
+    <string name="train_open_you_play_white">Você joga de brancas</string>
+    <string name="train_open_you_play_black">Você joga de pretas</string>
+    <string name="train_open_mode_study">Estudo</string>
+    <string name="train_open_mode_practice">Prática</string>
+    <string name="train_open_the_idea">A ideia</string>
+    <string name="train_open_natural_move">Um lance natural de desenvolvimento.</string>
+    <string name="train_open_end_of_line">Este é o fim da linha. Passe para Prática para jogá-la de memória.</string>
+    <string name="train_open_status_opponent">adversário...</string>
+    <string name="train_open_status_your_move">sua vez</string>
+    <string name="train_open_play_book_white">Jogue os lances da teoria pelas brancas. O computador joga com o outro lado.</string>
+    <string name="train_open_play_book_black">Jogue os lances da teoria pelas pretas. O computador joga com o outro lado.</string>
+    <string name="train_open_accuracy_so_far">Precisão até agora: %1$d%%</string>
+    <string name="train_open_not_book">Esse não é o lance da teoria. Tente de novo.</string>
+    <string name="train_open_look_arrow">Olhe a seta: esse é o lance da teoria.</string>
+    <string name="train_open_book_move_is">O lance da teoria é %1$s. Vamos jogá-lo e continuar.</string>
+    <string name="train_open_practise_line">Praticar esta linha</string>
+    <string name="train_open_perfect">Perfeito!</string>
+    <string name="train_open_line_complete">Linha concluída</string>
+    <string name="train_open_accuracy_result">Precisão de %1$d%% (%2$d de %3$d lances certos de primeira).</string>
+    <string name="train_open_practise_again">Praticar de novo</string>
+    <string name="train_open_play_on">Continuar</string>
+    <string name="train_open_next_opening">Próxima abertura</string>
+    <string name="train_open_all">Todas</string>
+</resources>

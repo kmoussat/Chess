@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Achievements -->
+    <string name="ach_group_learning">Aprendizaje</string>
+    <string name="ach_group_games">Partidas</string>
+    <string name="ach_group_puzzles">Problemas</string>
+    <string name="ach_group_trainers">Entrenadores</string>
+    <string name="ach_first_lesson_title">Primera lección</string>
+    <string name="ach_first_lesson_desc">Completa una lección en el modo Aprender.</string>
+    <string name="ach_graduate_title">Graduado</string>
+    <string name="ach_graduate_desc">Completa todas las lecciones.</string>
+    <string name="ach_film3_title">Cinéfilo</string>
+    <string name="ach_film3_desc">Mira tres grandes partidas hasta el final.</string>
+    <string name="ach_film_all_title">Historiador</string>
+    <string name="ach_film_all_desc">Mira todas las grandes partidas hasta el final.</string>
+    <string name="ach_first_win_title">Primera victoria</string>
+    <string name="ach_first_win_desc">Vence a la máquina una vez.</string>
+    <string name="ach_win10_title">Diez victorias</string>
+    <string name="ach_win10_desc">Gana diez partidas contra la máquina.</string>
+    <string name="ach_beat_beginner_title">Vence a Principiante</string>
+    <string name="ach_beat_beginner_desc">Gana al nivel Principiante.</string>
+    <string name="ach_beat_casual_title">Vence a Casual</string>
+    <string name="ach_beat_casual_desc">Gana al nivel Casual.</string>
+    <string name="ach_beat_club_title">Vence a Club</string>
+    <string name="ach_beat_club_desc">Gana al nivel Club.</string>
+    <string name="ach_beat_strong_title">Vence a Fuerte</string>
+    <string name="ach_beat_strong_desc">Gana al nivel Fuerte.</string>
+    <string name="ach_beat_master_title">Matagigantes</string>
+    <string name="ach_beat_master_desc">Gana al nivel Maestro.</string>
+    <string name="ach_mate10_title">Rematador</string>
+    <string name="ach_mate10_desc">Da jaque mate diez veces.</string>
+    <string name="ach_promote_title">Quiero dama</string>
+    <string name="ach_promote_desc">Corona un peón en una partida.</string>
+    <string name="ach_draw_title">Resistir</string>
+    <string name="ach_draw_desc">Empata una partida contra la máquina.</string>
+    <string name="ach_veteran_title">Veterano</string>
+    <string name="ach_veteran_desc">Juega 25 partidas.</string>
+    <string name="ach_puzzle1_title">Primer problema</string>
+    <string name="ach_puzzle1_desc">Resuelve un problema.</string>
+    <string name="ach_puzzle10_title">Aficionado a los problemas</string>
+    <string name="ach_puzzle10_desc">Resuelve diez problemas.</string>
+    <string name="ach_puzzle50_title">Maestro de problemas</string>
+    <string name="ach_puzzle50_desc">Resuelve cincuenta problemas.</string>
+    <string name="ach_mate2_title">Mate en dos</string>
+    <string name="ach_mate2_desc">Resuelve un problema de mate en 2.</string>
+    <string name="ach_fork5_title">Cazador de horquillas</string>
+    <string name="ach_fork5_desc">Resuelve cinco problemas de horquilla.</string>
+    <string name="ach_pin5_title">Experto en clavadas</string>
+    <string name="ach_pin5_desc">Resuelve cinco problemas de clavada.</string>
+    <string name="ach_backrank3_title">Cazador de mates del pasillo</string>
+    <string name="ach_backrank3_desc">Resuelve tres problemas de mate del pasillo.</string>
+    <string name="ach_hard1_title">Hueso duro</string>
+    <string name="ach_hard1_desc">Resuelve un problema Difícil.</string>
+    <string name="ach_tactician_title">Táctico</string>
+    <string name="ach_tactician_desc">Resuelve problemas de ocho temas diferentes.</string>
+    <string name="ach_streak3_title">En racha</string>
+    <string name="ach_streak3_desc">Resuelve el problema diario tres días seguidos.</string>
+    <string name="ach_streak7_title">Racha semanal</string>
+    <string name="ach_streak7_desc">Resuelve el problema diario siete días seguidos.</string>
+    <string name="ach_streak30_title">Racha mensual</string>
+    <string name="ach_streak30_desc">Resuelve el problema diario treinta días seguidos.</string>
+    <string name="ach_endgame1_title">Aprendiz de finales</string>
+    <string name="ach_endgame1_desc">Resuelve un ejercicio de finales.</string>
+    <string name="ach_endgame25_title">Experto en finales</string>
+    <string name="ach_endgame25_desc">Resuelve 25 ejercicios de finales.</string>
+    <string name="ach_opening1_title">Erudito de las aperturas</string>
+    <string name="ach_opening1_desc" formatted="false">Practica una apertura con una precisión del 100%.</string>
+    <string name="ach_opening5_title">Constructor de repertorio</string>
+    <string name="ach_opening5_desc">Juega cinco aperturas diferentes a la perfección.</string>
+    <string name="ach_screen_title">Logros</string>
+    <string name="ach_unlocked_of">%1$d de %2$d desbloqueados</string>
+    <string name="ach_daily_streak">Racha del problema diario</string>
+    <string name="ach_best">Mejor</string>
+    <string name="ach_streak_done">El problema de hoy está resuelto. Vuelve mañana para mantener la racha.</string>
+    <string name="ach_streak_extend">Resuelve el problema de hoy para alargar tu racha.</string>
+    <string name="ach_streak_start">Resuelve el problema diario de hoy para empezar una racha.</string>
+    <string name="ach_unlocked_banner">Logro desbloqueado</string>
+    <plurals name="ach_streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+
+    <!-- Main menu -->
+    <string name="menu_continue">Continuar</string>
+    <string name="menu_new_game">Nueva partida</string>
+    <string name="menu_new_game_subtitle">Juega contra la máquina o un amigo</string>
+    <string name="menu_daily_puzzle">Problema diario</string>
+    <string name="menu_start_streak">Empieza una racha</string>
+    <string name="menu_learn">Aprender</string>
+    <string name="menu_great_games">Grandes partidas</string>
+    <string name="menu_piece_guide">Guía de piezas</string>
+    <string name="menu_endgame_trainer">Entrenador de finales</string>
+    <string name="menu_opening_trainer">Entrenador de aperturas</string>
+    <string name="menu_history">Historial</string>
+    <string name="menu_trophies">Trofeos</string>
+    <string name="menu_paused_games">Partidas en pausa</string>
+    <string name="menu_paused_empty">Las partidas que dejes sin terminar se guardan aquí, ordenadas por dificultad, para que puedas retomarlas más tarde.</string>
+    <string name="menu_delete_paused_title">¿Eliminar la partida en pausa?</string>
+    <string name="menu_delete">Eliminar</string>
+    <string name="menu_tagline">juega  ·  aprende  ·  resuelve</string>
+    <string name="menu_saved_vs">vs %1$s · juegas con %2$s</string>
+    <string name="menu_computer">máquina</string>
+    <string name="menu_two_players">Dos jugadores</string>
+    <string name="menu_themed_puzzle">Problema por tema</string>
+    <string name="menu_just_now">ahora mismo</string>
+    <string name="menu_white">Blancas</string>
+    <string name="menu_black">Negras</string>
+    <plurals name="menu_solved_today_streak">
+        <item quantity="one">Resuelto hoy · racha de %d día</item>
+        <item quantity="other">Resuelto hoy · racha de %d días</item>
+    </plurals>
+    <plurals name="menu_keep_streak">
+        <item quantity="one">Mantén tu racha de %d día</item>
+        <item quantity="other">Mantén tu racha de %d días</item>
+    </plurals>
+    <plurals name="menu_delete_paused_message">
+        <item quantity="one">Se eliminará esta partida (%1$s) con %2$d jugada.</item>
+        <item quantity="other">Se eliminará esta partida (%1$s) con %2$d jugadas.</item>
+    </plurals>
+    <plurals name="menu_moves_side_to_move">
+        <item quantity="one">%1$d jugada · juegan %2$s</item>
+        <item quantity="other">%1$d jugadas · juegan %2$s</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_daily_puzzle">Problema diario</string>
+    <string name="widget_white">Blancas</string>
+    <string name="widget_black">Negras</string>
+    <string name="widget_white_lower">blancas</string>
+    <string name="widget_black_lower">negras</string>
+    <string name="widget_side_to_move_rating">Juegan %1$s · puntuación %2$d</string>
+    <string name="widget_side_rating">%1$s · %2$d</string>
+    <string name="widget_no_puzzle">No hay ningún problema disponible</string>
+    <string name="widget_solved_today">Resuelto hoy</string>
+    <string name="widget_start_streak">Empieza una racha</string>
+    <string name="widget_desc_to_move_rating">, juegan %1$s, puntuación %2$d</string>
+    <plurals name="widget_solved_streak">
+        <item quantity="one">Resuelto hoy · racha de %d día</item>
+        <item quantity="other">Resuelto hoy · racha de %d días</item>
+    </plurals>
+    <plurals name="widget_keep_streak">
+        <item quantity="one">Mantén tu racha de %d día</item>
+        <item quantity="other">Mantén tu racha de %d días</item>
+    </plurals>
+
+    <!-- Board themes -->
+    <string name="theme_classical">Clásico</string>
+    <string name="theme_oldtimes">Antiguo</string>
+    <string name="theme_minimal">Minimalista</string>
+    <string name="theme_hightech">Alta tecnología</string>
+    <string name="theme_xmas">Navidad</string>
+    <string name="theme_halloween">Halloween</string>
+    <string name="theme_paddys">Día de San Patricio</string>
+    <string name="theme_summer">Verano</string>
+    <string name="theme_forest">Bosque</string>
+    <string name="theme_candy">Caramelo</string>
+    <string name="theme_midnight">Medianoche</string>
+    <string name="theme_ocean">Océano</string>
+    <string name="theme_custom">Personalizado</string>
+</resources>

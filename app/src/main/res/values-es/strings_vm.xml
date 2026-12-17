@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_mode_two_players">Dos jugadores</string>
+    <string name="vm_mode_vs_computer">Contra la máquina</string>
+    <string name="vm_mode_puzzles">Problemas</string>
+
+    <string name="vm_puzzle_kind_daily">Problema diario</string>
+    <string name="vm_puzzle_kind_themed">Por tema</string>
+
+    <string name="vm_time_none">Sin reloj</string>
+
+    <string name="vm_result_puzzle_solved">¡Problema resuelto!</string>
+    <string name="vm_result_white_wins">Ganan las blancas</string>
+    <string name="vm_result_black_wins">Ganan las negras</string>
+    <string name="vm_result_draw">Tablas</string>
+
+    <string name="vm_reason_resignation">abandono</string>
+    <string name="vm_reason_agreement">acuerdo</string>
+    <string name="vm_reason_time_out">tiempo agotado</string>
+    <string name="vm_reason_time_out_no_material">tiempo agotado, sin material para dar mate</string>
+    <string name="vm_reason_checkmate">jaque mate</string>
+    <string name="vm_reason_stalemate">rey ahogado</string>
+    <string name="vm_reason_insufficient_material">material insuficiente</string>
+    <string name="vm_reason_fifty_move">regla de los cincuenta movimientos</string>
+    <string name="vm_reason_threefold">triple repetición</string>
+    <string name="vm_reason_puzzle_solved">problema resuelto</string>
+
+    <string name="vm_sort_difficulty">Dificultad</string>
+    <string name="vm_sort_recent">Recientes</string>
+    <string name="vm_sort_most_moves">Más jugadas</string>
+
+    <string name="vm_cat_master">Maestro</string>
+    <string name="vm_cat_strong">Fuerte</string>
+    <string name="vm_cat_club">Club</string>
+    <string name="vm_cat_casual">Casual</string>
+    <string name="vm_cat_beginner">Principiante</string>
+    <string name="vm_cat_two_players">Dos jugadores</string>
+    <string name="vm_cat_puzzles">Problemas</string>
+
+    <string name="vm_notice_no_puzzles">No hay problemas disponibles</string>
+    <string name="vm_notice_computer_declined_draw">La máquina rechazó las tablas</string>
+    <string name="vm_notice_draw_declined">Tablas rechazadas</string>
+    <string name="vm_notice_thinking">Pensando…</string>
+    <string name="vm_notice_wrong_move">No es la jugada correcta – inténtalo de nuevo</string>
+</resources>

@@ -113,8 +113,8 @@
         <item quantity="other">Keep your %d-day streak</item>
     </plurals>
     <plurals name="menu_delete_paused_message">
-        <item quantity="one">This %1$s game with %2$d move will be removed.</item>
-        <item quantity="other">This %1$s game with %2$d moves will be removed.</item>
+        <item quantity="one">This game (%1$s) with %2$d move will be removed.</item>
+        <item quantity="other">This game (%1$s) with %2$d moves will be removed.</item>
     </plurals>
     <plurals name="menu_moves_side_to_move">
         <item quantity="one">%1$d move · %2$s to move</item>

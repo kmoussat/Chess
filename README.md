@@ -4,6 +4,8 @@ A complete chess game for Android: play a friend on one phone, or play the compu
 Originally a 2017 class project (preserved in the history up to tag `legacy-2017`); version 2 is a ground-up rewrite.
 
 ## Features
+
+- Languages: English, French, German, Spanish, Italian and Brazilian Portuguese (follows the system language; per-app language on Android 13+).
 - Animated main menu: continue, new game, daily puzzle, history, and a list of paused games grouped by
   difficulty (sort by difficulty, recent or most moves); every unfinished game is kept so it can be resumed
 - Learn mode: 13 interactive lessons (board, each piece, check and mate, castling and en passant, piece values,

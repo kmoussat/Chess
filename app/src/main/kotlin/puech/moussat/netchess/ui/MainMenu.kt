@@ -271,7 +271,7 @@ fun MainMenu(vm: GameViewModel) {
     if (showSettings) SettingsDialog(vm.look, theme, settingsPainters, vm::updateApp) { showSettings = false }
     if (showHistory) HistoryDialog(vm, onClose = { showHistory = false })
     confirmDelete?.let { g ->
-        ConfirmDialog(Str.t(R.string.menu_delete_paused_title), Str.plural(R.plurals.menu_delete_paused_message, (g.plies + 1) / 2, g.category.label.lowercase(), (g.plies + 1) / 2), Str.t(R.string.menu_delete),
+        ConfirmDialog(Str.t(R.string.menu_delete_paused_title), Str.plural(R.plurals.menu_delete_paused_message, (g.plies + 1) / 2, g.category.label, (g.plies + 1) / 2), Str.t(R.string.menu_delete),
             { vm.deleteSaved(g.id); confirmDelete = null }, { confirmDelete = null })
     }
 }

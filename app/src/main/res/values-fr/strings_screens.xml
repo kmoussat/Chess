@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Great games -->
+    <string name="learn_games_title">Grandes parties</string>
+    <string name="learn_games_subtitle">Regarde les célèbres parties de l\'histoire coup par coup</string>
+    <string name="learn_game_players">%1$s contre %2$s</string>
+    <string name="learn_game_start">Le début</string>
+    <string name="learn_game_result">Résultat : %1$s. %2$s</string>
+    <string name="learn_game_speed_slow">Lent</string>
+    <string name="learn_game_speed_normal">Normal</string>
+    <string name="learn_game_speed_fast">Rapide</string>
+    <string name="learn_game_play_on">Continuer à jouer</string>
+
+    <!-- Lessons -->
+    <string name="learn_title">Apprendre les échecs</string>
+    <plurals name="learn_lessons_completed">
+        <item quantity="one">%1$d leçon terminée sur %2$d</item>
+        <item quantity="other">%1$d leçons terminées sur %2$d</item>
+    </plurals>
+    <plurals name="learn_steps">
+        <item quantity="one">%d étape</item>
+        <item quantity="other">%d étapes</item>
+    </plurals>
+    <string name="learn_step_of">Étape %1$d sur %2$d</string>
+    <string name="learn_lesson_complete">Leçon terminée</string>
+    <string name="learn_next_lesson">Suivante : %1$s</string>
+    <string name="learn_all_lessons">Toutes les leçons</string>
+    <string name="learn_your_turn">À toi de jouer</string>
+    <string name="learn_not_quite">Pas tout à fait. Réessaie.</string>
+    <string name="learn_skipped">Passé.</string>
+    <string name="learn_back">Retour</string>
+    <string name="learn_skip">Passer</string>
+    <string name="learn_next">Suivant</string>
+    <string name="learn_finish">Terminer</string>
+
+    <!-- Piece guide -->
+    <string name="learn_guide_title">Guide des pièces</string>
+    <string name="learn_guide_subtitle">Ce que fait chaque pièce</string>
+    <string name="learn_guide_how_it_moves">Déplacement</string>
+    <string name="learn_guide_special">Spécial</string>
+    <string name="learn_guide_tip">Astuce</string>
+    <string name="learn_guide_dots_note">Les points montrent toutes les cases que cette pièce peut atteindre dans la position d\'exemple.</string>
+    <string name="learn_guide_tip_line">Astuce : %1$s</string>
+    <string name="learn_guide_close">Fermer</string>
+
+    <!-- Endgame trainer -->
+    <string name="train_end_title">Entraîneur de finales</string>
+    <string name="train_end_subtitle">Travaille les techniques de finale contre l\'ordinateur</string>
+    <string name="train_end_not_solved">Pas encore résolu</string>
+    <plurals name="train_end_solved">
+        <item quantity="one">Résolu %d fois</item>
+        <item quantity="other">Résolu %d fois</item>
+    </plurals>
+    <plurals name="train_end_best">
+        <item quantity="one">record %d coup</item>
+        <item quantity="other">record %d coups</item>
+    </plurals>
+    <string name="train_end_goal_mate">Objectif : mat avant la règle des 50 coups</string>
+    <string name="train_end_goal_promote">Objectif : promouvoir le pion en sécurité</string>
+    <plurals name="train_end_promoted">
+        <item quantity="one">Promotion en %d coup. Le pion est une dame et la victoire est assurée.</item>
+        <item quantity="other">Promotion en %d coups. Le pion est une dame et la victoire est assurée.</item>
+    </plurals>
+    <plurals name="train_end_checkmate_in">
+        <item quantity="one">Échec et mat en %d coup !</item>
+        <item quantity="other">Échec et mat en %d coups !</item>
+    </plurals>
+    <string name="train_end_checkmated">Tu as été mis échec et mat.</string>
+    <string name="train_end_stalemate">Pat : c\'est nulle, pas une victoire. Laisse un coup au roi, sauf si c\'est mat.</string>
+    <string name="train_end_draw">La partie s\'est terminée par une nulle.</string>
+    <string name="train_end_claimable_draw">La %1$s permettrait la nulle. Cherche un plan plus rapide.</string>
+    <string name="train_end_pawn_lost">Le pion a été perdu.</string>
+    <string name="train_end_position_of">Position %1$d sur %2$d</string>
+    <string name="train_move_n">Coup %1$d</string>
+    <string name="train_thinking">réflexion...</string>
+    <string name="train_action_hint">Indice</string>
+    <string name="train_action_undo">Annuler</string>
+    <string name="train_action_restart">Recommencer</string>
+    <string name="train_action_new">Nouvelle</string>
+    <string name="train_action_next">Suivante</string>
+    <string name="train_action_study">Étudier</string>
+    <string name="train_end_well_done">Bravo !</string>
+    <string name="train_end_not_this_time">Pas cette fois</string>
+    <string name="train_end_another_position">Autre position</string>
+    <string name="train_end_next_position">Position suivante</string>
+    <string name="train_end_try_again">Réessayer</string>
+    <string name="train_end_view_board">Voir l\'échiquier</string>
+
+    <!-- Opening trainer -->
+    <string name="train_open_title">Entraîneur d\'ouvertures</string>
+    <string name="train_open_subtitle">Apprends les premiers coups, puis rejoue-les de mémoire</string>
+    <string name="train_open_random_drill">Exercice au hasard</string>
+    <string name="train_open_play_as_white">Jouer les Blancs</string>
+    <string name="train_open_play_as_black">Jouer les Noirs</string>
+    <string name="train_open_best_accuracy">Meilleure précision : %1$d%%</string>
+    <string name="train_open_you_play_white">Tu joues les Blancs</string>
+    <string name="train_open_you_play_black">Tu joues les Noirs</string>
+    <string name="train_open_mode_study">Étude</string>
+    <string name="train_open_mode_practice">Pratique</string>
+    <string name="train_open_the_idea">L\'idée</string>
+    <string name="train_open_natural_move">Un coup de développement naturel.</string>
+    <string name="train_open_end_of_line">C\'est la fin de la ligne. Passe en Pratique pour la jouer de mémoire.</string>
+    <string name="train_open_status_opponent">adversaire...</string>
+    <string name="train_open_status_your_move">ton coup</string>
+    <string name="train_open_play_book_white">Joue les coups de théorie pour les Blancs. L\'ordinateur joue l\'autre camp.</string>
+    <string name="train_open_play_book_black">Joue les coups de théorie pour les Noirs. L\'ordinateur joue l\'autre camp.</string>
+    <string name="train_open_accuracy_so_far">Précision actuelle : %1$d%%</string>
+    <string name="train_open_not_book">Ce n\'est pas le coup de théorie. Réessaie.</string>
+    <string name="train_open_look_arrow">Regarde la flèche : c\'est le coup de théorie.</string>
+    <string name="train_open_book_move_is">Le coup de théorie est %1$s. Jouons-le et continuons.</string>
+    <string name="train_open_practise_line">Travailler cette ligne</string>
+    <string name="train_open_perfect">Parfait !</string>
+    <string name="train_open_line_complete">Ligne terminée</string>
+    <string name="train_open_accuracy_result">Précision %1$d%% (%2$d coups sur %3$d justes du premier coup).</string>
+    <string name="train_open_practise_again">Retravailler</string>
+    <string name="train_open_play_on">Continuer à jouer</string>
+    <string name="train_open_next_opening">Ouverture suivante</string>
+    <string name="train_open_all">Toutes</string>
+</resources>

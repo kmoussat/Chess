@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dialogs.kt -->
+    <string name="dlg_cancel">Cancelar</string>
+    <string name="dlg_close">Fechar</string>
+    <string name="dlg_done">Pronto</string>
+    <string name="dlg_start">Iniciar</string>
+
+    <string name="dlg_result_puzzle_found">Muito bem! Rating %1$s</string>
+    <string name="dlg_result_win_by">%1$s por %2$s</string>
+    <string name="dlg_result_loss_by">%1$s por %2$s. Toda derrota ensina algo.</string>
+    <string name="dlg_result_draw_by">Empate por %1$s</string>
+    <string name="dlg_result_next_puzzle">Próximo problema</string>
+    <string name="dlg_result_new_game">Nova partida</string>
+    <string name="dlg_result_review">Rever a partida</string>
+    <string name="dlg_result_view_board">Ver tabuleiro</string>
+
+    <string name="dlg_promote_title">Promover a</string>
+
+    <string name="dlg_new_game_title">Nova partida</string>
+    <string name="dlg_chip_mode">Modo</string>
+    <string name="dlg_chip_you_play">Você joga</string>
+    <string name="dlg_chip_level">Nível</string>
+    <string name="dlg_chip_time">Tempo</string>
+    <string name="dlg_chip_puzzle">Problema</string>
+    <string name="dlg_chip_theme">Tema</string>
+    <string name="dlg_side_white">Brancas</string>
+    <string name="dlg_side_black">Pretas</string>
+    <string name="dlg_side_random">Aleatório</string>
+
+    <string name="dlg_settings_title">Aparência e ajustes</string>
+    <string name="dlg_settings_theme">Tema</string>
+    <string name="dlg_settings_custom">Personalizado</string>
+    <string name="dlg_settings_custom_colours">Cores personalizadas</string>
+    <string name="dlg_settings_edit">Editar</string>
+    <string name="dlg_settings_light_squares">Casas claras</string>
+    <string name="dlg_settings_dark_squares">Casas escuras</string>
+    <string name="dlg_settings_white_pieces">Peças brancas</string>
+    <string name="dlg_settings_black_pieces">Peças pretas</string>
+    <string name="dlg_settings_accessibility">Acessibilidade</string>
+    <string name="dlg_settings_text_size">Tamanho do texto</string>
+    <string name="dlg_settings_text_normal">Normal</string>
+    <string name="dlg_settings_text_large">Grande</string>
+    <string name="dlg_settings_text_xlarge">Extragrande</string>
+    <string name="dlg_settings_colour_vision">Visão de cores</string>
+    <string name="dlg_settings_sound">Efeitos sonoros</string>
+    <string name="dlg_settings_haptics">Resposta tátil</string>
+    <string name="dlg_settings_animations">Animação das peças</string>
+    <string name="dlg_settings_legal_moves">Mostrar lances legais</string>
+    <string name="dlg_settings_coordinates">Coordenadas do tabuleiro</string>
+    <string name="dlg_settings_eval_bar">Barra de avaliação (análise do computador)</string>
+    <string name="dlg_settings_high_contrast">Destaques de alto contraste</string>
+    <string name="dlg_settings_decorations">Animações do tema (neve, morcegos, bolhas ...)</string>
+    <string name="dlg_settings_tilt">Inclinação 3D do tabuleiro</string>
+    <string name="dlg_settings_themed_icon">Ícone do app combinando com o tema</string>
+    <string name="dlg_settings_icon_note">O launcher pode demorar um pouco para mostrar o novo ícone.</string>
+    <string name="dlg_settings_add_widget">Adicionar o widget do problema do dia à tela inicial</string>
+    <string name="dlg_settings_widget_toast">Toque e segure um espaço vazio da tela inicial, abra Widgets e escolha Xadrez.</string>
+    <string name="dlg_settings_about">Sobre</string>
+    <string name="dlg_settings_privacy">Política de privacidade</string>
+    <string name="dlg_settings_no_browser">Nenhum navegador encontrado. Política de privacidade: kxkomega-alt.github.io/privacy/chess</string>
+    <string name="dlg_settings_privacy_note">O app não tem acesso à internet e não coleta dados. Problemas: banco de dados do Lichess (CC0).</string>
+
+    <string name="dlg_history_title">Histórico e estatísticas</string>
+    <string name="dlg_history_white_won">Brancas venceram</string>
+    <string name="dlg_history_black_won">Pretas venceram</string>
+    <string name="dlg_history_draw">Empate</string>
+    <string name="dlg_history_won">Vitória</string>
+    <string name="dlg_history_lost">Derrota</string>
+    <string name="dlg_history_vs_computer">Contra o computador: %1$s vitórias · %2$s empates · %3$s derrotas</string>
+    <string name="dlg_history_puzzles_solved">Problemas resolvidos: %1$s</string>
+    <string name="dlg_history_empty">As partidas concluídas aparecerão aqui.</string>
+    <string name="dlg_history_entry_title">%1$s · %2$s</string>
+    <string name="dlg_history_vs_level">vs. %1$s</string>
+    <string name="dlg_history_computer">computador</string>
+    <string name="dlg_history_two_players">dois jogadores</string>
+    <string name="dlg_history_entry_detail">%1$s · %2$s · %3$s</string>
+    <plurals name="dlg_history_moves">
+        <item quantity="one">%d lance</item>
+        <item quantity="other">%d lances</item>
+    </plurals>
+    <string name="dlg_history_tap_hint">Toque em uma partida para abri-la (substitui a partida atual).</string>
+    <string name="dlg_history_clear">Limpar</string>
+
+    <string name="dlg_review_title">Revisão da partida</string>
+    <string name="dlg_review_analysing">Analisando com o computador… %1$d%%</string>
+    <string name="dlg_review_side_summary">%1$s: %2$s · %3$s · %4$s</string>
+    <plurals name="dlg_review_blunders">
+        <item quantity="one">%d erro grave</item>
+        <item quantity="other">%d erros graves</item>
+    </plurals>
+    <plurals name="dlg_review_mistakes">
+        <item quantity="one">%d erro</item>
+        <item quantity="other">%d erros</item>
+    </plurals>
+    <plurals name="dlg_review_inaccuracies">
+        <item quantity="one">%d imprecisão</item>
+        <item quantity="other">%d imprecisões</item>
+    </plurals>
+    <string name="dlg_review_none">Nenhum erro significativo encontrado.</string>
+    <string name="dlg_review_hint">Toque em um lance para ver a posição. As notas vêm de uma busca rápida do computador, então use-as como referência.</string>
+
+    <string name="dlg_import_title">Importar PGN ou FEN</string>
+    <string name="dlg_import_placeholder">Cole uma partida (PGN) ou uma posição (FEN)</string>
+    <string name="dlg_import_error">Isso não é um PGN ou FEN válido.</string>
+    <string name="dlg_import_paste">Colar da área de transferência</string>
+    <string name="dlg_import_button">Importar</string>
+
+    <!-- GameScreen.kt -->
+    <string name="game_white">Brancas</string>
+    <string name="game_black">Pretas</string>
+    <string name="game_resign_title">Desistir?</string>
+    <string name="game_resign_text">A partida será perdida.</string>
+    <string name="game_resign">Desistir</string>
+    <string name="game_draw_offered_title">Empate proposto</string>
+    <string name="game_draw_offered_text">%1$s propõem empate. %2$s aceitam?</string>
+    <string name="game_accept">Aceitar</string>
+    <string name="game_decline">Recusar</string>
+    <string name="game_headline_puzzle_solved">Problema resolvido!</string>
+    <string name="game_headline_draw">Empate</string>
+    <string name="game_headline_win">Você venceu!</string>
+    <string name="game_headline_loss">Você perdeu</string>
+    <string name="game_share_subject">Partida de xadrez</string>
+    <string name="game_share_title">Compartilhar partida</string>
+    <string name="game_player_computer">Computador (%1$s)</string>
+    <string name="game_player_you">Você</string>
+    <string name="game_player_defender">Defensor</string>
+    <string name="game_player_thinking">%1$s – pensando…</string>
+    <string name="game_info_replay">Lance %1$s de %2$s – reprise</string>
+    <string name="game_info_result">%1$s – %2$s</string>
+    <string name="game_info_puzzle">%1$s jogam · ache o melhor lance · rating %2$s</string>
+    <string name="game_info_claim">É possível pedir empate (%1$s)</string>
+    <string name="game_chip_thinking">Pensando…</string>
+    <string name="game_chip_in_check">%1$s em xeque</string>
+    <string name="game_chip_replay">Reprise</string>
+    <string name="game_chip_to_move">%1$s jogam</string>
+    <string name="game_app_title">Xadrez</string>
+    <string name="game_moves_placeholder">Os lances aparecerão aqui</string>
+    <string name="game_action_new">Novo</string>
+    <string name="game_action_undo">Desfazer</string>
+    <string name="game_action_flip">Girar</string>
+    <string name="game_action_look">Visual</string>
+    <string name="game_action_hint">Dica</string>
+    <string name="game_action_claim">Pedir</string>
+    <string name="game_action_draw">Empate</string>
+    <string name="game_action_resign">Desistir</string>
+    <string name="game_action_more">Mais</string>
+    <string name="game_menu_review">Rever partida</string>
+    <string name="game_menu_history">Histórico e estatísticas</string>
+    <string name="game_menu_share">Compartilhar partida (PGN)</string>
+    <string name="game_menu_copy_fen">Copiar posição (FEN)</string>
+    <string name="game_menu_import">Importar PGN / FEN</string>
+
+    <!-- BoardView.kt and A11y.kt (screen reader) -->
+    <string name="a11y_board_description">Tabuleiro de xadrez. %1$s. %2$s</string>
+    <string name="a11y_white_to_move">Brancas jogam</string>
+    <string name="a11y_black_to_move">Pretas jogam</string>
+    <string name="a11y_white_pawn_at">peão branco %1$s</string>
+    <string name="a11y_white_knight_at">cavalo branco %1$s</string>
+    <string name="a11y_white_bishop_at">bispo branco %1$s</string>
+    <string name="a11y_white_rook_at">torre branca %1$s</string>
+    <string name="a11y_white_queen_at">dama branca %1$s</string>
+    <string name="a11y_white_king_at">rei branco %1$s</string>
+    <string name="a11y_black_pawn_at">peão preto %1$s</string>
+    <string name="a11y_black_knight_at">cavalo preto %1$s</string>
+    <string name="a11y_black_bishop_at">bispo preto %1$s</string>
+    <string name="a11y_black_rook_at">torre preta %1$s</string>
+    <string name="a11y_black_queen_at">dama preta %1$s</string>
+    <string name="a11y_black_king_at">rei preto %1$s</string>
+    <string name="a11y_cv_standard">Padrão</string>
+    <string name="a11y_cv_standard_note">Cores padrão.</string>
+    <string name="a11y_cv_red_green">Vermelho-verde</string>
+    <string name="a11y_cv_red_green_note">Para protanopia e deuteranopia: destaques em azul e laranja, sem pares vermelho-verde.</string>
+    <string name="a11y_cv_blue_yellow">Azul-amarelo</string>
+    <string name="a11y_cv_blue_yellow_note">Para tritanopia: destaques em vermelho e azul, sem pares azul-amarelo.</string>
+</resources>

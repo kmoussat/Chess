@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Great games -->
+    <string name="learn_games_title">Grandi partite</string>
+    <string name="learn_games_subtitle">Guarda le partite famose della storia mossa per mossa</string>
+    <string name="learn_game_players">%1$s contro %2$s</string>
+    <string name="learn_game_start">L\'inizio</string>
+    <string name="learn_game_result">Risultato: %1$s. %2$s</string>
+    <string name="learn_game_speed_slow">Lenta</string>
+    <string name="learn_game_speed_normal">Normale</string>
+    <string name="learn_game_speed_fast">Veloce</string>
+    <string name="learn_game_play_on">Continua a giocare</string>
+
+    <!-- Lessons -->
+    <string name="learn_title">Impara gli scacchi</string>
+    <plurals name="learn_lessons_completed">
+        <item quantity="one">%1$d lezione completata su %2$d</item>
+        <item quantity="other">%1$d lezioni completate su %2$d</item>
+    </plurals>
+    <plurals name="learn_steps">
+        <item quantity="one">%d passo</item>
+        <item quantity="other">%d passi</item>
+    </plurals>
+    <string name="learn_step_of">Passo %1$d di %2$d</string>
+    <string name="learn_lesson_complete">Lezione completata</string>
+    <string name="learn_next_lesson">Prossima: %1$s</string>
+    <string name="learn_all_lessons">Tutte le lezioni</string>
+    <string name="learn_your_turn">Tocca a te</string>
+    <string name="learn_not_quite">Non proprio. Riprova.</string>
+    <string name="learn_skipped">Saltato.</string>
+    <string name="learn_back">Indietro</string>
+    <string name="learn_skip">Salta</string>
+    <string name="learn_next">Avanti</string>
+    <string name="learn_finish">Fine</string>
+
+    <!-- Piece guide -->
+    <string name="learn_guide_title">Guida ai pezzi</string>
+    <string name="learn_guide_subtitle">Cosa fa ogni pezzo</string>
+    <string name="learn_guide_how_it_moves">Come si muove</string>
+    <string name="learn_guide_special">Speciale</string>
+    <string name="learn_guide_tip">Consiglio</string>
+    <string name="learn_guide_dots_note">I punti mostrano tutte le case che questo pezzo può raggiungere nella posizione di esempio.</string>
+    <string name="learn_guide_tip_line">Consiglio: %1$s</string>
+    <string name="learn_guide_close">Chiudi</string>
+
+    <!-- Endgame trainer -->
+    <string name="train_end_title">Allenatore di finali</string>
+    <string name="train_end_subtitle">Esercita le tecniche di chiusura contro il computer</string>
+    <string name="train_end_not_solved">Non ancora risolto</string>
+    <plurals name="train_end_solved">
+        <item quantity="one">Risolto %d volta</item>
+        <item quantity="other">Risolto %d volte</item>
+    </plurals>
+    <plurals name="train_end_best">
+        <item quantity="one">migliore %d mossa</item>
+        <item quantity="other">migliore %d mosse</item>
+    </plurals>
+    <string name="train_end_goal_mate">Obiettivo: scacco matto prima della regola delle 50 mosse</string>
+    <string name="train_end_goal_promote">Obiettivo: promuovi il pedone in sicurezza</string>
+    <plurals name="train_end_promoted">
+        <item quantity="one">Promosso in %d mossa. Il pedone è una donna e la vittoria è al sicuro.</item>
+        <item quantity="other">Promosso in %d mosse. Il pedone è una donna e la vittoria è al sicuro.</item>
+    </plurals>
+    <plurals name="train_end_checkmate_in">
+        <item quantity="one">Scacco matto in %d mossa!</item>
+        <item quantity="other">Scacco matto in %d mosse!</item>
+    </plurals>
+    <string name="train_end_checkmated">Hai subito scacco matto.</string>
+    <string name="train_end_stalemate">Stallo: è patta, non una vittoria. Lascia al re una mossa, a meno che non sia matto.</string>
+    <string name="train_end_draw">La partita è finita in patta.</string>
+    <string name="train_end_claimable_draw">La %1$s permetterebbe la patta. Cerca un piano più rapido.</string>
+    <string name="train_end_pawn_lost">Il pedone è stato perso.</string>
+    <string name="train_end_position_of">Posizione %1$d di %2$d</string>
+    <string name="train_move_n">Mossa %1$d</string>
+    <string name="train_thinking">sto pensando...</string>
+    <string name="train_action_hint">Aiuto</string>
+    <string name="train_action_undo">Annulla</string>
+    <string name="train_action_restart">Ricomincia</string>
+    <string name="train_action_new">Nuova</string>
+    <string name="train_action_next">Avanti</string>
+    <string name="train_action_study">Studia</string>
+    <string name="train_end_well_done">Ben fatto!</string>
+    <string name="train_end_not_this_time">Non stavolta</string>
+    <string name="train_end_another_position">Un\'altra posizione</string>
+    <string name="train_end_next_position">Posizione successiva</string>
+    <string name="train_end_try_again">Riprova</string>
+    <string name="train_end_view_board">Vedi la scacchiera</string>
+
+    <!-- Opening trainer -->
+    <string name="train_open_title">Allenatore di aperture</string>
+    <string name="train_open_subtitle">Impara le prime mosse, poi ripetile a memoria</string>
+    <string name="train_open_random_drill">Esercizio casuale</string>
+    <string name="train_open_play_as_white">Gioca con il Bianco</string>
+    <string name="train_open_play_as_black">Gioca con il Nero</string>
+    <string name="train_open_best_accuracy">Precisione migliore: %1$d%%</string>
+    <string name="train_open_you_play_white">Giochi con il Bianco</string>
+    <string name="train_open_you_play_black">Giochi con il Nero</string>
+    <string name="train_open_mode_study">Studio</string>
+    <string name="train_open_mode_practice">Pratica</string>
+    <string name="train_open_the_idea">L\'idea</string>
+    <string name="train_open_natural_move">Una naturale mossa di sviluppo.</string>
+    <string name="train_open_end_of_line">Questa è la fine della variante. Passa a Pratica per giocarla a memoria.</string>
+    <string name="train_open_status_opponent">avversario...</string>
+    <string name="train_open_status_your_move">tocca a te</string>
+    <string name="train_open_play_book_white">Gioca le mosse di teoria per il Bianco. Il computer gioca l\'altro lato.</string>
+    <string name="train_open_play_book_black">Gioca le mosse di teoria per il Nero. Il computer gioca l\'altro lato.</string>
+    <string name="train_open_accuracy_so_far">Precisione finora: %1$d%%</string>
+    <string name="train_open_not_book">Non è la mossa di teoria. Riprova.</string>
+    <string name="train_open_look_arrow">Guarda la freccia: è la mossa di teoria.</string>
+    <string name="train_open_book_move_is">La mossa di teoria è %1$s. Giochiamola e andiamo avanti.</string>
+    <string name="train_open_practise_line">Esercita questa variante</string>
+    <string name="train_open_perfect">Perfetto!</string>
+    <string name="train_open_line_complete">Variante completata</string>
+    <string name="train_open_accuracy_result">Precisione %1$d%% (%2$d mosse su %3$d giuste al primo tentativo).</string>
+    <string name="train_open_practise_again">Esercitati ancora</string>
+    <string name="train_open_play_on">Continua a giocare</string>
+    <string name="train_open_next_opening">Prossima apertura</string>
+    <string name="train_open_all">Tutte</string>
+</resources>
