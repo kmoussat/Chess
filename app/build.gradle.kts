@@ -8,11 +8,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "puech.moussat.netchess"
+        applicationId = "io.github.kxkomega_alt.chess"
         minSdk = 26
         targetSdk = 36
-        versionCode = 290
-        versionName = "2.9.0"
+        versionCode = 291
+        versionName = "2.9.1"
     }
 
     // Release signing: values come from the environment (scripts/release.sh reads the

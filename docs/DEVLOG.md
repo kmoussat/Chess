@@ -124,3 +124,8 @@
 - Emulator resized with `wm size 2560x1600` and `wm density 280`; release v2.9.0 APK installed; seven screens captured and cropped to 2560x1490 into docs/play/graphics/tablet-*.png.
 - Console state (read only): identity verified; contact phone number verification still pending, which blocks Create app. Needs the owner (SMS code).
 - Undo: delete the tablet-*.png files; reset the emulator with `wm size reset` and `wm density reset` (done).
+
+## 2026-12-17 v2.9.1: new application id
+- applicationId changed from the 2017 project id to io.github.kxkomega_alt.chess (code namespace unchanged); version 2.9.1 / code 291. Chosen because the id is permanent on Play and the site is kxkomega-alt.github.io.
+- Built the signed APK and AAB (scripts/release.sh, scripts/play-bundle.sh); aapt2 confirms the package id.
+- Undo: revert the build.gradle.kts change before the first Play upload (after the first upload the id cannot change).

@@ -52,7 +52,7 @@ Requires JDK 17+ and the Android SDK (`local.properties` with `sdk.dir=...`).
 
 ```
 ./gradlew :engine:test          # rules engine tests (perft etc.)
-./gradlew :app:installDebug     # debug build (application id ...netchess.debug)
+./gradlew :app:installDebug     # debug build (application id ...chess.debug)
 scripts/release.sh              # signed release APK -> releases/Chess-v<version>.apk
 scripts/release.sh --publish    # ... and create the GitHub release (needs `gh auth login`)
 ```
