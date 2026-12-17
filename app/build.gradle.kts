@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.kxkomega_alt.chess"
         minSdk = 26
         targetSdk = 36
-        versionCode = 291
-        versionName = "2.9.1"
+        versionCode = 292
+        versionName = "2.9.2"
     }
 
     // Release signing: values come from the environment (scripts/release.sh reads the

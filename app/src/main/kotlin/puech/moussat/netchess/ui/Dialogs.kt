@@ -338,6 +338,18 @@ fun SettingsDialog(look: AppSettings, theme: BoardTheme, painters: PiecePainters
                     if (puech.moussat.netchess.DailyWidgetProvider.isPinSupported(ctxW)) puech.moussat.netchess.DailyWidgetProvider.requestPin(ctxW)
                     else android.widget.Toast.makeText(ctxW, "Long-press an empty spot on your home screen, open Widgets and choose Chess.", android.widget.Toast.LENGTH_LONG).show()
                 }, Modifier.fillMaxWidth()) { Text("Add the daily puzzle widget to the home screen") }
+                Text("About", fontWeight = FontWeight.SemiBold)
+                androidx.compose.material3.OutlinedButton({
+                    try {
+                        ctxW.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://kxkomega-alt.github.io/privacy/chess/"))
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    } catch (e: Exception) {
+                        android.widget.Toast.makeText(ctxW, "No web browser found. Privacy policy: kxkomega-alt.github.io/privacy/chess", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }, Modifier.fillMaxWidth()) { Text("Privacy policy") }
+                Text("The app has no internet access and collects no data. Puzzles: Lichess database (CC0).", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             }
         }

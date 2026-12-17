@@ -139,3 +139,8 @@
 ## 2026-12-17 Play Console setup
 - App content declarations completed, store settings and default listing filled (draft). Tablet screenshots re-captured at 2560x1440 (wm size 2560x1550, cropped 60 top/50 bottom) after Console flagged 2560x1490.
 - Pending: AI asset declaration, closed-test release (upload Chess-v2.9.1.aab), 12 testers x 14 days, in-app privacy policy link (next version), language locales (next version, Ken).
+
+## 2026-12-17 v2.9.2: in-app privacy policy link
+- Settings > About: Privacy policy button (ACTION_VIEW to the policy URL, no INTERNET permission needed) plus a one-line privacy summary. Verified on the emulator: opens Chrome.
+- Reason: Play Console requires the policy to be linked inside the app. Version 2.9.2 / code 292, signed APK and AAB built.
+- Finding for the locales work: the app has no string resources; all UI text and content (lessons, great games, openings, themes, achievements) is hard-coded in Kotlin. Localizing means extracting them first.
