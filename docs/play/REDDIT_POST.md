@@ -29,7 +29,17 @@ one-line comment is plenty. Thanks!
 - Track swaps privately: which apps installed, install date, the date each can be uninstalled.
 
 ## Final text typed into the submit form (2026-12-18, not yet posted)
-Subreddit rule: only Google or Google Groups links are allowed in posts. Links used: the Google Group and the Play web opt-in link
-(read from the Console Testers tab; the opt-in page loads and names the app).
+Subreddit rule: only Google or Google Groups links are allowed in posts. Links: the Google Group and the Play web opt-in link.
 Title: [Test for Test] Chess: Play, Learn, Puzzles - looking for testers, I will test your app for the full 14 days
-The body is the text above, shortened; see the submit form draft. Post it by hand, then reply to each commenter.
+Attached: 4 screenshots (phone-01-menu, phone-03-game-hint, phone-05-learn, phone-08-halloween-menu from docs/play/graphics).
+Body (short version):
+
+> Hi all, I'm a solo dev and I need 12 testers for 14 days for my free chess app (play the computer, lessons, puzzles, themes.
+> No ads, no account, no internet permission). I'd really appreciate your help, and I will test your app for the full 14 days too.
+>
+> How to join:
+> 1. Join the Google Group with the Gmail you use on your phone: https://groups.google.com/g/kxk-chess-testers
+> 2. Open this and tap Become a tester: https://play.google.com/apps/testing/io.github.kxkomega_alt.chess
+> 3. Install it from Play and keep it for 14 days.
+>
+> Comment with your testing link and I will install it right away. Thank you!
