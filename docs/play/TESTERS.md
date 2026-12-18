@@ -37,3 +37,12 @@ Written for: friends and family who would test the app.
 ## Tracking
 Keep a private list of testers and the date each opted in (no addresses in the repository). Aim for 15 to 20 to leave
 room for people who drop out; a tester who opts out before day 14 does not count.
+
+## Short message for WhatsApp or friends (ready to send, 2026-12-18)
+> Hi! I made a free chess app and Google needs 12 people to test it for 14 days before it can go public. Could you help? 2 minutes:
+> 1. Join this group with your Gmail: https://groups.google.com/g/kxk-chess-testers
+> 2. Open this on your Android phone and tap "Become a tester": https://play.google.com/apps/testing/io.github.kxkomega_alt.chess
+> 3. Install it from Play and keep it for 14 days, opening it now and then.
+> Thank you!
+
+Links: group page and Play opt-in link (both public, no secrets).

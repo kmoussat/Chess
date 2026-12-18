@@ -169,3 +169,8 @@
 - Publishing overview: 21 changes sent for review (reviews typically up to 7 days). Quick checks passed.
 - Debug symbols not uploaded on purpose (native code only in AndroidX libraries); R8 mapping is embedded in the bundle.
 - Next: when approved, copy the opt-in link; post in r/AndroidClosedTesting (docs/play/REDDIT_POST.md); recruit 12+ testers; keep them 14 days; then apply for production.
+
+## 2026-12-18 Closed test approved
+- Play Console: Alpha track active, release 300 (2.10.0) live in 178 countries; dashboard shows 0 of 12 testers opted in.
+- Opt-in web link and Google Group link recorded in docs/play/TESTERS.md; Reddit post typed into the r/AndroidClosedTesting submit form, not posted (posted by the developer).
+- Chrome restarted twice during the session; reopening with the Profile 11 flag restores the KXK window.
